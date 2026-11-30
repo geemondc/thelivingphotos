@@ -547,8 +547,8 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 .lpd-kicker{font-size:12px;letter-spacing:.35em;color:#a07c2c;font-weight:700;margin:0 0 6px}
 .lpd h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,4.5vw,38px);margin:0 0 8px;color:#2b2118}
 .lpd-sub{max-width:640px;margin:0 auto 22px;font-size:16.5px;line-height:1.55;color:#4a3a28}
-.lpd-row{display:flex;gap:18px;justify-content:center;align-items:stretch}
-.lpd-card{flex:1 1 0;max-width:330px;background:#fffdf6;border:1.5px solid #d9b45c;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(90,60,10,.13);display:flex;flex-direction:column;text-align:center}
+.lpd-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:stretch}
+.lpd-card{flex:1 1 290px;max-width:330px;background:#fffdf6;border:1.5px solid #d9b45c;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(90,60,10,.13);display:flex;flex-direction:column;text-align:center}
 .lpd-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .lpd-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .lpd-name{font-family:Georgia,'Times New Roman',serif;font-size:23px;color:#2b2118}
@@ -559,9 +559,9 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 @media (max-width:760px){.lpd-row{flex-direction:column;align-items:center}.lpd-card{flex:none;width:100%;max-width:430px}}
 </style>
 <section class="lpd" id="doors">
-<p class="lpd-kicker" data-en="✦ THREE THINGS WE MAKE" data-es="✦ TRES COSAS QUE HACEMOS">✦ THREE THINGS WE MAKE</p>
+<p class="lpd-kicker" data-en="✦ SIX THINGS WE MAKE" data-es="✦ SEIS COSAS QUE HACEMOS">✦ SIX THINGS WE MAKE</p>
 <h2 data-en="What would you like to make?" data-es="¿Qué quieres crear?">What would you like to make?</h2>
-<p class="lpd-sub" data-en="Bring a favorite photo into changing light, send a card that comes alive, or pass someone a folded note — with your own words inside." data-es="Dale luz cambiante a una foto favorita, envía una tarjeta que cobra vida o pasa una nota doblada — con tus propias palabras dentro.">Bring a favorite photo into changing light, send a card that comes alive, or pass someone a folded note — with your own words inside.</p>
+<p class="lpd-sub" data-en="Bring a favorite photo into changing light, send a card that comes alive, or pass someone a folded note — with your own words inside. Pop-ups and free rides too." data-es="Dale luz cambiante a una foto favorita, envía una tarjeta que cobra vida o pasa una nota doblada — con tus propias palabras dentro. También tarjetas pop-up y paseos gratis.">Bring a favorite photo into changing light, send a card that comes alive, or pass someone a folded note — with your own words inside. Pop-ups and free rides too.</p>
 <div class="lpd-row">
 <div class="lpd-card">
 <img src="img/opt-fletch.webp" alt="A real photo — Gary and Emily with Fletch, before its light changes" loading="lazy" decoding="async">
@@ -577,8 +577,18 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 <div class="lpd-body">
 <div class="lpd-name" data-en="Living Cards" data-es="Tarjetas Vivas">Living Cards</div>
 <div class="lpd-line" data-en="A little cartoon that comes alive inside its envelope, with your words in the middle. Every card includes its matching envelope." data-es="Una pequeña escena animada que cobra vida dentro de su sobre, con tus palabras en el centro. Cada tarjeta incluye su sobre a juego.">A little cartoon that comes alive inside its envelope, with your words in the middle. Every card includes its matching envelope.</div>
-<div class="lpd-price" data-en="$1 each · 5 for $3 · 10 for $5 — First Class $1.50 each" data-es="$1 cada una · 5 por $3 · 10 por $5 — Primera Clase $1.50 cada una">$1 each · 5 for $3 · 10 for $5 — First Class $1.50 each</div>
+<div class="lpd-price" data-en="$1 each · 5 for $3 · 10 for $5" data-es="$1 cada una · 5 por $3 · 10 por $5">$1 each · 5 for $3 · 10 for $5</div>
 <a class="lpd-btn" href="https://thelivingphotos.com/envelopes.html" data-en="Choose a card" data-es="Elige una tarjeta">Choose a card</a>
+</div>
+</div>
+<div class="lpd-card">
+<img src="img/opt-sharing.webp" alt="All eight friends together — Braids holds a sealed envelope, and Pink holds one open with a glowing card inside" loading="lazy" decoding="async">
+<div class="lpd-body">
+<div class="lpd-name" data-en="First Class" data-es="Primera Clase">First Class</div>
+<div class="lpd-line" data-en="Our formal envelopes — deep colors, gold edges, a jewel clasp. A little ceremony, with your words inside." data-es="Nuestros sobres formales — colores profundos, bordes dorados, un broche de joya. Una pequeña ceremonia, con tus palabras dentro.">Our formal envelopes — deep colors, gold edges, a jewel clasp. A little ceremony, with your words inside.</div>
+<div class="lpd-price" data-en="$1.50 each" data-es="$1.50 cada una">$1.50 each</div>
+<span class="sc-fine" data-en="First Class cards aren’t part of the bundles." data-es="Las tarjetas First Class no forman parte de los paquetes.">First Class cards aren’t part of the bundles.</span>
+<a class="lpd-btn" href="https://thelivingphotos.com/firstclass.html" data-en="See First Class" data-es="Mira First Class">See First Class</a>
 </div>
 </div>
 <div class="lpd-card">
@@ -588,6 +598,24 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 <div class="lpd-line" data-en="A folded paper note that opens on the screen, with your words inside. A little hello, a thank-you, or a word of encouragement." data-es="Una nota de papel doblada que se abre en la pantalla, con tus palabras dentro. Un saludo, un gracias o unas palabras de ánimo.">A folded paper note that opens on the screen, with your words inside. A little hello, a thank-you, or a word of encouragement.</div>
 <div class="lpd-price" data-en="$1 each · 5 for $3 · 10 for $5" data-es="$1 cada una · 5 por $3 · 10 por $5">$1 each · 5 for $3 · 10 for $5</div>
 <a class="lpd-btn" href="https://futurereadyorigami.lovable.app" data-en="Unfold a sample" data-es="Abre una de muestra">Unfold a sample</a>
+</div>
+</div>
+<div class="lpd-card">
+<img src="https://popupcards.lovable.app/__l5e/assets-v1/810121fd-7e13-4696-a80d-c2b26a35d7c6/04-birthday.png" alt="A pop-up card opened into a birthday cake with candles" loading="lazy" decoding="async">
+<div class="lpd-body">
+<div class="lpd-name" data-en="Pop-Up Cards" data-es="Tarjetas Pop-Up">Pop-Up Cards</div>
+<div class="lpd-line" data-en="A flat card that stands up and opens into a little paper world, with your words right on it." data-es="Una tarjeta plana que se levanta y se abre en un pequeño mundo de papel, con tus palabras en ella.">A flat card that stands up and opens into a little paper world, with your words right on it.</div>
+<div class="lpd-price" data-en="$1 each" data-es="$1 cada una">$1 each</div>
+<a class="lpd-btn" href="https://geemondc.github.io/pop-up-cards/" data-en="See them pop" data-es="Mira cómo se abren">See them pop</a>
+</div>
+</div>
+<div class="lpd-card">
+<img src="img/opt-ride-train.webp" alt="The Starry Night Train — a painted train under a swirling starry sky" loading="lazy" decoding="async">
+<div class="lpd-body">
+<div class="lpd-name" data-en="Rides" data-es="Paseos">Rides</div>
+<div class="lpd-line" data-en="First-person rides through painted worlds. You don’t watch the picture — you ride through it." data-es="Paseos en primera persona por mundos pintados. No miras el cuadro — viajas dentro de él.">First-person rides through painted worlds. You don’t watch the picture — you ride through it.</div>
+<div class="lpd-price" data-en="Free" data-es="Gratis">Free</div>
+<a class="lpd-btn" href="https://thelivingphotos.com/rides.html" data-en="Take a ride" data-es="Da un paseo">Take a ride</a>
 </div>
 </div>
 </div>
@@ -1699,11 +1727,11 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 </script>
 
 <style id="ship455css">
-#topBar{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(246,239,221,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1.5px solid var(--gold);box-shadow:0 6px 18px rgba(59,42,18,.12)}
+#topBar{position:fixed;top:0;left:0;right:0;z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:rgba(246,239,221,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1.5px solid var(--gold);box-shadow:0 6px 18px rgba(59,42,18,.12)}
 #brandBtn{display:inline-flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;font:inherit;padding:2px 4px}
 #brandBtn img{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--gold);display:block}
 #brandBtn span{font-weight:700;letter-spacing:.18em;font-size:15px;color:var(--ink);text-transform:uppercase;white-space:nowrap}
-.tb-group{display:flex;gap:8px;align-items:center;flex:1;justify-content:space-evenly}
+.tb-group{display:flex;gap:8px;align-items:center;flex:1;justify-content:space-evenly;flex-wrap:wrap}
 @media (max-width:760px){ #brandBtn span{display:none} #topBar{gap:6px;padding:8px 8px} .tb-group{gap:6px} .tbtn{padding:6px 10px;font-size:12px} }
 .tbtn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,252,244,.9);border:1.5px solid var(--gold);color:var(--ink);font:inherit;font-size:14px;font-weight:700;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
 @media(max-width:560px){.tbtn{padding:0 10px;font-size:12.5px;height:42px}#brandBtn{gap:7px}#brandBtn span{font-size:11px;letter-spacing:.05em;line-height:1.15;max-width:76px;white-space:normal}#brandBtn img{width:30px;height:30px}#tbSb span{display:none}#tbTheme{padding:0 14px;font-size:15px;min-width:76px;justify-content:center}#tbTheme span{display:inline;font-size:12.5px}#topBar{padding:7px 8px;gap:6px}.tb-group{gap:6px}}
@@ -1721,8 +1749,8 @@ section{scroll-margin-top:78px}
   #tbSb span{display:inline}
   #tbTheme{min-width:0;padding:0 11px}
   #tbTheme span{font-size:12px}
-  body{padding-top:136px}
-  section{scroll-margin-top:142px}
+  body{padding-top:186px}
+  section{scroll-margin-top:192px}
 }
 .send-order{font-size:16px;line-height:1.55;color:var(--teal-d);background:rgba(13,92,99,.08);border:1px solid rgba(13,92,99,.35);border-radius:14px;padding:12px 16px;margin:0 auto 16px;max-width:560px;text-align:center}
 body.dark{--ivory:#171310;--ivory2:#1e1710;--paper:#221a12;--ink:#f5ecd7;--ink2:#cdb894;background-color:#14100c;background-image:none}
@@ -1739,15 +1767,17 @@ body.dark .mini-toggle button{background:#241c12;color:var(--ink)}
 body.dark .xbtn,body.dark .frame-btn{background:#241c12;color:var(--ink)}
 body.dark .demo-cap span{background:#241c12;color:var(--ink)}
 body.dark .send-order{color:#7fd4da;border-color:rgba(127,212,218,.4);background:rgba(13,92,99,.18)}
+/* Fuller bar (Nov 30): with all the doors added, the bar wraps to two rows
+   at mid widths - grow the page offset so nothing hides under it. */
+@media (min-width:641px) and (max-width:1480px){ body{padding-top:118px} section{scroll-margin-top:124px} }
 </style>
 <nav id="topBar" aria-label="Site">
-  <a id="brandBtn" href="#" aria-label="Back to intro photo"><img src="img/p-42b0e5a17c.jpg" alt=""><span>Future Ready</span></a>
+  <a id="brandBtn" href="https://ready-launch-hub.lovable.app" target="_blank" rel="noopener" aria-label="Future Ready — the mission"><img src="img/p-42b0e5a17c.jpg" alt=""><span>Future Ready</span></a>
   <div class="tb-group">
-    <button class="tbtn" id="tbIntro" type="button">↺ <span data-en="Back to intro photo" data-es="Volver a la foto de portada">Back to intro photo</span></button>
-    <a class="tbtn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"><span data-en="First Class" data-es="Primera Clase">First Class</span></a> <a class="tbtn" href="rides.html"><span data-en="Rides" data-es="Paseos">Rides</span></a> <button class="tbtn" id="tbSb" type="button">☰ <span data-en="Links" data-es="Enlaces">Links</span></button>
-    <button class="tbtn" id="tbQr" type="button">▦ QR</button>
+    <a class="tbtn" href="https://thelivingphotos.com/"><span data-en="Living Photos" data-es="Fotos Vivientes">Living Photos</span></a> <a class="tbtn" href="https://thelivingphotos.com/theater.html"><span data-en="The Theater" data-es="El Teatro">The Theater</span></a> <a class="tbtn" href="envelopes.html"><span data-en="Living Cards" data-es="Tarjetas Vivientes">Living Cards</span></a> <a class="tbtn" href="https://thelivingphotos.com/living-notes/"><span data-en="Living Notes" data-es="Notas Vivientes">Living Notes</span></a> <a class="tbtn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"><span data-en="First Class" data-es="Primera Clase">First Class</span></a> <a class="tbtn" href="https://geemondc.github.io/pop-up-cards/"><span data-en="Pop-Up Cards" data-es="Tarjetas Pop-Up">Pop-Up Cards</span></a> <a class="tbtn" href="https://thelivingphotos.com/rides.html"><span data-en="Rides" data-es="Paseos">Rides</span></a> <button class="tbtn" id="tbSb" type="button">☰ <span data-en="Links" data-es="Enlaces">Links</span></button>
     <button class="tbtn" id="tbLang" type="button">Español</button>
     <button class="tbtn" id="tbTheme" type="button" aria-pressed="false">☾ <span>Dark</span></button>
+    <button class="tbtn" id="tbQr" type="button">▦ QR</button>
   </div>
 </nav>
 <script id="ship455js">
@@ -1781,7 +1811,7 @@ body.dark .send-order{color:#7fd4da;border-color:rgba(127,212,218,.4);background
 })();
 </script>
 
-<script>var tbI=document.getElementById('tbIntro');if(tbI)tbI.addEventListener('click',function(){var b=document.getElementById('introAgain');if(b)b.click();});var bb=document.getElementById('brandBtn');if(bb)bb.addEventListener('click',function(e){e.preventDefault();var b=document.getElementById('introAgain');if(b)b.click();});</script>
+
 
 <script>/* diet 2026-11-05: repeated inline pictures share one kept copy */
 (function(){var c={};document.querySelectorAll('img[data-canon]').forEach(function(im){c[im.getAttribute('data-canon')]=im.getAttribute('src');});document.querySelectorAll('img[data-dup]').forEach(function(im){var u=c[im.getAttribute('data-dup')];if(u)im.src=u;});})();
