@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rides — Living Photos</title>
+<meta name="description" content="The Rides — twenty-five rides, free to watch. Scroll the names up top to see them all.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Didot,"Playfair Display",Georgia,serif; background:#faf5ea; color:#3a2c22}
+  h1{font-size:32px; line-height:1.2; color:#5d1220}
+  footer{text-align:center; padding:30px 18px 96px; font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#a08b62}
+  body.dark{background:#17110d; color:#e9dfc9}
+  body.dark h1{color:#f5e7c8}
+  body.dark footer{color:#8d7c58}
+</style>
+<style id="topbar-css">
+#topBar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:rgba(246,239,221,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1.5px solid #c9a24d;box-shadow:0 6px 18px rgba(59,42,18,.14)}
+#brandBtn{display:inline-flex;align-items:center;background:none;border:none;cursor:pointer;font:inherit;padding:2px 4px;text-decoration:none}
+#brandBtn span{font-weight:700;letter-spacing:.14em;font-size:14.5px;color:#3a2c22;text-transform:uppercase;white-space:nowrap}
+#brandBtn{gap:10px}
+#brandBtn img{width:38px;height:38px;border-radius:9px;border:1.5px solid #c9a24d;display:block}
+.tb-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;justify-content:space-evenly}
+#topBar .tbtn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,252,244,.92);border:1.5px solid #c9a24d;color:#3a2c22;font:inherit;font-size:14px;font-weight:700;letter-spacing:.05em;cursor:pointer;white-space:nowrap;text-decoration:none}
+#topBar .tbtn.on{background:#f2d98c;color:#2b1218;border-color:#c9a24d}
+body{padding-top:68px}
+body.dark #topBar{background:rgba(23,19,16,.96)}
+body.dark #brandBtn span{color:#f5ecd7}
+body.dark #topBar .tbtn{background:rgba(34,26,18,.92);color:#f5ecd7}
+body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
+@media (max-width:760px){
+  #topBar{gap:6px;padding:7px 8px}
+  .tb-group{gap:6px}
+  #topBar .tbtn{height:38px;padding:0 11px;font-size:12.5px}
+  #brandBtn span{font-size:11.5px;letter-spacing:.06em;max-width:118px;white-space:normal;line-height:1.2}
+  body{padding-top:146px}
+}
+@media (max-width:640px){
+  #topBar{flex-direction:column;align-items:stretch;gap:7px;padding:9px 10px 10px}
+  #brandBtn{justify-content:center}
+  #brandBtn span{font-size:13.5px;letter-spacing:.12em;max-width:none;white-space:nowrap}
+  .tb-group{flex:none;justify-content:center;gap:6px}
+  #topBar .tbtn{height:34px;padding:0 10px;font-size:12px}
+  body{padding-top:128px}
+}
+</style>
+<style>
+  /* QR card (the header QR door, same pattern as the other pages) */
+  #rdQrCard{display:none;position:fixed;top:calc(74px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:70;background:#fffdf6;border-radius:12px;padding:12px 14px 9px;width:max-content;max-width:82vw;box-shadow:0 10px 26px rgba(20,4,8,.45);text-align:center}
+  #rdQrCard.show{display:block}
+  #rdQrCard .qrtitle{font-family:Georgia,serif;font-size:12.5px;color:#2b1218;letter-spacing:.03em;margin-bottom:7px}
+  #rdQrCard canvas{display:block;margin:0 auto}
+  @media (max-width:640px){#rdQrCard{top:calc(150px + env(safe-area-inset-top))}}
+
+  /* ===== page head ===== */
+  .rd-head{text-align:center; max-width:640px; margin:18px auto 0; padding:0 18px}
+  .rd-head .shelf{font-family:Georgia,serif; font-style:italic; font-size:19px; color:#5d1220; margin-top:7px; line-height:1.45}
+  body.dark .rd-head .shelf{color:#f5e7c8}
+
+  /* ===== the name slider up top (First Class #picker, cloned) ===== */
+  #picker{position:sticky; top:76px; z-index:40; margin:16px auto 0; width:max-content; max-width:97vw;
+    display:flex; gap:6px; padding:5px; border-radius:999px; background:rgba(20,16,12,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; box-shadow:0 8px 20px rgba(59,42,18,.25)}
+  #picker::-webkit-scrollbar{display:none}
+  #picker button{flex:0 0 auto; appearance:none; border:1px solid transparent; background:transparent; color:#e9e2d2; cursor:pointer;
+    font-family:Georgia,serif; font-size:13px; letter-spacing:.14em; text-transform:uppercase; padding:7px 13px; border-radius:999px}
+  #picker button.on{background:rgba(233,226,210,.92); color:#241c11; border-color:rgba(201,162,39,.8)}
+  @media (max-width:760px){#picker{top:152px}}
+  @media (max-width:640px){#picker{top:134px}}
+
+  /* ===== the stage: one ride at a time, whole picture ===== */
+  .stage{max-width:880px; margin:18px auto 0; padding:0 12px}
+  .frame{position:relative; border-radius:18px; overflow:hidden; box-shadow:0 14px 40px rgba(43,18,24,.28); background:#17110d; aspect-ratio:16/9; cursor:zoom-in}
+  .frame .blur{position:absolute; inset:-30px; background-size:cover; background-position:center; filter:blur(24px) brightness(.8) saturate(1.15); transform:scale(1.12)}
+  .frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:opacity .28s ease}
+.frame video{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; transition:opacity .28s ease}
+.frame video.fading{opacity:0}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  #frameFsBtn{position:absolute;right:10px;bottom:10px;z-index:3;appearance:none;border:1.5px solid #a87f24;background:linear-gradient(180deg,#e9cf8f,#c9a227);color:#2a1e05;font-family:Georgia,serif;font-size:13px;font-weight:700;letter-spacing:.04em;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .frame img.fading{opacity:0}
+  .rd-name{text-align:center; font-size:clamp(24px,4.4vw,32px); color:#5d1220; margin-top:20px; line-height:1.2}
+  .rd-line{text-align:center; font-family:Georgia,serif; font-style:italic; font-size:17px; color:#5c4a38; margin-top:7px; line-height:1.5; padding:0 10px}
+  body.dark .rd-name{color:#f5e7c8}
+  body.dark .rd-line{color:#d9c9a8}
+
+  /* ===== side arrows (First Class .fcNav, cloned) ===== */
+  .fcNav{position:fixed;top:50%;transform:translateY(-50%);z-index:45;width:52px;height:52px;margin:0;padding:0 0 4px;border-radius:50%;border:1.5px solid rgba(201,162,39,.85);background:rgba(20,16,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f0e3bb;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1;text-align:center;cursor:pointer;box-shadow:0 8px 20px rgba(20,4,8,.35)}
+  .fcNav:active{transform:translateY(-50%) scale(.94)}
+  .fcNav.off{opacity:.25;pointer-events:none}
+  #fcPrev{left:10px} #fcNext{right:10px}
+  @media (max-width:640px){.fcNav{width:44px;height:44px;font-size:27px}}
+
+  /* ===== the counter pill — every ride wears its number (First Class #fcCount, cloned) ===== */
+  #fcCount{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;padding:10px 20px;border-radius:999px;background:rgba(20,16,12,.82);border:1px solid rgba(201,162,39,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f7ead0;font-family:Georgia,'Times New Roman',serif;font-size:17px;letter-spacing:.08em;white-space:nowrap;pointer-events:none;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:640px){#fcCount{font-size:15px;padding:9px 16px}}
+
+  /* ===== the full list of ten (First Class .fcRow language) ===== */
+  .list-wrap{max-width:640px; margin:40px auto 0; padding:0 14px}
+  .list-wrap h2{text-align:center; font-size:23px; color:#5d1220}
+  body.dark .list-wrap h2{color:#f5e7c8}
+  #rdList{display:flex; flex-direction:column; gap:6px; margin-top:16px}
+  .fcRow{display:flex;align-items:baseline;gap:8px;width:100%;margin:0;padding:10px 14px;text-align:left;appearance:none;cursor:pointer;border:1px solid rgba(201,162,39,.35);border-radius:12px;background:rgba(20,16,12,.72);color:#e9e2d2;font-family:Georgia,serif;-webkit-tap-highlight-color:transparent}
+  .fcRow .fcN{min-width:16px;color:#d9b64f;font-size:13px;font-weight:700}
+  .fcRow .fcNm{font-size:15.5px;letter-spacing:.03em;white-space:nowrap}
+  .fcRow .fcOc{font-size:12.5px;font-style:italic;color:#cbbd93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fcRow.on{background:rgba(233,226,210,.95);color:#241c11;border-color:rgba(201,162,39,.8)}
+  .fcRow.on .fcN{color:#8a6d2f}
+  .fcRow.on .fcOc{color:#6d5518}
+  @media (max-width:560px){.fcRow .fcOc{display:none}}
+
+  .doorback-wrap{text-align:center; margin:36px auto 0; padding:0 14px}
+  .doorback{display:inline-block;border:1.5px solid #a87f24;background:linear-gradient(180deg,#e9cf8f,#c9a227);color:#2a1e05;font-family:Georgia,serif;font-size:16.5px;font-weight:700;letter-spacing:.04em;padding:13px 28px;border-radius:999px;text-decoration:none;box-shadow:0 10px 22px rgba(122,96,30,.3)}
+
+  /* ===== intro overlay (First Class #fcIntro, cloned, short) ===== */
+  #rdIntro{position:fixed;inset:0;z-index:90;overflow:hidden;background:#17110a;font-family:Georgia,'Times New Roman',serif;color:#fdf6e0;text-align:center}
+  #rdIntro img.hero{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
+  #rdIntro::after{content:'';position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg, rgba(20,12,4,0) 0%, rgba(20,12,4,.52) 46%, rgba(20,12,4,.82) 100%);pointer-events:none;z-index:1}
+  #rdIntro .wrap{position:relative;z-index:2;height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 18px calc(36px + env(safe-area-inset-bottom))}
+  #rdIntro h1{font-family:Didot,"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(40px,9vw,58px);letter-spacing:.04em;margin:0 0 2px;color:#fdf6e0;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+  #rdIntro .b{margin:9px 0;font-size:18px;line-height:1.5;max-width:46ch;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  #rdIntro .b-shelf{font-style:italic;color:#f2d98c;font-size:19.5px}
+  #rdIntro .b-slide{color:#f5ecd7}
+  #rdGo{margin-top:20px;appearance:none;border:1.5px solid #a87f24;background:linear-gradient(180deg,#e9cf8f,#c9a227);color:#2a1e05;font-family:Georgia,serif;font-size:18px;font-weight:700;letter-spacing:.05em;padding:14px 34px;border-radius:999px;cursor:pointer;box-shadow:0 12px 26px rgba(122,96,30,.35)}
+  #rdIntro .lang{position:absolute;z-index:3;top:14px;left:14px;appearance:none;border:1.5px solid #c9a24d;background:rgba(255,252,244,.92);color:#3a2c22;font-family:Georgia,serif;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;z-index:2}
+  #rdIntro .lang.on{background:#f2d98c}
+  #rdIntro .close{position:absolute;top:12px;right:14px;z-index:3;appearance:none;border:1.5px solid #c9a24d;background:rgba(255,252,244,.92);border-radius:999px;width:38px;height:38px;font-size:22px;line-height:1;color:#3a2c22;cursor:pointer;padding:0}
+  body.dark #rdIntro{background:radial-gradient(120% 90% at 50% 0%, #241c12 0%, #1a140d 60%, #120e09 100%);color:#f5ecd7}
+  body.dark #rdIntro h1{color:#f0dca6}
+  body.dark #rdIntro .b-shelf, body.dark #rdIntro .b-slide{color:#d9c48d}
+
+  /* ===== fullscreen view ===== */
+  #fs{display:none; position:fixed; inset:0; z-index:95; background:#000; align-items:center; justify-content:center; cursor:zoom-out}
+  #fs.show{display:flex}
+  #fs img{max-width:100%; max-height:100%; object-fit:contain; display:block}
+#fs video{width:100%; height:100%; object-fit:contain; display:block; background:#000}
+  #fs iframe{width:100%; height:100%; border:0; display:none; background:#000}
+  #fs.has-frame iframe{display:block}
+  #fs.has-frame video{display:none}
+  #fs .hint{position:absolute; left:0; right:0; bottom:calc(14px + env(safe-area-inset-bottom)); text-align:center; font-family:Georgia,serif; font-style:italic; font-size:13.5px; color:rgba(245,231,200,.75)}
+</style>
+</head>
+<body>
+<nav id="topBar" aria-label="Site">
+  <a id="brandBtn" href="https://ready-launch-hub.lovable.app" target="_blank" rel="noopener" aria-label="Future Ready — the mission"><img src="img/p-42b0e5a17c.jpg" alt=""><span>Future Ready</span></a>
+  <div class="tb-group">
+    <a class="tbtn" href="https://thelivingphotos.com/" data-i18n="navStore">Living Photos</a>
+    <a class="tbtn" href="https://thelivingphotos.com/theater.html" data-i18n="navTheater">The Theater</a>
+    <a class="tbtn" href="https://thelivingphotos.com/envelopes.html" data-i18n="navCards">Living Cards</a>
+    <a class="tbtn" href="https://thelivingphotos.com/living-notes/" data-i18n="navNotes">Living Notes</a> <a class="tbtn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" data-i18n="navFirstClass">First Class</a> <a class="tbtn" href="https://geemondc.github.io/pop-up-cards/" data-i18n="navPopup">Pop-Up Cards</a> <a class="tbtn on" href="https://thelivingphotos.com/rides.html" aria-current="page" data-i18n="navRides">Rides</a>
+    <button class="tbtn" type="button" id="langBtn" aria-pressed="false">Espa&ntilde;ol</button>
+    <button class="tbtn" type="button" id="darkBtn" aria-pressed="false" data-i18n="darkBtn">Dark</button>
+    <button class="tbtn" type="button" id="qrBtn" aria-pressed="false">QR</button>
+  </div>
+</nav>
+<div id="rdQrCard" aria-hidden="true">
+  <div class="qrtitle" data-i18n="qrTitle">Scan to open this page</div>
+  <canvas id="qrCanvas" width="174" height="174" aria-label="QR code for this page"></canvas>
+</div>
+
+<div id="rdIntro" role="dialog" aria-label="The Rides — welcome">
+  <button class="lang" id="rdLang" type="button" aria-pressed="false">Espa&ntilde;ol</button>
+  <button class="close" id="rdClose" type="button" aria-label="Close">&times;</button>
+    <img class="hero" src="img/opt-ride-train.webp" alt="The Starry Night Train">
+  <div class="wrap">
+    <h1 data-i18n="title">The Rides</h1>
+    <p class="b b-shelf" data-i18n="shelf">Twenty-five rides, free to watch.</p>
+    <p class="b b-slide" data-i18n="slide">Scroll the names up top — tap one and the ride plays.</p>
+    <button id="rdGo" type="button" data-i18n="go">See the rides &rarr;</button>
+  </div>
+</div>
+
+<header class="rd-head">
+  <h1 data-i18n="title">The Rides</h1>
+  <p class="shelf" data-i18n="shelf">Twenty-five rides, free to watch.</p>
+</header>
+
+<nav id="picker" aria-label="Choose a ride"></nav>
+
+<main class="stage">
+  <div class="frame" id="frame" role="button" aria-label="See it full screen">
+    <div class="blur" id="frameBlur"></div>
+    <video id="frameVid" autoplay muted loop playsinline preload="auto" poster="img/opt-ride-train.webp" src="ride-train.mp4" aria-label="The ride, playing"></video>
+    <iframe id="frameFrame" title="The long ride, playing" allow="autoplay; fullscreen" style="display:none"></iframe>
+    <button id="frameFsBtn" type="button" style="display:none">See it full screen</button>
+  </div>
+  <h2 class="rd-name" id="rdName"></h2>
+  <p class="rd-line" id="rdLine"></p>
+</main>
+
+<button id="fcPrev" class="fcNav" type="button" aria-label="Previous ride">&#8249;</button>
+<button id="fcNext" class="fcNav" type="button" aria-label="Next ride">&#8250;</button>
+<div id="fcCount" aria-live="polite"></div>
+
+<section class="list-wrap">
+  <h2 data-i18n="allTen">All twenty-five rides</h2>
+  <nav id="rdList" aria-label="All twenty-five rides"></nav>
+</section>
+
+<div class="doorback-wrap">
+  <a class="doorback" href="https://geemondc.github.io/rides-2/">Page Two — the new rides</a>
+</div>
+
+<footer>Living Photos &middot; Future Ready</footer>
+
+<div id="fs" role="dialog" aria-label="Full screen">
+  <video id="fsVid" muted loop playsinline></video>
+  <iframe id="fsFrame" title="The ride, playing" allow="autoplay; fullscreen"></iframe>
+  <div class="hint" data-i18n="tapClose">Tap to close</div>
+</div>
+<script>
+(function(){
+  var RIDES = [
+    {key:'train',     short:'Train',     name:'The Starry Night Train',  img:'img/opt-ride-train.webp', vid:'ride-train.mp4',
+     en:'A train ride under a swirling painted sky.', es:'Un viaje en tren bajo un cielo pintado que gira.'},
+    {key:'trainpark', short:'The Park',  name:'Starry Night Train to The Park', img:'img/opt-ride-train-park.webp', vid:'ride-train-park.mp4',
+     en:'The Starry Night Train, riding through the park.', es:'El Tren de la Noche Estrellada, paseando por el parque.'},
+    {key:'trainmonument', short:'The Monument', name:'Starry Night Train to The Monument', img:'img/opt-ride-train-monument.webp', vid:'ride-train-monument.mp4',
+     en:'The Starry Night Train, riding to the Statue of Liberty.', es:'El Tren de la Noche Estrellada, rumbo a la Estatua de la Libertad.'},
+    {key:'trainlong', short:'Train Long Ride', name:'The Starry Night Train \u2014 Long Ride', img:'img/opt-ride-train.webp', href:'https://geemondc.github.io/starry-night-train/?ride=long',
+     en:'All three train rides in a row \u2014 tap the picture and climb in. It never ends.', es:'Los tres paseos en tren seguidos \u2014 toca la imagen y sube. Nunca termina.'},
+    {key:'sleigh',    short:'Sleigh',    name:'The Sleigh',              img:'img/opt-ride-sleigh.webp', vid:'ride-sleigh.mp4',
+     en:'A horse-drawn sleigh through a snowy village at dusk.', es:'Un trineo tirado por un caballo por un pueblo nevado al atardecer.'},
+    {key:'drive',     short:'Drive',     name:'The Coastal Drive',       img:'img/opt-ride-drive.webp', vid:'ride-drive.mp4',
+     en:'A sunset drive down the Florida coast.', es:'Un paseo al atardecer por la costa de Florida.'},
+    {key:'gondola',   short:'Gondola',   name:'The Gondola over the Falls', img:'img/opt-ride-gondola.webp', vid:'ride-gondola.mp4',
+     en:'A gondola ride over Storybook Falls.', es:'Un viaje en g\u00f3ndola sobre las Cataratas de Cuento.'},
+    {key:'rainbow',   short:'Rainbow',   name:'The Rainbow Falls',       img:'img/opt-ride-gondola.webp', vid:'ride-rainbow.mp4',
+     en:'A ride down toward the falls, into the rainbow mist.', es:'Un paseo hacia las cataratas, dentro de la niebla del arco\u00edris.'},
+    {key:'sub',       short:'Sub',       name:'The Underwater Sub',      img:'img/opt-ride-sub.webp', vid:'ride-sub.mp4',
+     en:'A submarine ride through the coral reef.', es:'Un viaje en submarino por el arrecife de coral.'},
+    {key:'subreef',   short:'Coral Reef', name:'The Coral Reef',          img:'img/opt-ride-sub-reef.webp', vid:'ride-sub-reef.mp4',
+     en:'The Underwater Sub, gliding through the coral reef.', es:'El Submarino, desliz\u00e1ndose por el arrecife de coral.'},
+    {key:'subturtle', short:'Turtles',   name:'The Turtle Channel',      img:'img/opt-ride-sub-turtle.webp', vid:'ride-sub-turtle.mp4',
+     en:'The Underwater Sub, following the turtles.', es:'El Submarino, siguiendo a las tortugas.'},
+    {key:'subjellyfish', short:'Jellyfish', name:'The Jellyfish Gardens', img:'img/opt-ride-sub-jellyfish.webp', vid:'ride-sub-jellyfish.mp4',
+     en:'The Underwater Sub, drifting through the jellyfish garden.', es:'El Submarino, flotando en el jard\u00edn de medusas.'},
+    {key:'sublong',   short:'Sub Long Ride', name:'The Underwater Sub \u2014 Long Ride', img:'img/opt-ride-sub.webp', href:'https://geemondc.github.io/underwater-routes/?ride=long',
+     en:'All four underwater rides in a row \u2014 tap the picture and climb in. It never ends.', es:'Los cuatro paseos submarinos seguidos \u2014 toca la imagen y sube. Nunca termina.'},
+    {key:'space',     short:'Space',     name:'The Space Cockpit',       img:'img/opt-ride-space.webp', vid:'ride-space.mp4',
+     en:'A spaceship ride through a glowing nebula.', es:'Un viaje en nave espacial por una nebulosa brillante.'},
+    {key:'neon',      short:'Neon',      name:'The Neon Universe',       img:'img/opt-ride-neon.webp', vid:'ride-neon.mp4',
+     en:'The same sky turned neon, swirling toward a black hole.', es:'El mismo cielo en ne\u00f3n, girando hacia un agujero negro.'},
+    {key:'broadwalk', short:'Broadwalk', name:'The Broadwalk Bike Ride', img:'img/opt-ride-broadwalk.webp', vid:'ride-broadwalk.mp4',
+     en:'A bike ride down the Hollywood Broadwalk at sunset.', es:'Un paseo en bicicleta por el Broadwalk de Hollywood al atardecer.'},
+    {key:'aurora',    short:'Lift',      name:'The Aurora Lift',         img:'img/opt-ride-aurora.webp', vid:'ride-aurora.mp4',
+     en:'A chairlift ride under the northern lights, up to The Cabin.', es:'Un viaje en telesilla bajo la aurora boreal, hasta La Caba\u00f1a.'},
+    {key:'boat',      short:'Boat',      name:'The Boat Ride',           img:'img/opt-ride-boat.webp', vid:'ride-boat.mp4',
+     en:'Our flagship \u2014 Golden, Bridge, Marina and Sunset, and the Long Ride that joins them all.', es:'Nuestro favorito \u2014 Golden, Bridge, Marina y Sunset, y el Viaje Largo que los une a todos.'},
+    {key:'boatbridge', short:'Bridge',  name:'The Boat Ride \u2014 Bridge', img:'img/ride-boat-bridge.jpg', vid:'ride-boat-bridge.mp4',
+     en:'The Boat Ride, passing under the bridge.', es:'El Paseo en Barco, pasando bajo el puente.'},
+    {key:'boatmarina', short:'Marina',  name:'The Boat Ride \u2014 Marina', img:'img/ride-boat-marina.jpg', vid:'ride-boat-marina.mp4',
+     en:'The Boat Ride, cruising through the marina.', es:'El Paseo en Barco, cruzando la marina.'},
+    {key:'boatsunset', short:'Sunset',  name:'The Boat Ride \u2014 Sunset', img:'img/ride-boat-sunset.jpg', vid:'ride-boat-sunset.mp4',
+     en:'The Boat Ride, sailing into the sunset.', es:'El Paseo en Barco, navegando hacia el atardecer.'},
+    {key:'boatlong',  short:'Boat Long Ride', name:'The Boat Ride \u2014 Long Ride', img:'img/opt-ride-boat.webp', href:'https://geemondc.github.io/boat-ride-v3/?ride=long',
+     en:'All four boat rides in a row \u2014 tap the picture and climb in. It never ends.', es:'Los cuatro paseos en barco seguidos \u2014 toca la imagen y sube. Nunca termina.'},
+    {key:'balloon',   short:'Balloon',   name:'The Balloon Ride',        img:'img/opt-ride-balloon.webp', vid:'ride-balloon.mp4',
+     en:'A balloon ride over Temple Valley at golden hour.', es:'Un paseo en globo sobre el Valle del Templo a la hora dorada.'},
+    {key:'drift',     short:'Valley Drift', name:'Temple Valley Drift', img:'img/opt-ride-balloon-side.webp', vid:'ride-drift.mp4', href:'https://geemondc.github.io/balloon-ride/',
+     en:'The endless one \u2014 tap the picture and climb in. You drift over Temple Valley and it never ends.', es:'El interminable \u2014 toca la imagen y sube. Derivas sobre el Valle del Templo y nunca termina.'},
+    {key:'forward',   short:'Forward',   name:'Forward Drift',         img:'img/opt-ride-balloon-fwd.webp', vid:'ride-forward.mp4', href:'https://geemondc.github.io/balloon-ride-forward/',
+     en:'The endless one, coming at you \u2014 tap the picture and climb in. Balloons drift past you over Temple Valley.', es:'El interminable, viniendo hacia ti \u2014 toca la imagen y sube. Los globos pasan junto a ti sobre el Valle del Templo.'}
+  ];
+  var ES = {
+    navStore:'Fotos Vivientes', navTheater:'El Teatro', navCards:'Tarjetas Vivientes', navPopup:'Tarjetas Pop-Up', navNotes:'Notas Vivientes', navFirstClass:'Primera Clase', navRides:'Paseos',
+    darkBtn:'Oscuro', qrTitle:'Escanea para abrir esta p\u00e1gina',
+    title:'Los Paseos', shelf:'Veinticinco paseos, gratis para ver.',
+    slide:'Recorre los nombres arriba \u2014 toca uno y el paseo se reproduce.',
+    go:'Ver los paseos \u2192', allTen:'Los veinticinco paseos', tapClose:'Toca para cerrar', of:'de'
+  };
+  var lang = 'en', cur = 0;
+  var $ = function(id){ return document.getElementById(id); };
+  var picker = $('picker'), list = $('rdList'), vid = $('frameVid'), blur = $('frameBlur');
+
+  RIDES.forEach(function(r, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = r.short; b.setAttribute('data-i', i);
+    b.addEventListener('click', function(){ go(i); });
+    picker.appendChild(b);
+    var row = document.createElement('button');
+    row.type = 'button'; row.className = 'fcRow'; row.setAttribute('data-i', i);
+    row.innerHTML = '<span class="fcN">' + (i + 1) + '</span><span class="fcNm"></span><span class="fcOc"></span>';
+    row.querySelector('.fcNm').textContent = r.name;
+    row.addEventListener('click', function(){ go(i); window.scrollTo({top:0, behavior:'smooth'}); });
+    list.appendChild(row);
+  });
+
+  function render(){
+    var r = RIDES[cur];
+    blur.style.backgroundImage = 'url("' + r.img + '")';
+    vid.poster = r.img;
+    var ff = $('frameFrame'), fb = $('frameFsBtn');
+    if (!r.vid) {
+      if (vid.getAttribute('src')) { vid.removeAttribute('src'); vid.load(); }
+      vid.classList.remove('fading');
+      if (r.href) { ff.style.display = 'block'; if (ff.getAttribute('src') !== r.href) ff.src = r.href; fb.style.display = 'block'; }
+    } else {
+      ff.style.display = 'none'; if (ff.getAttribute('src')) ff.removeAttribute('src'); fb.style.display = 'block';
+      vid.classList.add('fading');
+      if (vid.getAttribute('src') !== r.vid) vid.src = r.vid;
+      vid.oncanplay = function(){ vid.classList.remove('fading'); };
+      var pr = vid.play(); if (pr) pr.catch(function(){});
+    }
+    $('rdName').textContent = r.name;
+    $('rdLine').textContent = (lang === 'es') ? r.es : r.en;
+    $('fcCount').textContent = r.name + ' \u00b7 ' + (cur + 1) + ' ' + ((lang === 'es') ? ES.of : 'of') + ' ' + RIDES.length;
+    var pbtns = picker.querySelectorAll('button');
+    for (var i = 0; i < pbtns.length; i++) pbtns[i].classList.toggle('on', i === cur);
+    var rows = list.querySelectorAll('.fcRow');
+    for (var j = 0; j < rows.length; j++){
+      rows[j].classList.toggle('on', j === cur);
+      rows[j].querySelector('.fcOc').textContent = (lang === 'es') ? RIDES[j].es : RIDES[j].en;
+    }
+    $('fcPrev').classList.toggle('off', cur === 0);
+    $('fcNext').classList.toggle('off', cur === RIDES.length - 1);
+    var on = pbtns[cur];
+    if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  }
+  function go(i){ if (i < 0 || i >= RIDES.length) return; cur = i; render(); }
+  $('frameFsBtn').addEventListener('click', function(e){ e.stopPropagation(); openFs(); });
+  $('fcPrev').addEventListener('click', function(){ go(cur - 1); });
+  $('fcNext').addEventListener('click', function(){ go(cur + 1); });
+  document.addEventListener('keydown', function(e){
+    if ($('fs').classList.contains('show')){ if (e.key === 'Escape') closeFs(); return; }
+    if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'ArrowRight') go(cur + 1);
+  });
+  var tx = null;
+  var frame = $('frame');
+  frame.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  frame.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 48){ go(cur + (dx < 0 ? 1 : -1)); }
+  }, {passive:true});
+  function openFs(){ if (RIDES[cur].href) { $('fsFrame').src = RIDES[cur].href; $('fs').classList.add('has-frame'); $('fs').classList.add('show'); return; } var v = $('fsVid'); v.poster = RIDES[cur].img; v.src = RIDES[cur].vid; $('fs').classList.add('show'); var p = v.play(); if (p) p.catch(function(){}); }
+  function closeFs(){ var v = $('fsVid'); v.pause(); v.removeAttribute('src'); v.load(); var f = $('fsFrame'); if (f) f.removeAttribute('src'); $('fs').classList.remove('has-frame'); $('fs').classList.remove('show'); }
+  window.addEventListener('message', function(e){ if (e.data === 'lc-close-fs') closeFs(); });
+  $('fs').addEventListener('click', closeFs);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeFs(); });
+
+  /* intro */
+  function closeIntro(){ $('rdIntro').style.display = 'none'; }
+  $('rdGo').addEventListener('click', closeIntro);
+  $('rdClose').addEventListener('click', closeIntro);
+
+  /* header furniture: language, dark, QR — the site pattern */
+  var tagged = document.querySelectorAll('[data-i18n]');
+  tagged.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
+  function setLang(l){
+    lang = l;
+    tagged.forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      el.innerHTML = (l === 'es' && ES[k]) ? ES[k] : el.getAttribute('data-en');
+    });
+    document.documentElement.lang = l;
+    document.title = (l === 'es') ? 'Los Paseos \u2014 Fotos Vivientes' : 'The Rides \u2014 Living Photos';
+    $('langBtn').textContent = (l === 'es') ? 'English' : 'Espa\u00f1ol';
+    $('rdLang').textContent = (l === 'es') ? 'English' : 'Espa\u00f1ol';
+    $('langBtn').setAttribute('aria-pressed', l === 'es' ? 'true' : 'false');
+    $('langBtn').classList.toggle('on', l === 'es');
+    $('rdLang').classList.toggle('on', l === 'es');
+    render();
+  }
+  $('langBtn').addEventListener('click', function(){ setLang(lang === 'en' ? 'es' : 'en'); });
+  $('rdLang').addEventListener('click', function(){ setLang(lang === 'en' ? 'es' : 'en'); });
+  $('darkBtn').addEventListener('click', function(){
+    var on = document.body.classList.toggle('dark');
+    $('darkBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('darkBtn').classList.toggle('on', on);
+  });
+
+  var QRM = [
+    "11111110010111001001101111111",
+    "10000010000000110110101000001",
+    "10111010111010111001101011101",
+    "10111010110001111111001011101",
+    "10111010110011001111101011101",
+    "10000010111100110100001000001",
+    "11111110101010101010101111111",
+    "00000000110100010010100000000",
+    "10111110011100000100101111100",
+    "10100001000001001011111110001",
+    "00011010110101110110111010000",
+    "11000000001001001001100101010",
+    "10111010101010100101000001100",
+    "00110001000100000111101110001",
+    "11101011000010011100000111100",
+    "10101000101010100000011110010",
+    "00010110100100011101000001100",
+    "10001100011111101111111110101",
+    "10011110011001111000011010100",
+    "10100101110011011000000000010",
+    "10100111100110110110111110111",
+    "00000000101000001111100011111",
+    "11111110000110010101101011100",
+    "10000010111100111001100010011",
+    "10111010101100010100111110100",
+    "10111010110110101001100001111",
+    "10111010111000011111011111110",
+    "10000010010010110010101011010",
+    "11111110111111100101011111100"
+  ];
+  var qrDrawn = false;
+  function drawQR(){
+    var cv = $('qrCanvas'), ctx = cv.getContext('2d');
+    var n = QRM.length, quiet = 2, cell = Math.floor(cv.width / (n + quiet * 2));
+    var off = Math.floor((cv.width - cell * n) / 2);
+    ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#17110d';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+      if (QRM[r].charAt(c) === '1') ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+    qrDrawn = true;
+  }
+  $('qrBtn').addEventListener('click', function(){
+    var show = $('rdQrCard').classList.toggle('show');
+    $('qrBtn').setAttribute('aria-pressed', show ? 'true' : 'false');
+    $('qrBtn').classList.toggle('on', show);
+    if (show && !qrDrawn) drawQR();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
