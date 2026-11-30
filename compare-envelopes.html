@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compare — Living Cards page</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #14161c; color: #f2f2f2; display: flex; flex-direction: column; height: 100vh; }
+  header { padding: 10px 14px; text-align: center; border-bottom: 1px solid #2c303c; }
+  header h1 { font-size: 17px; font-weight: 700; }
+  header p { font-size: 12.5px; color: #b9bec9; margin-top: 3px; }
+  .panels { flex: 1; display: flex; flex-direction: row; min-height: 0; }
+  .panel { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .panel + .panel { border-left: 2px solid #2c303c; }
+  .label { padding: 8px 10px; font-size: 13.5px; font-weight: 700; text-align: center; letter-spacing: .02em; }
+  .label.current { background: #274b73; }
+  .label.new { background: #7c2d47; }
+  .label span { display: block; font-size: 11.5px; font-weight: 400; color: #e6e9f0; margin-top: 2px; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  @media (max-width: 760px) {
+    body { height: auto; }
+    .panels { flex-direction: column; }
+    .panel + .panel { border-left: 0; border-top: 2px solid #2c303c; }
+    iframe { height: 92vh; flex: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Living Cards page — side by side</h1>
+  <p>Your live page is untouched. The new version is a preview only — nothing is for sale on it yet.</p>
+</header>
+<div class="panels">
+  <div class="panel">
+    <div class="label current">CURRENT<span>live today at thelivingphotos.com</span></div>
+    <iframe src="https://thelivingphotos.com/envelopes.html" title="Current live page"></iframe>
+  </div>
+  <div class="panel">
+    <div class="label new">NEW<span>Perplexity's version — preview, not live</span></div>
+    <iframe src="https://thelivingphotos.com/envelopes-perplexity-preview.html?v=1130" title="Perplexity preview version"></iframe>
+  </div>
+</div>
+</body>
+</html>
