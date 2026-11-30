@@ -524,7 +524,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
     <div class="hero-wait">Our friends, sharing — painting on its way</div>
     <div class="hero-furn">
       <h1>Living Cards, Envelopes &amp; Notes</h1>
-      <div class="counts" data-i18n="counts">12 colors &middot; 98 cards &middot; 30 living notes</div>
+      <div class="counts" data-i18n="counts">12 colors &middot; 98 cards &middot; 4 living notes so far</div>
       <div class="brandline">Photo Letters by Living Photos</div>
       <div class="hero-qr" id="qrCard">
         <div class="qrtitle" data-i18n="qrTitle">Scan to open this page</div>
@@ -534,7 +534,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
   </div>
   <div class="shopbox">
     <div class="sb-lights" id="sbLights" aria-hidden="true"></div>
-    <p class="sb-line" data-i18n="sbLine">A Living Card is $1. Pick a design, write your words, share the link yourself.</p>
+    <p class="sb-line" data-i18n="sbLine">A $1 animated card that opens like a real envelope. You write your words, then you send the link.</p>
     <div class="sb-bundles">
       <a class="sb-pill" href="https://buy.stripe.com/6oU00j68neLRf9NbpEbsc06" target="_blank" rel="noopener" data-i18n="pill1"><b>$1</b> each</a>
       <a class="sb-pill" href="https://buy.stripe.com/fZucN52WbcDJgdR51gbsc07" target="_blank" rel="noopener"><b>5 for $3</b></a>
@@ -542,6 +542,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
     </div>
     <div class="sb-notes">
     <p class="sb-note" data-i18n="sbNote4">First Class cards are $1.50 each and aren't part of the bundles.</p>
+    <p class="sb-note"><a href="#holiday" data-i18n="holidayLink" style="color:inherit">Christmas, Hanukkah and New Year cards are ready. See them &darr;</a></p>
     </div>
   </div>
 
@@ -619,6 +620,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
       <p data-i18n="beatFc3">These don't mix and match.</p>
       <p data-i18n="beatFc4">First Class cards are $1.50 each and they aren't sold in bundles.</p>
       <a class="beat-btn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" data-i18n="beatFcBtn">See the First Class cards</a>
+      <p data-i18n="viewerNote" style="font-size:13.5px;opacity:.85;margin-top:8px">Next, your card opens in our card viewer, which has a different web address.</p>
     </div>
   </div>
   <style>
@@ -631,7 +633,8 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
       <h3>Pop-Up Cards</h3>
       <p>Cards that open into little worlds — a tree that lights itself, a sea in an envelope, a cake whose candles light one by one.</p>
       <p>$1 each.</p>
-      <a class="beat-btn" href="https://geemondc.github.io/pop-up-cards/">See the Pop-Up Cards</a>
+      <a class="beat-btn" href="https://geemondc.github.io/pop-up-cards/" data-i18n="popBtn">See the Pop-Up Cards</a>
+      <p data-i18n="viewerNote2" style="font-size:13.5px;opacity:.85;margin-top:8px">Next, your card opens in our card viewer, which has a different web address.</p>
     </div>
   </div>
 </section>
@@ -793,6 +796,7 @@ body.dark .lc-animp{background:#241c12}
       <h3 data-i18n="fcDoorH">First Class — our most formal.</h3>
       <p data-i18n="fcDoorLine">First Class cards are $1.50 each and they aren't sold in bundles.</p>
       <a class="fcdoor-btn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" data-i18n="fcDoorBtn">See the First Class cards →</a>
+      <p data-i18n="viewerNote3" style="font-size:13.5px;opacity:.85;margin-top:8px">Next, your card opens in our card viewer, which has a different web address.</p>
     </div>
 </section>
 <script>
@@ -836,7 +840,7 @@ body.dark .lc-animp{background:#241c12}
 <section id="notes">
   <div class="sec-head">
     <h2 data-i18n="notesH">The Living Notes</h2>
-    <p data-i18n="notesP">No envelope, no occasion — just a folded note, passed hand to hand. Tap one and watch it unfold.</p>
+    <p data-i18n="notesP">No envelope, no occasion — just a folded note, passed hand to hand. Tap one and watch it unfold — $1 a note, and the card packs cover notes too.</p>
   </div>
   <div class="grid notes-grid">
     <a class="tile ctile note-tile" href="https://thelivingphotos.com/living-notes/?to=Friend&from=Me" target="_blank" rel="noopener">
@@ -863,6 +867,7 @@ body.dark .lc-animp{background:#241c12}
 
   <h3 class="fam" style="text-align:center;margin:28px auto 4px">And the colorful origami ones</h3>
   <p style="text-align:center;font-style:italic;color:#8a6d2f;margin:0 auto 14px;max-width:540px">Notes folded into shapes — with your words right on them. Tap one and watch it unfold.</p>
+  <p data-i18n="viewerNote4" style="text-align:center;font-size:13.5px;color:#8a6d2f;margin:-8px auto 14px;max-width:540px">These open in our card viewer, which has a different web address.</p>
   <div class="grid notes-grid">
     <a class="tile ctile note-tile" href="https://futurereadyorigami.lovable.app" target="_blank" rel="noopener">
       <div class="mini note-mini"><img class="scene" src="https://geemondc.github.io/living-notes/shape-crane.png" alt="Origami Crane — a blue paper crane note" loading="lazy" style="object-fit:contain;background:#faf5ea"></div>
@@ -1022,6 +1027,102 @@ body.dark .lc-animp{background:#241c12}
       });
     })();
     </script>
+    <h3 class="fam" id="holiday">Occasions</h3>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=christmas&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/christmas.jpg" alt="Christmas — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Christmas</div>
+      <div class="topen">The Tree Lights Up</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=hanukkah&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/hanukkah.jpg" alt="Hanukkah — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Hanukkah</div>
+      <div class="topen">The Menorah Lights Up</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=xmas&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/snowglobe.jpg" alt="Snow Globe — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Snow Globe</div>
+      <div class="topen">Snow Globe</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/bigview.jpg" alt="The Big View fireworks — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Happy New Year</div>
+      <div class="topen">The Big View fireworks</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=thanksgiving&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/thanksgiving.jpg" alt="Thanksgiving — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Thanksgiving</div>
+      <div class="topen">The Turkey Arrives</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=partytime&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/partytime.jpg" alt="The Birthday Room — the scene inside"><span class="ctag">Living card</span></div>
+      <div class="tname">Party Time</div>
+      <div class="topen">The Birthday Room</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=birthday&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/balloonburst.jpg" alt="The Birthday Room — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Birthday Card</div>
+      <div class="topen">The Birthday Room</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=biglove&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/biglove.jpg" alt="The Big Heart garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">Love Card</div>
+      <div class="topen">The Big Heart garden</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=wedding&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/wedding.jpg" alt="The Wedding Garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Wedding Card</div>
+      <div class="topen">The Wedding Garden</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=barmitzvah&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/barmitzvah.jpg" alt="The Bar Mitzvah Hall — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Bar Mitzvah Card</div>
+      <div class="topen">The Bar Mitzvah Hall</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=surprise&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/surprise.jpg" alt="The Surprise Room — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Surprise Card</div>
+      <div class="topen">The Surprise Room</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=graduation&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/graduation.jpg" alt="The Graduation Green — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Graduation Card</div>
+      <div class="topen">The Graduation Green</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=baby&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/baby-nursery.jpg" alt="The Nursery — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Baby Card</div>
+      <div class="topen">The Nursery</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=anniversary&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/anniversary-toast.jpg" alt="The Golden Hour Toast — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Anniversary Card</div>
+      <div class="topen">The Golden Hour Toast</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=congratulations&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/congratulations-trophy.jpg" alt="The Big Win — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Congratulations Card</div>
+      <div class="topen">The Big Win</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=partyroom&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/birthday-table.jpg" alt="The Birthday Table — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Birthday Table Card</div>
+      <div class="topen">The Birthday Table</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=fireside&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/fireside.jpg" alt="The Fireside — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Fireside Card</div>
+      <div class="topen">The Fireside</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=sympathy&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/sympathy-garden.jpg" alt="The Quiet Garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Sympathy Card</div>
+      <div class="topen">The Quiet Garden</div>
+    </a>
+    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=thinking&to=Friend&from=Me" target="_blank" rel="noopener">
+      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/thinking-garden.jpg" alt="The Golden Garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
+      <div class="tname">The Thinking of You Card</div>
+      <div class="topen">The Golden Garden</div>
+    </a>
     <h3 class="fam">School</h3>
     <p class="fam-note band-note">School favorites, for game day and every day — pick the player who looks like your kid.</p>
     <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=bkboys&to=Friend&from=Me" target="_blank" rel="noopener">
@@ -1141,103 +1242,6 @@ body.dark .lc-animp{background:#241c12}
       <div class="tname">Baseball — HOME RUN</div>
       <div class="topen">Baseball — Night &middot; Adults</div>
     </a>
-    <h3 class="fam">Occasions</h3>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/bigview.jpg" alt="The Big View fireworks — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Happy New Year</div>
-      <div class="topen">The Big View fireworks</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=xmas&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/snowglobe.jpg" alt="Snow Globe — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Snow Globe</div>
-      <div class="topen">Snow Globe</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=thanksgiving&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/thanksgiving.jpg" alt="Thanksgiving — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Thanksgiving</div>
-      <div class="topen">The Turkey Arrives</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=hanukkah&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/hanukkah.jpg" alt="Hanukkah — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Hanukkah</div>
-      <div class="topen">The Menorah Lights Up</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=christmas&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/christmas.jpg" alt="Christmas — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Christmas</div>
-      <div class="topen">The Tree Lights Up</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=partytime&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/partytime.jpg" alt="The Birthday Room — the scene inside"><span class="ctag">Living card</span></div>
-      <div class="tname">Party Time</div>
-      <div class="topen">The Birthday Room</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=birthday&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/balloonburst.jpg" alt="The Birthday Room — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Birthday Card</div>
-      <div class="topen">The Birthday Room</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=biglove&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/biglove.jpg" alt="The Big Heart garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">Love Card</div>
-      <div class="topen">The Big Heart garden</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=wedding&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/wedding.jpg" alt="The Wedding Garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Wedding Card</div>
-      <div class="topen">The Wedding Garden</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=barmitzvah&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/barmitzvah.jpg" alt="The Bar Mitzvah Hall — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Bar Mitzvah Card</div>
-      <div class="topen">The Bar Mitzvah Hall</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=surprise&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/surprise.jpg" alt="The Surprise Room — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Surprise Card</div>
-      <div class="topen">The Surprise Room</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=graduation&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/graduation.jpg" alt="The Graduation Green — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Graduation Card</div>
-      <div class="topen">The Graduation Green</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=baby&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/baby-nursery.jpg" alt="The Nursery — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Baby Card</div>
-      <div class="topen">The Nursery</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=anniversary&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/anniversary-toast.jpg" alt="The Golden Hour Toast — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Anniversary Card</div>
-      <div class="topen">The Golden Hour Toast</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=congratulations&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/congratulations-trophy.jpg" alt="The Big Win — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Congratulations Card</div>
-      <div class="topen">The Big Win</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=partyroom&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/birthday-table.jpg" alt="The Birthday Table — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Birthday Table Card</div>
-      <div class="topen">The Birthday Table</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=fireside&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/fireside.jpg" alt="The Fireside — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Fireside Card</div>
-      <div class="topen">The Fireside</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=sympathy&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/sympathy-garden.jpg" alt="The Quiet Garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Sympathy Card</div>
-      <div class="topen">The Quiet Garden</div>
-    </a>
-    <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=thinking&to=Friend&from=Me" target="_blank" rel="noopener">
-      <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/thinking-garden.jpg" alt="The Golden Garden — the scene inside" loading="lazy"><div class="ctag">Living card</div></div>
-      <div class="tname">The Thinking of You Card</div>
-      <div class="topen">The Golden Garden</div>
-    </a>
-    <h3 class="fam">Sports & Games</h3>
     <h3 class="fam">Nature & Places</h3>
     <a class="tile ctile" href="https://geemondc.github.io/living-card-sample/?card=beachday&to=Friend&from=Me" target="_blank" rel="noopener">
       <div class="mini"><img class="scene" src="https://geemondc.github.io/living-cards-site/thumbs/beachday.jpg" alt="Bay at Golden Hour — the scene inside" loading="lazy"><span class="ctag">Living card</span></div>
@@ -1408,6 +1412,134 @@ body.dark .lc-pair{background:#241c12}
       <div class="lc-scenes" id="lcMarkedCards" role="radiogroup" aria-label="Your marked cards"></div>
     </div>
     <p class="lc-fam" data-i18n="lcLivingH">Living cards</p>
+    <p class="lc-fam">Occasions</p>
+    <div class="lc-scenes" role="radiogroup" aria-label="Cards — Occasions">
+      <button type="button" class="lc-scene lc-cardp" data-pick="christmas" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/christmas.jpg" alt="Christmas — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Christmas</span>
+        <span class="lc-scene-s">The Tree Lights Up</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="hanukkah" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/hanukkah.jpg" alt="Hanukkah — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Hanukkah</span>
+        <span class="lc-scene-s">The Menorah Lights Up</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="xmas" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/snowglobe.jpg" alt="Snow Globe — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Snow Globe</span>
+        <span class="lc-scene-s">Snow Globe</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="bigview" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/bigview.jpg" alt="Happy New Year — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Happy New Year</span>
+        <span class="lc-scene-s">The Big View fireworks</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="thanksgiving" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/thanksgiving.jpg" alt="Thanksgiving — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Thanksgiving</span>
+        <span class="lc-scene-s">The Turkey Arrives</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="christmasmorning" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/christmasmorning.jpg" alt="The Christmas Morning Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Christmas Morning Card</span>
+        <span class="lc-scene-s">Christmas Morning</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="christmastree" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/christmastree.jpg" alt="The Trimming the Tree Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Trimming the Tree Card</span>
+        <span class="lc-scene-s">Trimming the Tree</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="treelighting" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/treelighting.jpg" alt="The Tree Lighting Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Tree Lighting Card</span>
+        <span class="lc-scene-s">The Tree Lighting</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="partytime" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/partytime.jpg" alt="Party Time — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Party Time</span>
+        <span class="lc-scene-s">The Birthday Room</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="birthday" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/balloonburst.jpg" alt="Birthday Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Birthday Card</span>
+        <span class="lc-scene-s">The Birthday Room</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp on" data-pick="biglove" data-paid="1" aria-pressed="true">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/biglove.jpg" alt="Love Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Love Card</span>
+        <span class="lc-scene-s">The Big Heart garden</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="wedding" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/wedding.jpg" alt="The Wedding Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Wedding Card</span>
+        <span class="lc-scene-s">The Wedding Garden</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="barmitzvah" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/barmitzvah.jpg" alt="The Bar Mitzvah Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Bar Mitzvah Card</span>
+        <span class="lc-scene-s">The Bar Mitzvah Hall</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="surprise" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/surprise.jpg" alt="The Surprise Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Surprise Card</span>
+        <span class="lc-scene-s">The Surprise Room</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="graduation" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/graduation.jpg" alt="The Graduation Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Graduation Card</span>
+        <span class="lc-scene-s">The Graduation Green</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="baby" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/baby.jpg" alt="The Baby Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Baby Card</span>
+        <span class="lc-scene-s">Balloons float away</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="anniversary" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/anniversary.jpg" alt="The Anniversary Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Anniversary Card</span>
+        <span class="lc-scene-s">Gold confetti falls</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="congratulations" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/congratulations.jpg" alt="The Congratulations Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Congratulations Card</span>
+        <span class="lc-scene-s">Confetti falls</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="partyroom" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/partyroom.jpg" alt="The Birthday Table Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Birthday Table Card</span>
+        <span class="lc-scene-s">Confetti bursts</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="fireside" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/fireside.jpg" alt="The Fireside Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Fireside Card</span>
+        <span class="lc-scene-s">A fire lights</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="sympathy" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/sympathy.jpg" alt="The Sympathy Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Sympathy Card</span>
+        <span class="lc-scene-s">Petals drift down</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="thinking" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/thinking.jpg" alt="The Thinking of You Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Thinking of You Card</span>
+        <span class="lc-scene-s">Petals drift in the light</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="heart" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/heart.jpg" alt="The Love Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Love Card</span>
+        <span class="lc-scene-s">With love</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="mothersday" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/mothersday.jpg" alt="The Mother's Day Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Mother's Day Card</span>
+        <span class="lc-scene-s">A Garden Breakfast</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="fathersday" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/fathersday.jpg" alt="The Father's Day Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Father's Day Card</span>
+        <span class="lc-scene-s">First Tee at Sunrise</span>
+      </button>
+    </div>
     <p class="lc-fam">School</p>
     <div class="lc-scenes" role="radiogroup" aria-label="Cards — School">
       <button type="button" class="lc-scene lc-cardp" data-pick="bkboys" data-paid="1" aria-pressed="false">
@@ -1547,134 +1679,6 @@ body.dark .lc-pair{background:#241c12}
         <img src="https://geemondc.github.io/living-cards-site/thumbs/drumline.jpg" alt="The Drumline Card — the scene inside" loading="lazy">
         <span class="lc-scene-t">The Drumline Card</span>
         <span class="lc-scene-s">The big finish under the lights</span>
-      </button>
-    </div>
-    <p class="lc-fam">Occasions</p>
-    <div class="lc-scenes" role="radiogroup" aria-label="Cards — Occasions">
-      <button type="button" class="lc-scene lc-cardp" data-pick="bigview" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/bigview.jpg" alt="Happy New Year — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Happy New Year</span>
-        <span class="lc-scene-s">The Big View fireworks</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="xmas" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/snowglobe.jpg" alt="Snow Globe — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Snow Globe</span>
-        <span class="lc-scene-s">Snow Globe</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="thanksgiving" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/thanksgiving.jpg" alt="Thanksgiving — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Thanksgiving</span>
-        <span class="lc-scene-s">The Turkey Arrives</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="hanukkah" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/hanukkah.jpg" alt="Hanukkah — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Hanukkah</span>
-        <span class="lc-scene-s">The Menorah Lights Up</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="christmas" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/christmas.jpg" alt="Christmas — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Christmas</span>
-        <span class="lc-scene-s">The Tree Lights Up</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="christmasmorning" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/christmasmorning.jpg" alt="The Christmas Morning Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Christmas Morning Card</span>
-        <span class="lc-scene-s">Christmas Morning</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="christmastree" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/christmastree.jpg" alt="The Trimming the Tree Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Trimming the Tree Card</span>
-        <span class="lc-scene-s">Trimming the Tree</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="treelighting" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/treelighting.jpg" alt="The Tree Lighting Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Tree Lighting Card</span>
-        <span class="lc-scene-s">The Tree Lighting</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="partytime" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/partytime.jpg" alt="Party Time — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Party Time</span>
-        <span class="lc-scene-s">The Birthday Room</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="birthday" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/balloonburst.jpg" alt="Birthday Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Birthday Card</span>
-        <span class="lc-scene-s">The Birthday Room</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp on" data-pick="biglove" data-paid="1" aria-pressed="true">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/biglove.jpg" alt="Love Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Love Card</span>
-        <span class="lc-scene-s">The Big Heart garden</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="wedding" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/wedding.jpg" alt="The Wedding Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Wedding Card</span>
-        <span class="lc-scene-s">The Wedding Garden</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="barmitzvah" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/barmitzvah.jpg" alt="The Bar Mitzvah Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Bar Mitzvah Card</span>
-        <span class="lc-scene-s">The Bar Mitzvah Hall</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="surprise" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/surprise.jpg" alt="The Surprise Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Surprise Card</span>
-        <span class="lc-scene-s">The Surprise Room</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="graduation" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/graduation.jpg" alt="The Graduation Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Graduation Card</span>
-        <span class="lc-scene-s">The Graduation Green</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="baby" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/baby.jpg" alt="The Baby Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Baby Card</span>
-        <span class="lc-scene-s">Balloons float away</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="anniversary" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/anniversary.jpg" alt="The Anniversary Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Anniversary Card</span>
-        <span class="lc-scene-s">Gold confetti falls</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="congratulations" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/congratulations.jpg" alt="The Congratulations Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Congratulations Card</span>
-        <span class="lc-scene-s">Confetti falls</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="partyroom" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/partyroom.jpg" alt="The Birthday Table Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Birthday Table Card</span>
-        <span class="lc-scene-s">Confetti bursts</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="fireside" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/fireside.jpg" alt="The Fireside Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Fireside Card</span>
-        <span class="lc-scene-s">A fire lights</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="sympathy" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/sympathy.jpg" alt="The Sympathy Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Sympathy Card</span>
-        <span class="lc-scene-s">Petals drift down</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="thinking" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/thinking.jpg" alt="The Thinking of You Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Thinking of You Card</span>
-        <span class="lc-scene-s">Petals drift in the light</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="heart" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/heart.jpg" alt="The Love Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Love Card</span>
-        <span class="lc-scene-s">With love</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="mothersday" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/mothersday.jpg" alt="The Mother's Day Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Mother's Day Card</span>
-        <span class="lc-scene-s">A Garden Breakfast</span>
-      </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="fathersday" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/fathersday.jpg" alt="The Father's Day Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Father's Day Card</span>
-        <span class="lc-scene-s">First Tee at Sunrise</span>
       </button>
     </div>
     <p class="lc-fam">Rides</p>
@@ -2210,6 +2214,16 @@ body.dark .lc-pair{background:#241c12}
 })();
 </script>
 
+<section class="beats" id="faq" aria-label="Questions">
+  <div class="beat"><div class="btxt">
+    <h3 data-i18n="faqH">Questions</h3>
+    <p><b data-i18n="fq1">What do I get?</b><br><span data-i18n="fa1">A link to your card. When someone opens it, the envelope opens and your words appear.</span></p>
+    <p><b data-i18n="fq2">What does the person need to open it?</b><br><span data-i18n="fa2">Any phone. There&rsquo;s no app and no account.</span></p>
+    <p><b data-i18n="fq3">How long does the link work?</b><br><span data-i18n="fa3">The link keeps working.</span></p>
+    <p><b data-i18n="fq4">I lost my link or pack code.</b><br><span data-i18n="fa4">Write to us at <a href="mailto:geemondc@gmail.com">geemondc@gmail.com</a>. We can resend it from our records.</span></p>
+    <p><b data-i18n="fq5">Can I get a refund?</b><br><span data-i18n="fa5">Cards are digital and made to order. If a card fails to open or arrives wrong, we&rsquo;ll refund it.</span></p>
+  </div></div>
+</section>
 <footer>Living Photos &middot; thelivingphotos.com</footer>
 <script>
 /* For-sale-sign bulbs: fill the price box's border zone with small round
@@ -2244,10 +2258,22 @@ body.dark .lc-pair{background:#241c12}
    for this page's canonical URL). Mirror 1:1 on store + theater. */
 (function(){
   var ES = {
+    holidayLink:'Las tarjetas de Navidad, Jan\u00faca y A\u00f1o Nuevo est\u00e1n listas. M\u00edralas &darr;',
+    viewerNote:'Tu tarjeta se abre en nuestro visor de tarjetas, que tiene otra direcci\u00f3n web.',
+    viewerNote2:'Tu tarjeta se abre en nuestro visor de tarjetas, que tiene otra direcci\u00f3n web.',
+    viewerNote3:'Tu tarjeta se abre en nuestro visor de tarjetas, que tiene otra direcci\u00f3n web.',
+    viewerNote4:'Estas se abren en nuestro visor de tarjetas, que tiene otra direcci\u00f3n web.',
+    popBtn:'Mira las tarjetas Pop-Up',
+    faqH:'Preguntas',
+    fq1:'\u00bfQu\u00e9 recibo?', fa1:'Un enlace a tu tarjeta. Cuando alguien lo abre, el sobre se abre y aparecen tus palabras.',
+    fq2:'\u00bfQu\u00e9 necesita la persona para abrirla?', fa2:'Cualquier tel\u00e9fono. No necesita app ni cuenta.',
+    fq3:'\u00bfCu\u00e1nto dura el enlace?', fa3:'El enlace sigue funcionando.',
+    fq4:'Perd\u00ed mi enlace o mi c\u00f3digo de paquete.', fa4:'Escr\u00edbenos a <a href="mailto:geemondc@gmail.com">geemondc@gmail.com</a>. Podemos reenviarlo desde nuestros registros.',
+    fq5:'\u00bfPuedo pedir un reembolso?', fa5:'Las tarjetas son digitales y se hacen a pedido. Si una tarjeta no abre o llega mal, te devolvemos el dinero.',
     fcDoorH:'First Class — lo más formal.', fcDoorLine:'Las tarjetas First Class cuestan $1.50 cada una y no forman parte de los paquetes.', fcDoorBtn:'Mira las tarjetas First Class →',
     navStore:'Fotos Vivientes', navTheater:'El Teatro', navCards:'Tarjetas Vivientes', navNotes:'Notas Vivientes', navFirstClass:'Primera Clase', navRides:'Paseos',
     darkBtn:'Oscuro', qrTitle:'Escanea para abrir esta p\u00e1gina',
-    counts:'12 colores \u00b7 98 tarjetas \u00b7 30 notas vivientes',
+    counts:'12 colores \u00b7 98 tarjetas \u00b7 4 notas vivientes por ahora',
     beatHowH:'Cómo funciona',
     beatHow1:'Toca un sobre y míralo abrirse.',
     beatHow2:'Elige una tarjeta. Escribe tus palabras.',
@@ -2273,7 +2299,7 @@ body.dark .lc-pair{background:#241c12}
     explainerPhoto:'Una Foto Viviente toma una de tus fotos y la despierta suavemente con luz. La misma foto viaja del día brillante al atardecer dorado y a la noche: los colores se calientan, las luces se encienden, el ambiente cambia. Nada en la foto se mueve. Es tu foto, viva con luz.',
     explainerCard:'Una Tarjeta Viviente es una pequeña película de dibujos animados que llega en un sobre. La tocas para abrirla y, adentro, los personajes hacen algo de verdad: meten el gol, rompen la cinta de la meta, apagan las velitas, en un ciclo de seis segundos que se repite una y otra vez, terminando en el momento feliz con tu mensaje dentro de la tarjeta.',
     explainerClose:'Una es una foto que brilla. La otra es un momento que sucede.',
-    sbLine:'Una Tarjeta Viviente cuesta $1. Elige un dise\u00f1o, escribe tus palabras y comparte el enlace t\u00fa mismo.',
+    sbLine:'Una tarjeta animada de $1 que se abre como un sobre de verdad. T\u00fa escribes tus palabras y luego env\u00edas el enlace.',
     pill1:'<b>$1</b> cada una',
     sbNote1:'Una tarjeta es gratis: la Emerald de First Class, aquí mismo abajo.',
     sbNote2:'Combina como quieras: cualquier sobre puede llevar cualquier tarjeta, solo pide.',
@@ -2296,7 +2322,7 @@ body.dark .lc-pair{background:#241c12}
     kindsP:'Sobres que se abren solos \u00b7 tarjetas vivientes por s\u00ed solas \u00b7 notas vivientes dobladas \u00b7 sobres especiales. Toca un tipo para saltar a \u00e9l.',
     envH:'El sobre \u2014 dos opciones', envP:'Ya no hay que recorrer noventa sobres. Elige un color, elige una animaci\u00f3n. Eso es todo.',
     nameWhyH:'\u00bfPor qu\u00e9 esos nombres?', nameWhy1:'El nombre te dice qu\u00e9 se reproduce cuando se abre el sello.', nameWhy2:'Cumplea\u00f1os reproduce una escena de cumplea\u00f1os. Navidad reproduce Navidad. Deportes y Juegos reproduce un momento del juego.', nameWhy3:'Cada nombre tiene su propia animaci\u00f3n.', nameWhy4:'\u00bfNo quieres animaci\u00f3n? Elige Sencillo: solo tus palabras.', specialP1:'Un Sobre Especial es todo el espect\u00e1culo: no hay tarjeta que elegir.', specialP2:'\u00c1brelo y una escena viva se reproduce dentro. Su nombre es la escena que ves.',
-    notesH:'Las Notas Vivientes', notesP:'Sin sobre, sin ocasi\u00f3n: solo una nota doblada, pasada de mano en mano. Toca una y mira c\u00f3mo se desdobla.',
+    notesH:'Las Notas Vivientes', notesP:'Sin sobre, sin ocasi\u00f3n: solo una nota doblada, pasada de mano en mano. Toca una y mira c\u00f3mo se desdobla — $1 por nota, y los paquetes de tarjetas tambi\u00e9n cubren las notas.',
     cardsH:'Las Tarjetas Vivientes', cardsP:'Las tarjetas vivientes, por s\u00ed solas, sin sobre. Elige primero tu sobre y luego tu tarjeta: toca una tarjeta para ver solo la tarjeta, la escena viviente y las palabras.',
     kindCards:'Tarjetas Vivientes y Sobres', kindNotes:'Notas Vivientes',
     xp1t:'Elige un color', xp1p:'El sobre es lo primero que ven: elige su color.',
