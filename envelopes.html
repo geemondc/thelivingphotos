@@ -2022,9 +2022,20 @@ body.dark .lc-pair{background:#241c12}
     var res = document.getElementById('lcResult');
     res.hidden = false;
     document.getElementById('lcPreview').src = url;
+    /* Short share link (Dec 1): the /c/ door keeps an emailed link on one line
+       so mail apps auto-link it; the engine reads the compact s/t/f/l params
+       (color/anim/plain/tint ride along under their usual names). */
+    function encS(v){ return encodeURIComponent(v).replace(/%20/g, '+'); }
+    var share = 'https://thelivingphotos.com/c/?' + (plain ? '' : 's=' + scene + '&') +
+      't=' + encS(to) + '&f=' + encS(from) + (line ? '&l=' + encS(line) : '');
+    if (plain){
+      share += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + COLORS[colorKey].tint.slice(1);
+    } else {
+      share += '&color=' + colorKey + '&anim=' + animKey;
+    }
     var link = document.getElementById('lcLink');
-    link.href = url; link.textContent = url;
-    var enc = encodeURIComponent(url);
+    link.href = share; link.textContent = share;
+    var enc = encodeURIComponent(share);
     document.getElementById('lcSms').href = 'sms:?&body=' + enc;
     document.getElementById('lcWa').href = 'https://wa.me/?text=' + enc;
     document.getElementById('lcMail').href = 'mailto:?subject=' + encodeURIComponent('A Living Card for ' + to) + '&body=' + enc;
