@@ -511,7 +511,7 @@ snapTo(null);
   <a class="sblink" href="https://geemondc.github.io/the-catalog/" target="_blank" rel="noopener">
     <span class="ic">▤</span><span><span class="t" data-en="The Catalog" data-es="El Catálogo">The Catalog</span><br>
     <span class="s" data-en="Everything we've built" data-es="Todo lo que hemos construido">Everything we've built</span></span></a> <a class="sblink" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"> <span class="ic">✦</span><span><span class="t" data-en="First Class" data-es="Primera Clase">First Class</span><br> <span class="s" data-en="Our most formal cards — $1.50 each" data-es="Nuestras tarjetas más formales — $1.50 cada una">Our most formal cards — $1.50 each</span></span></a> <a class="sblink" href="rides.html"> <span class="ic">▶</span><span><span class="t" data-en="Rides" data-es="Paseos">Rides</span><br> <span class="s" data-en="Come take a ride with us" data-es="Ven a dar un paseo con nosotros">Come take a ride with us</span></span></a>
-  <a class="sblink" href="https://chillingathome.lovable.app" target="_blank" rel="noopener">
+  <a class="sblink" href="#" data-bv-open data-bv-src="https://chillingathome.lovable.app" data-bv-title="Chilling at Home">
     <span class="ic">♥</span><span><span class="t">Chilling at Home</span><br>
     <span class="s" data-en="The living photo, playing" data-es="La foto viva, en movimiento">The living photo, playing</span></span></a>
   <a class="sblink" href="#" data-muse-open>
@@ -597,7 +597,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 <div class="lpd-name" data-en="Living Notes" data-es="Notas Vivas">Living Notes</div>
 <div class="lpd-line" data-en="A folded paper note that opens on the screen, with your words inside. A little hello, a thank-you, or a word of encouragement." data-es="Una nota de papel doblada que se abre en la pantalla, con tus palabras dentro. Un saludo, un gracias o unas palabras de ánimo.">A folded paper note that opens on the screen, with your words inside. A little hello, a thank-you, or a word of encouragement.</div>
 <div class="lpd-price" data-en="$1 each · 5 for $3 · 10 for $5" data-es="$1 cada una · 5 por $3 · 10 por $5">$1 each · 5 for $3 · 10 for $5</div>
-<a class="lpd-btn" href="https://futurereadyorigami.lovable.app" data-en="Unfold a sample" data-es="Abre una de muestra">Unfold a sample</a>
+<a class="lpd-btn" href="#" data-bv-open data-bv-src="https://futurereadyorigami.lovable.app" data-bv-title="Living Notes" data-en="Unfold a sample" data-es="Abre una de muestra">Unfold a sample</a>
 </div>
 </div>
 <div class="lpd-card">
@@ -1703,6 +1703,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
     bS.style.display = cur.still ? '' : 'none';
   }
   function open(o){ cur=o; ttl.textContent=o.title||''; bv.hidden=false; document.body.style.overflow='hidden'; show(); }
+  window.__lpOpen = open;
   function close(){ bv.hidden=true; fr.src='about:blank'; document.body.style.overflow=''; }
   cap.addEventListener('click', close);
   bX.addEventListener('click', function(e){ e.stopPropagation(); close(); });
@@ -1724,6 +1725,16 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   var crew=document.querySelector('img.crew-scene');
   if(crew) crew.addEventListener('click', function(){ open({still:crew.getAttribute('src'), live:null, mode:'still', title:crew.getAttribute('alt')||''}); });
 })();
+</script>
+<script>
+/* Frame sweep (Dec 7): sidebar/product doors open their scene in this page's
+   own framed full-screen viewer — never out to the bare app URL. */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('[data-bv-open]') : null;
+  if (!b) return;
+  e.preventDefault();
+  if (window.__lpOpen) window.__lpOpen({still:null, live:b.getAttribute('data-bv-src'), mode:'living', title:b.getAttribute('data-bv-title')||''});
+});
 </script>
 
 <style id="ship455css">

@@ -314,9 +314,9 @@ body.dark .send-order{color:#7fd4da;border-color:rgba(127,212,218,.4);background
   <a class="sblink" href="https://geemondc.github.io/the-catalog/" target="_blank" rel="noopener">
     <span class="ic">▤</span><span><span class="t" data-en="The Catalog" data-es="El Catálogo">The Catalog</span><br>
     <span class="s" data-en="Everything we've built" data-es="Todo lo que hemos construido">Everything we've built</span></span></a> <a class="sblink" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"> <span class="ic">✦</span><span><span class="t" data-en="First Class" data-es="Primera Clase">First Class</span><br> <span class="s" data-en="Our most formal cards — $1.50 each" data-es="Nuestras tarjetas más formales — $1.50 cada una">Our most formal cards — $1.50 each</span></span></a> <a class="sblink" href="rides.html"> <span class="ic">▶</span><span><span class="t" data-en="Rides" data-es="Paseos">Rides</span><br> <span class="s" data-en="Come take a ride with us" data-es="Ven a dar un paseo con nosotros">Come take a ride with us</span></span></a>
-  <a class="sblink" href="https://chillingathome.lovable.app" target="_blank" rel="noopener">
+  <button class="sblink" type="button" data-open="chilling" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font:inherit;color:inherit">
     <span class="ic">♥</span><span><span class="t">Chilling at Home</span><br>
-    <span class="s" data-en="The living photo, playing" data-es="La foto viva, en movimiento">The living photo, playing</span></span></a>
+    <span class="s" data-en="The living photo, playing" data-es="La foto viva, en movimiento">The living photo, playing</span></span></button>
   <a class="sblink" href="#" data-muse-open>
     <span class="ic">✧</span><span><span class="t" data-en="Want to learn how to use Muse?" data-es="¿Quieres aprender a usar Muse?">Want to learn how to use Muse?</span><br>
     <span class="s" data-en="The tool behind all of this" data-es="La herramienta detrás de todo esto">The tool behind all of this</span></span></a>
@@ -476,7 +476,9 @@ body.dark .send-order{color:#7fd4da;border-color:rgba(127,212,218,.4);background
     note: { title: "Living Notes — a folded letter",
       src: "https://thelivingphotos.com/living-notes/?note=ivoryl&to=Friend&from=Me" },
     christmastree: { title: "Christmas — Trimming the Tree",
-      src: "https://geemondc.github.io/living-card-sample/?scene=christmastree&to=Taylor&from=Robin" }
+      src: "https://geemondc.github.io/living-card-sample/?scene=christmastree&to=Taylor&from=Robin" },
+    chilling: { title: "Chilling at Home — the living photo",
+      src: "https://chillingathome.lovable.app" }
   };
   var overlay = document.getElementById('overlay'),
       frame = document.getElementById('ovframe'),
