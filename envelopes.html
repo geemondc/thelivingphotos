@@ -1445,6 +1445,36 @@ body.dark .lc-pair{background:#241c12}
         <span class="lc-scene-t">Firework New Year</span>
         <span class="lc-scene-s">Tap the sky &mdash; Happy New Year</span>
       </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="lighthouse" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/time-window/lighthouse.jpg" alt="The Lighthouse Window — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Lighthouse Window</span>
+        <span class="lc-scene-s">A window that tells time</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="firepit" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/fire-pit/poster.jpg" alt="The Fire Pit Window — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Fire Pit Window</span>
+        <span class="lc-scene-s">Send someone a sunset</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="reconnecting-beach" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/reconnecting/poster.jpg" alt="Long Time No See — The Beach — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Long Time No See — The Beach</span>
+        <span class="lc-scene-s">For someone you miss</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="reconnecting-street" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/reconnecting/street.jpg" alt="Long Time No See — Our Street — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Long Time No See — Our Street</span>
+        <span class="lc-scene-s">Kickball until the streetlights</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="reconnecting-school" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/reconnecting/school.jpg" alt="Long Time No See — High School — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Long Time No See — High School</span>
+        <span class="lc-scene-s">The old school at dusk</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="reconnecting-college" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/reconnecting/college.jpg" alt="Long Time No See — College — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Long Time No See — College</span>
+        <span class="lc-scene-s">Dorm steps at sunset</span>
+      </button>
       <button type="button" class="lc-scene lc-cardp" data-pick="christmas" data-paid="1" aria-pressed="false">
         <img src="https://geemondc.github.io/living-cards-site/thumbs/christmas.jpg" alt="Christmas — the scene inside" loading="lazy">
         <span class="lc-scene-t">Christmas</span>
@@ -2470,13 +2500,13 @@ body.dark .lc-pair{background:#241c12}
    Class key — simply doesn't preselect.) */
 (function(){
   try {
-    var pick = new URLSearchParams(location.search).get('pick');
+    var pick = new URLSearchParams(location.search).get('pick') || new URLSearchParams(location.search).get('scene');
     if (!pick) return;
     pick = pick.toLowerCase().replace(/[^a-z0-9-]/g, '');
     var btn = document.querySelector('.lc-cardp[data-pick="' + pick + '"]') || document.querySelector('.lc-envp[data-pick="' + pick + '"]');
     if (!btn) return;
     if (!btn.classList.contains('on')) btn.click();
-    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold'};
+    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
     if (COLORS2[pick]) { var cb = document.querySelector('.lc-colorp[data-color="' + COLORS2[pick] + '"]'); if (cb && !cb.classList.contains('on')) cb.click(); }
     var nameEl = btn.querySelector('.lc-scene-t');
     var bar = document.createElement('div');
