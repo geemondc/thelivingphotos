@@ -514,9 +514,6 @@ snapTo(null);
   <a class="sblink" href="#" data-bv-open data-bv-src="https://chillingathome.lovable.app" data-bv-title="Chilling at Home">
     <span class="ic">♥</span><span><span class="t">Chilling at Home</span><br>
     <span class="s" data-en="The living photo, playing" data-es="La foto viva, en movimiento">The living photo, playing</span></span></a>
-  <a class="sblink" href="#" data-muse-open>
-    <span class="ic">✧</span><span><span class="t" data-en="Want to learn how to use Muse?" data-es="¿Quieres aprender a usar Muse?">Want to learn how to use Muse?</span><br>
-    <span class="s" data-en="The tool behind all of this" data-es="La herramienta detrás de todo esto">The tool behind all of this</span></span></a>
 </aside>
 <div class="qrpanel" id="qrPanel" aria-hidden="true">
   <button class="xbtn" id="qrClose" type="button" aria-label="Close">×</button>
@@ -1600,16 +1597,6 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
     <p data-en="Each photo comes back to you two ways: a living page link you can open and share, and a film you can send on WhatsApp." data-es="Cada foto vuelve a ti de dos maneras: un enlace a su página viva, para abrirla y compartirla, y una película que puedes enviar por WhatsApp.">Each photo comes back to you two ways: a living page link you can open and share, and a film you can send on WhatsApp.</p>
   </aside>
 </div>
-<div class="panel-wrap" id="museWrap">
-  <div class="panel-bg" data-muse-close></div>
-  <aside class="panel">
-    <button class="panel-x" data-muse-close aria-label="Close">×</button>
-    <h3 class="first" data-en="✦ Made with Muse" data-es="✦ Hecho con Muse">✦ Made with Muse</h3>
-    <img class="sprite" src="img/p-b384bd5dbf.jpg" alt="Little Gee" loading="lazy" decoding="async">
-    <p data-en="One small note: everything on this page was made with Muse — my AI partner. Want your own? Join Muse, then within your first 48 hours go to Settings → Redeem token and enter this code. It starts you with $33 in value — the first ingredient is on me." data-es="Una nota pequeña: todo en esta página se hizo con Muse, mi compañero de IA. ¿Quieres el tuyo? Únete a Muse y, dentro de tus primeras 48 horas, ve a Ajustes → Redeem token e ingresa este código. Empiezas con $33 en valor: el primer ingrediente va por mi cuenta.">One small note: everything on this page was made with Muse — my AI partner. Want your own? Join Muse, then within your first 48 hours go to Settings → Redeem token and enter this code. It starts you with $33 in value — the first ingredient is on me.</p>
-    <p class="code">[credential:7e1bc965-6805-42ca-8270-353c383c15fd]</p>
-  </aside>
-</div>
 
 <script>
 (function(){
@@ -1636,12 +1623,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   function close(){ w.classList.remove('open'); }
   document.querySelectorAll('[data-panel-open]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); open(); }); });
   document.querySelectorAll('[data-panel-close]').forEach(function(b){ b.addEventListener('click', close); });
-  var mw = document.getElementById('museWrap');
-  function mopen(){ var sb = document.getElementById('sidebar'); if (sb && sb.classList.contains('open')) { document.getElementById('sbClose').click(); } mw.classList.add('open'); }
-  function mclose(){ mw.classList.remove('open'); }
-  document.querySelectorAll('[data-muse-open]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); mopen(); }); });
-  document.querySelectorAll('[data-muse-close]').forEach(function(b){ b.addEventListener('click', mclose); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { close(); mclose(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { close(); } });
 })();
 </script>
 
