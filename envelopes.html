@@ -1461,6 +1461,21 @@ body.dark .lc-pair{background:#241c12}
         <span class="lc-scene-t">The Key West Window</span>
         <span class="lc-scene-s">Sunset at the end of the road</span>
       </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="lanternlake" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/lantern-window/poster.jpg" alt="The Lantern Lake Window — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Lantern Lake Window</span>
+        <span class="lc-scene-s">Let a lantern go for someone</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="memorialcandle" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/memorial-candle/poster.jpg" alt="The Memorial Candle Window — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Memorial Candle Window</span>
+        <span class="lc-scene-s">A candle in their memory</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="yahrzeitcandle" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/yahrzeit-candle/poster.jpg" alt="The Yahrzeit Candle Window — the scene inside" loading="lazy">
+        <span class="lc-scene-t">The Yahrzeit Candle Window</span>
+        <span class="lc-scene-s">The flame that never goes out</span>
+      </button>
       <button type="button" class="lc-scene lc-cardp" data-pick="reconnecting-beach" data-paid="1" aria-pressed="false">
         <img src="https://geemondc.github.io/reconnecting/poster.jpg" alt="Long Time No See — The Beach — the scene inside" loading="lazy">
         <span class="lc-scene-t">Long Time No See — The Beach</span>
@@ -1957,6 +1972,40 @@ body.dark .lc-pair{background:#241c12}
       <input id="lcLine" type="text" maxlength="140" autocomplete="off"></label>
     <label class="lc-field"><span data-i18n="mkFrom">From</span>
       <input id="lcFrom" type="text" maxlength="60" autocomplete="off"></label>
+
+    <div id="lcPlateBox" hidden>
+      <p class="lc-label">The candle plate &middot; name &amp; date on the candle</p>
+      <p style="font-size:14.5px;line-height:1.5;margin:0 2px 10px;color:var(--ink2)">Write their name and date, pick the font, size and color, and drag the plate on the picture to where it looks best. That is exactly how they will see it &mdash; they cannot change it after you send.</p>
+      <div id="lcPlateStage" style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#141021 center/cover no-repeat;container-type:inline-size;touch-action:none">
+        <div id="lcPlatePrev" style="position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2">
+          <div class="lcp-memory">In loving memory</div>
+          <div class="lcp-name" id="lcPlatePrevName"></div>
+          <div class="lcp-date" id="lcPlatePrevDate"></div>
+        </div>
+      </div>
+      <label class="lc-field"><span>Name on the plate</span>
+        <input id="lcPlateName" type="text" maxlength="40" autocomplete="off" placeholder="Their name"></label>
+      <label class="lc-field"><span>Date on the plate</span>
+        <input id="lcPlateDate" type="text" maxlength="30" autocomplete="off" placeholder="Date of memory"></label>
+      <label class="lc-field"><span>Font</span>
+        <select id="lcPlateFont" style="width:100%;padding:13px 14px;font-size:16.5px;font-family:inherit;border:1.5px solid var(--gold-b);border-radius:12px;background:#fff;color:var(--ink)">
+          <option value="serif">Elegant serif</option><option value="script">Script</option>
+          <option value="sans">Clean sans</option><option value="caps">Classic caps</option></select></label>
+      <label class="lc-field"><span>Font size</span>
+        <input id="lcPlateSize" type="range" min="60" max="190" step="5" value="100" style="width:100%;height:32px"></label>
+      <div class="lc-field"><span style="display:block;font-weight:600;font-size:15.5px;margin-bottom:6px">Font color</span>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="button" class="lcPlateSw" data-c="d9a441" aria-label="Gold" style="width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:#d9a441;cursor:pointer"></button>
+          <button type="button" class="lcPlateSw" data-c="ffffff" aria-label="White" style="width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:#ffffff;cursor:pointer"></button>
+          <button type="button" class="lcPlateSw" data-c="3a2410" aria-label="Dark brown" style="width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:#3a2410;cursor:pointer"></button>
+          <button type="button" class="lcPlateSw" data-c="a8c8ec" aria-label="Soft blue" style="width:38px;height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:#a8c8ec;cursor:pointer"></button>
+          <input id="lcPlateColor" type="color" value="#f3d9a4" aria-label="Custom font color" style="width:44px;height:38px;padding:2px;cursor:pointer">
+        </div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+        <button type="button" class="cta ghost" id="lcPlateBacking">Plate backing: On</button>
+        <button type="button" class="cta ghost" id="lcPlateReset">Reset plate spot</button>
+      </div>
+    </div>
     <div id="lcPack" hidden>
       <label class="lc-field"><span data-i18n="mkPackCode">Your pack code</span>
         <input id="lcPackCode" type="text" maxlength="14" autocomplete="off" placeholder="GEE-XXXX-XXXX" style="font-family:'Courier New',monospace;letter-spacing:.06em"></label>
@@ -2009,7 +2058,10 @@ body.dark .lc-pair{background:#241c12}
     bedroomwindow: 'https://geemondc.github.io/bedroomwindow-window/',
     dayflight: 'https://geemondc.github.io/dayflight-window/',
     trainride: 'https://geemondc.github.io/trainride-window/',
-    keywest: 'https://geemondc.github.io/keywest-window/'
+    keywest: 'https://geemondc.github.io/keywest-window/',
+    lanternlake: 'https://geemondc.github.io/lantern-window/',
+    memorialcandle: 'https://geemondc.github.io/memorial-candle/',
+    yahrzeitcandle: 'https://geemondc.github.io/yahrzeit-candle/'
   };
   var COLORS = { red:{n:'Red',tint:'#f1dedf'}, gold:{n:'Gold',tint:'#f6efe2'}, ivory:{n:'Ivory',tint:'#fdfbf8'}, berry:{n:'Berry Pink',tint:'#f9e5eb'}, sunny:{n:'Sunny',tint:'#fef5e2'}, sage:{n:'Sage',tint:'#f3f6f0'}, emerald:{n:'Emerald',tint:'#ddeae5'}, sky:{n:'Sky',tint:'#eaf2f9'}, navy:{n:'Navy',tint:'#dfe3e8'}, burgundy:{n:'Burgundy',tint:'#eadee0'}, purple:{n:'Purple',tint:'#e8e4ef'}, brick:{n:'Brick',tint:'#efe1de'} };
   var ANIMS = { none:'Just open it', scene:'A little scene', explosion:'Explosion', hearts:'Hearts' };
@@ -2105,6 +2157,7 @@ body.dark .lc-pair{background:#241c12}
       url += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + COLORS[colorKey].tint.slice(1);
     } else {
       url += '&scene=' + scene + '&color=' + colorKey + '&anim=' + animKey;
+      if (window.__lcPlateQuery) url += window.__lcPlateQuery(scene, encodeURIComponent);
     }
     var res = document.getElementById('lcResult');
     res.hidden = false;
@@ -2119,6 +2172,7 @@ body.dark .lc-pair{background:#241c12}
       share += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + COLORS[colorKey].tint.slice(1);
     } else {
       share += '&color=' + colorKey + '&anim=' + animKey;
+      if (window.__lcPlateQuery) share += window.__lcPlateQuery(scene, encS);
     }
     var link = document.getElementById('lcLink');
     link.href = share; link.textContent = share;
@@ -2165,6 +2219,106 @@ body.dark .lc-pair{background:#241c12}
 })();
 </script>
 
+
+<script>
+/* Candle plate editor (Gary Dec 14): sender sizes/moves the name/date plate
+   before sending; it rides the share link into the recipient card, where it
+   is read-only. Shows only for the two candle picks. */
+(function(){
+  var DEFS = {
+    memorialcandle: {x:30.5, y:64, color:'f3d9a4', poster:'https://geemondc.github.io/memorial-candle/poster.jpg',
+      css:'background:linear-gradient(180deg,rgba(46,30,14,.72),rgba(28,18,8,.78));border:1px solid rgba(217,164,65,.75);border-radius:.6cqw;padding:.7cqw .5cqw;box-shadow:0 2px 10px rgba(0,0,0,.5);text-shadow:0 1px 3px rgba(0,0,0,.65);width:max(calc(17% * max(1,var(--fs,1))),128px)',
+      mem:'max(1.15cqw,10px)', nm:'max(2.5cqw,20px)', dt:'max(1.6cqw,14px)'},
+    yahrzeitcandle: {x:34, y:74.8, color:'4a2c07', poster:'https://geemondc.github.io/yahrzeit-candle/poster.jpg',
+      css:'background:linear-gradient(180deg,#f0cd7e,#c9973f 45%,#a87a2c 80%,#8a621f);border:1px solid rgba(90,58,10,.75);border-radius:.35cqw;padding:.25cqw .4cqw;box-shadow:inset 0 1px 2px rgba(255,246,210,.8),0 1px 3px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,240,190,.65);width:max(calc(13.6% * max(1,var(--fs,1))),112px)',
+      mem:'max(.85cqw,8px)', nm:'max(1.55cqw,16px)', dt:'max(1.05cqw,12px)'}
+  };
+  var FONTS = {serif:"Georgia,'Cormorant Garamond',serif",
+    script:"'Snell Roundhand','Brush Script MT','Segoe Script',cursive",
+    sans:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
+    caps:"Georgia,'Times New Roman',serif"};
+  var state = {}, cur = null;
+  function st(pick){
+    if (!state[pick]){ var d = DEFS[pick];
+      state[pick] = {name:'', date:'', font:'serif', size:100, color:d.color, x:d.x, y:d.y, plate:1}; }
+    return state[pick];
+  }
+  var $ = function(id){ return document.getElementById(id); };
+  function apply(){
+    if (!cur) return;
+    var s = st(cur), d = DEFS[cur], e = $('lcPlatePrev');
+    $('lcPlateStage').style.backgroundImage = "url('" + d.poster + "')";
+    e.style.cssText = 'position:absolute;transform:translate(-50%,-50%);text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;' + d.css;
+    if (!s.plate){ e.style.background = 'transparent'; e.style.borderColor = 'transparent'; e.style.boxShadow = 'none'; }
+    e.style.left = s.x + '%'; e.style.top = s.y + '%';
+    e.style.fontFamily = FONTS[s.font] || FONTS.serif;
+    e.style.setProperty('--fs', s.size / 100);
+    e.style.color = '#' + s.color;
+    e.querySelector('.lcp-memory').style.cssText = 'font-size:calc(' + d.mem + ' * var(--fs,1));letter-spacing:.14em;text-transform:uppercase;font-style:italic;opacity:.9';
+    var nm = $('lcPlatePrevName');
+    nm.textContent = s.name;
+    nm.style.cssText = 'font-size:calc(' + d.nm + ' * var(--fs,1));line-height:1.15;font-weight:600;overflow-wrap:break-word' + (s.font === 'caps' ? ';text-transform:uppercase;letter-spacing:.12em' : '');
+    var dt = $('lcPlatePrevDate');
+    dt.textContent = s.date;
+    dt.style.cssText = 'font-size:calc(' + d.dt + ' * var(--fs,1));letter-spacing:.06em;opacity:.95' + (s.font === 'caps' ? ';text-transform:uppercase;letter-spacing:.12em' : '');
+    $('lcPlateName').value = s.name; $('lcPlateDate').value = s.date;
+    $('lcPlateFont').value = s.font; $('lcPlateSize').value = s.size;
+    $('lcPlateColor').value = '#' + s.color;
+    $('lcPlateBacking').textContent = 'Plate backing: ' + (s.plate ? 'On' : 'Off');
+    document.querySelectorAll('.lcPlateSw').forEach(function(b){
+      b.style.outline = b.getAttribute('data-c') === s.color ? '3px solid var(--gold-b,#d9a441)' : 'none';
+    });
+  }
+  function show(pick){
+    cur = DEFS[pick] ? pick : null;
+    $('lcPlateBox').hidden = !cur;
+    if (cur) apply();
+  }
+  document.querySelectorAll('.lc-cardp').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-pick')); });
+  });
+  var plainBtn = document.querySelector('.lc-plainp');
+  if (plainBtn) plainBtn.addEventListener('click', function(){ show(null); });
+  $('lcPlateName').addEventListener('input', function(e){ if (cur){ st(cur).name = e.target.value; apply(); } });
+  $('lcPlateDate').addEventListener('input', function(e){ if (cur){ st(cur).date = e.target.value; apply(); } });
+  $('lcPlateFont').addEventListener('change', function(e){ if (cur){ st(cur).font = e.target.value; apply(); } });
+  $('lcPlateSize').addEventListener('input', function(e){ if (cur){ st(cur).size = +e.target.value; apply(); } });
+  document.querySelectorAll('.lcPlateSw').forEach(function(b){
+    b.addEventListener('click', function(){ if (cur){ st(cur).color = b.getAttribute('data-c'); apply(); } });
+  });
+  $('lcPlateColor').addEventListener('input', function(e){ if (cur){ st(cur).color = e.target.value.slice(1); apply(); } });
+  $('lcPlateBacking').addEventListener('click', function(){ if (cur){ var s = st(cur); s.plate = s.plate ? 0 : 1; apply(); } });
+  $('lcPlateReset').addEventListener('click', function(){ if (cur){ var s = st(cur); s.x = DEFS[cur].x; s.y = DEFS[cur].y; apply(); } });
+  (function(){
+    var e = $('lcPlatePrev'), stage = $('lcPlateStage'), drag = null;
+    e.addEventListener('pointerdown', function(ev){
+      if (!cur) return;
+      ev.preventDefault(); e.setPointerCapture(ev.pointerId);
+      var r = stage.getBoundingClientRect(), s = st(cur);
+      drag = {dx: ev.clientX - (r.left + s.x / 100 * r.width), dy: ev.clientY - (r.top + s.y / 100 * r.height)};
+      e.style.outline = '2px dashed rgba(243,217,164,.9)'; e.style.outlineOffset = '3px';
+    });
+    e.addEventListener('pointermove', function(ev){
+      if (!drag || !cur) return;
+      ev.preventDefault();
+      var r = stage.getBoundingClientRect(), s = st(cur);
+      s.x = Math.max(2, Math.min(98, (ev.clientX - drag.dx - r.left) / r.width * 100));
+      s.y = Math.max(2, Math.min(98, (ev.clientY - drag.dy - r.top) / r.height * 100));
+      e.style.left = s.x + '%'; e.style.top = s.y + '%';
+    });
+    var end = function(){ drag = null; e.style.outline = 'none'; };
+    e.addEventListener('pointerup', end); e.addEventListener('pointercancel', end);
+  })();
+  window.__lcPlateQuery = function(scene, enc){
+    if (!DEFS[scene]) return '';
+    var s = st(scene);
+    if (!s.name.trim() && !s.date.trim()) return '';
+    return '&pn=' + enc(s.name.trim()) + '&pd=' + enc(s.date.trim()) +
+      '&pf=' + s.font + '&ps=' + s.size + '&pc=' + s.color +
+      '&px=' + s.x.toFixed(1) + '&py=' + s.y.toFixed(1) + '&pb=' + s.plate;
+  };
+})();
+</script>
 <script src="pack-config.js"></script>
 <script src="pack.js"></script>
 <script>
@@ -2556,7 +2710,7 @@ body.dark .lc-pair{background:#241c12}
     var btn = document.querySelector('.lc-cardp[data-pick="' + pick + '"]') || document.querySelector('.lc-envp[data-pick="' + pick + '"]');
     if (!btn) return;
     if (!btn.classList.contains('on')) btn.click();
-    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
+    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', lanternlake:'navy', memorialcandle:'ivory', yahrzeitcandle:'gold', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
     if (COLORS2[pick]) { var cb = document.querySelector('.lc-colorp[data-color="' + COLORS2[pick] + '"]'); if (cb && !cb.classList.contains('on')) cb.click(); }
     var nameEl = btn.querySelector('.lc-scene-t');
     var bar = document.createElement('div');
