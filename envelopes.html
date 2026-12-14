@@ -556,6 +556,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
       <a class="sb-pill" href="https://buy.stripe.com/28E8wP68n7jpaTx1P4bsc08" target="_blank" rel="noopener"><b>10 for $5</b></a>
     </div>
     <div class="sb-notes">
+    <p class="sb-note" data-i18n="sbAfterPay">Pay in the Stripe tab, then you&rsquo;ll get your code &mdash; bring it back here and make your card.</p>
     <p class="sb-note" data-i18n="sbNote4">First Class cards are $1.50 each and aren't part of the bundles.</p>
     <p class="sb-note"><a href="#holiday" data-i18n="holidayLink" style="color:inherit">Christmas, Hanukkah and New Year cards are ready. See them &darr;</a></p>
     </div>
@@ -1545,6 +1546,11 @@ body.dark .lc-pair{background:#241c12}
         <span class="lc-scene-t">Love Card</span>
         <span class="lc-scene-s">The Big Heart garden</span>
       </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="withlove" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/withlove.jpg" alt="Hands Around the World — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Hands Around the World</span>
+        <span class="lc-scene-s">All my love</span>
+      </button>
       <button type="button" class="lc-scene lc-cardp" data-pick="wedding" data-paid="1" aria-pressed="false">
         <img src="https://geemondc.github.io/living-cards-site/thumbs/wedding.jpg" alt="The Wedding Card — the scene inside" loading="lazy">
         <span class="lc-scene-t">The Wedding Card</span>
@@ -1966,11 +1972,6 @@ body.dark .lc-pair{background:#241c12}
       <p class="lc-linkrow"><a id="lcLink" href="#" target="_blank" rel="noopener"></a></p>
       <div class="lc-share">
         <button type="button" class="cta ghost" id="lcCopy" data-i18n="mkCopy">Copy link</button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="withlove" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/withlove.jpg" alt="Hands Around the World — the scene inside" loading="lazy">
-        <span class="lc-scene-t">Hands Around the World</span>
-        <span class="lc-scene-s">All my love</span>
-      </button>
         <a class="cta ghost" id="lcSms" href="#" data-i18n="mkSms">Text message</a>
         <a class="cta ghost" id="lcWa" href="#" target="_blank" rel="noopener" data-i18n="mkWa">WhatsApp</a>
         <a class="cta ghost" id="lcMail" href="#" data-i18n="mkMail">Email</a>
@@ -2178,7 +2179,7 @@ body.dark .lc-pair{background:#241c12}
      free, here and on the server (it dedupes by card id). */
 (function(){
   var onBtn = document.querySelector('[data-pick].on');
-  var scene = onBtn ? (onBtn.getAttribute('data-scene') || 'biglove') : 'biglove';
+  var scene = onBtn ? (onBtn.getAttribute('data-pick') || 'biglove') : 'biglove';
   var paid = onBtn ? onBtn.getAttribute('data-paid') === '1' : false;
   var pending = null; /* {code, cardId, scene, done} for the card on stage */
   var msg = document.getElementById('lcPackMsg');
@@ -2188,7 +2189,7 @@ body.dark .lc-pair{background:#241c12}
   function say(t){ if (msg) msg.textContent = t; }
   document.querySelectorAll('[data-pick]').forEach(function(b){
     b.addEventListener('click', function(){
-      scene = b.getAttribute('data-scene') || scene;
+      scene = b.getAttribute('data-pick') || scene;
       paid = b.getAttribute('data-paid') === '1';
       pending = null;
       if (box) box.hidden = !paid;
@@ -2429,6 +2430,7 @@ body.dark .lc-pair{background:#241c12}
     sbNote2:'Combina como quieras: cualquier sobre puede llevar cualquier tarjeta, solo pide.',
     sbNote3:'Una tarjeta = una tarjeta que haces t\u00fa, cuando est\u00e9s listo. Los paquetes nunca vencen.',
     sbNote4:'Las tarjetas First Class cuestan $1.50 cada una y no forman parte de los paquetes.',
+    sbAfterPay:'Paga en la pesta\u00f1a de Stripe y luego recibir\u00e1s tu c\u00f3digo: tr\u00e1elo de vuelta aqu\u00ed y haz tu tarjeta.',
     freeOffer:'Por tomarte el tiempo de ver nuestra página — esta es nuestra manera de decirte gracias. Tu primera tarjeta es gratis — la mejor de todas: Emerald, una tarjeta First Class. Abre la muestra gratis de abajo, escribe para quién es, añade una línea tuya y envíala. Las tarjetas First Class cuestan $1.50 cada una y no se venden en paquetes — esta muestra va por la casa. Cada otra tarjeta aquí cuesta solo $1: míralas todas aquí mismo en esta página.',
     freeSample:'Mira la tarjeta gratis — Emerald',
     mkH:'Envía una tarjeta viva',
