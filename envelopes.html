@@ -2780,7 +2780,36 @@ body.dark .lc-pair{background:#241c12}
     if (!pick) return;
     pick = pick.toLowerCase().replace(/[^a-z0-9-]/g, '');
     var btn = document.querySelector('.lc-cardp[data-pick="' + pick + '"]') || document.querySelector('.lc-envp[data-pick="' + pick + '"]');
-    if (!btn) return;
+    if (!btn) {
+      /* Unknown pick guard (Dec 15): never quietly swap in the default
+         Love Card. Clear the preselection, say so plainly, and hold the
+         Make button until the visitor picks a real card themselves. */
+      document.querySelectorAll('.lc-cardp.on, .lc-plainp.on').forEach(function(x){
+        x.classList.remove('on'); x.setAttribute('aria-pressed','false');
+      });
+      var pair = document.getElementById('lcPair');
+      if (pair) pair.textContent = 'Your card: Inside \u2014 pick a card below';
+      var make = document.getElementById('lcMake');
+      if (make) {
+        make.disabled = true;
+        make.setAttribute('aria-disabled','true');
+        document.querySelectorAll('.lc-cardp, .lc-plainp').forEach(function(b){
+          b.addEventListener('click', function(){
+            make.disabled = false; make.removeAttribute('aria-disabled');
+          });
+        });
+      }
+      var bar2 = document.createElement('div');
+      bar2.style.cssText = 'position:sticky;top:8px;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#241610;color:#fdf6e9;border:1px solid rgba(217,164,65,.85);border-radius:16px;padding:12px 16px;margin:0 auto 18px;max-width:760px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px;text-align:center';
+      bar2.innerHTML = '<span>That window isn\'t in the card maker yet \u2014 nothing was picked for you. Choose any card below and make it yours.</span>';
+      var form2 = document.querySelector('#sendcard .lc-form');
+      if (form2) form2.insertBefore(bar2, form2.firstChild);
+      setTimeout(function(){
+        var maker2 = document.getElementById('sendcard');
+        if (maker2) maker2.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 60);
+      return;
+    }
     if (!btn.classList.contains('on')) btn.click();
     var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', lanternlake:'navy', memorialcandle:'ivory', yahrzeitcandle:'gold', aquariumwall:'navy',rainycabin:'burgundy',porchswing:'sunny',campfirelake:'navy',koipond:'sage',northernlights:'navy',beachcabana:'sky',waterfallgrotto:'emerald',treehousewindow:'sage',sunrisebalcony:'sunny',mountainlake:'sky',thinkingofyou:'berry', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
     if (COLORS2[pick]) { var cb = document.querySelector('.lc-colorp[data-color="' + COLORS2[pick] + '"]'); if (cb && !cb.classList.contains('on')) cb.click(); }
