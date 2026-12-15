@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Living Photos — A picture that comes alive</title>
+<link rel="preload" as="image" href="https://geemondc.github.io/time-window/lighthouse.jpg" fetchpriority="high">
 <meta name="description" content="Buy a living window once for $1. Send it as a card. Keep it on your screen as a changing background clock, too.">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -114,9 +115,9 @@ footer p{opacity:.75;font-size:15px}
 
 <!-- 1 · Opening: see it before you read it -->
 <header class="hero">
-  <img class="film" id="heroPoster" src="https://geemondc.github.io/time-window/lighthouse.jpg" alt="" aria-hidden="true">
+  <img class="film" id="heroPoster" fetchpriority="high" src="https://geemondc.github.io/time-window/lighthouse.jpg" alt="" aria-hidden="true">
   <video class="film" id="heroFilm" src="https://geemondc.github.io/time-window/film-hd.mp4" poster="https://geemondc.github.io/time-window/lighthouse.jpg" autoplay muted playsinline preload="auto" aria-label="Lighthouse window, waves moving, light changing with the hour"></video>
-  <video class="film" id="heroFilm2" src="https://geemondc.github.io/time-window/film-hd.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="film" id="heroFilm2" src="https://geemondc.github.io/time-window/film-hd.mp4" poster="https://geemondc.github.io/time-window/lighthouse.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="scrim"></div>
   <div class="brand">The <b>Living</b> Photos</div>
   <div id="heroClock" role="timer" aria-label="Real time"><div class="t" id="heroTime">--:--</div><div class="d" id="heroDate"></div></div>
@@ -146,7 +147,7 @@ footer p{opacity:.75;font-size:15px}
     </div>
   </div>
   <p class="price">$1</p>
-  <p class="sub">Buy it once. Send it and keep it.</p>
+  <p class="sub">Watching a window here is free. The $1 buys the sending: your words in a card to someone, plus your own keep-it clock link for your screen.</p>
   <div class="btns"><a class="btn gold" href="#try">Try a Window</a></div>
 </div></section>
 
@@ -212,7 +213,7 @@ footer p{opacity:.75;font-size:15px}
   <h2>More little things<br>to discover</h2>
   <p class="sub">After you've tried the window, there's more.</p>
   <div class="moregrid">
-    <div class="morecard"><img src="https://geemondc.github.io/time-window/lighthouse.jpg" alt="Lighthouse living photo"><h3>Living Photos</h3><p>Pictures with changing light and life.</p><a class="btn" href="https://thelivingphotos.com/store.html">See the Photos</a></div>
+    <div class="morecard"><img src="https://geemondc.github.io/time-window/lighthouse.jpg" alt="Lighthouse living photo"><h3>Living Photos</h3><p>Pictures with changing light and life. $5 each, or 3 for $10.</p><a class="btn" href="https://thelivingphotos.com/store.html">See the Photos</a></div>
     <div class="morecard"><img src="https://geemondc.github.io/reconnecting/street.jpg" alt="Kickball street living card"><h3>Living Cards</h3><p>Cards that open into a little scene.</p><a class="btn" href="https://thelivingphotos.com/envelopes.html">See the Cards</a></div>
     <div class="morecard"><img src="https://geemondc.github.io/reconnecting/poster.jpg" alt="Beach sunset living note"><h3>Living Notes</h3><p>A folded note with a surprise inside.</p><a class="btn" href="https://geemondc.github.io/living-notes/">Open a Note</a></div>
     <div class="morecard"><img src="https://geemondc.github.io/firework-tree/backdrop-wide.jpg" alt="Christmas village window ride"><span class="free">Free to watch</span><h3>Rides</h3><p>Little journeys you can take from your screen.</p><a class="btn" href="https://thelivingphotos.com/theater.html">Take a Ride</a></div>
@@ -227,6 +228,7 @@ footer p{opacity:.75;font-size:15px}
   <div class="btns"><a class="btn gold" href="https://geemondc.github.io/all-windows/">Find Your Window</a></div>
 </div></section>
 
+<section id="about"><div class="wrap"><h2>About</h2><p class="sub">The Living Photos makes little things that come alive — windows you can sit by, cards and notes you can send, and small moments worth sharing. Watching is free; sending one to someone is $1.</p></div></section>
 <footer>
   <nav aria-label="More">
     <a href="https://thelivingphotos.com/envelopes.html">All Cards</a>
@@ -234,7 +236,7 @@ footer p{opacity:.75;font-size:15px}
     <a href="https://thelivingphotos.com/store.html">Living Photos</a>
     <a href="https://geemondc.github.io/living-notes/">Living Notes</a>
     <a href="https://thelivingphotos.com/theater.html">Rides</a>
-    <a href="https://thelivingphotos.com/">About</a>
+    <a href="#about">About</a>
   </nav>
   <p>The Living Photos — little things, extraordinary moments.</p>
 </footer>

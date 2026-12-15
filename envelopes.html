@@ -1896,9 +1896,9 @@ body.dark .lc-pair{background:#241c12}
         <span class="lc-scene-s">The Broadwalk Ride</span>
       </button>
         <button type="button" class="lc-scene lc-cardp" data-pick="aurora" data-paid="1" aria-pressed="false">
-        <img src="https://geemondc.github.io/living-cards-site/thumbs/aurora.jpg" alt="The Aurora Lift Card — the scene inside" loading="lazy">
-        <span class="lc-scene-t">The Aurora Lift Card</span>
-        <span class="lc-scene-s">The Aurora Lift</span>
+        <img src="https://geemondc.github.io/living-cards-site/thumbs/aurora.jpg" alt="Aurora Mountain Lake Card — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Aurora Mountain Lake Card</span>
+        <span class="lc-scene-s">Aurora Mountain Lake</span>
       </button>
         <button type="button" class="lc-scene lc-cardp" data-pick="balloonride" data-paid="1" aria-pressed="false">
         <img src="https://geemondc.github.io/living-cards-site/thumbs/balloonride.jpg" alt="The Balloon Ride Card — the scene inside" loading="lazy">
@@ -2444,12 +2444,12 @@ body.dark .lc-pair{background:#241c12}
     if (gatePass){ gatePass = false; return; } /* the verified re-dispatch goes straight through */
     if (!paid) return; /* not a pack card — never gated, never ticked */
     var code = ((input && input.value) || (window.PackGate && PackGate.getCode()) || '').trim();
-    function block(t){ ev.stopImmediatePropagation(); ev.preventDefault(); say(t); if (box) box.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    function block(t){ ev.stopImmediatePropagation(); ev.preventDefault(); say(t); var sb=document.querySelector('.shopbox'); if (sb) sb.scrollIntoView({behavior:'smooth', block:'start'}); else if (box) box.scrollIntoView({behavior:'smooth', block:'nearest'}); }
     if (!window.PackGate || !PackGate.live()){
       block('Pack codes are being switched on right now — your purchase is safe in Stripe, and this will work the moment the switch flips.');
       return;
     }
-    if (!code){ block('Type your pack code first — it arrived right after you paid (and the finder below can recover it from your email).'); return; }
+    if (!code){ block('No pack code yet — pay at the top (the $1 / 5 for $3 / 10 for $5 buttons), your code arrives right after, then come back and Make. Lost it? The finder link by the code box recovers it from your email.'); return; }
     /* We must check before the form builds the card: stop this click, verify,
        then re-dispatch it once the balance is known good. */
     ev.stopImmediatePropagation(); ev.preventDefault();
@@ -2862,5 +2862,12 @@ body.dark .lc-pair{background:#241c12}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && stage.classList.contains('open')) close(); });
 })();
 </script>
+<div id="auditPayBar" style="position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(36,18,24,.96);color:#fdf6e9;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font:600 14px system-ui,sans-serif;box-shadow:0 -4px 18px rgba(0,0,0,.35)">
+<span>Cards are $1 — pay, get your pack code, then Make:</span>
+<a href="https://buy.stripe.com/6oU00j68neLRf9NbpEbsc06" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none"><b>$1</b> each</a>
+<a href="https://buy.stripe.com/fZucN52WbcDJgdR51gbsc07" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none">5 for $3</a>
+<a href="https://buy.stripe.com/28E8wP68n7jpaTx1P4bsc08" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none">10 for $5</a>
+</div>
+<style>body{padding-bottom:86px}</style>
 </body>
 </html>
