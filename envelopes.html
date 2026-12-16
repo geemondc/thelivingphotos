@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Living Cards, Envelopes &amp; Notes</title>
 <meta name="description" content="Every Living Card envelope and every finished Living Card. Pick an envelope, tap to watch it open.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Allura&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:Didot,"Playfair Display",Georgia,serif; background:#faf5ea; color:#3a2c22; padding:0}
@@ -750,7 +751,21 @@ body.dark .pk-sw span{color:#d9c9a8}
 .lc-animp.on{border-color:var(--teal);background:#eef6f5;box-shadow:0 4px 14px rgba(20,90,85,.14)}
 body.dark .lc-animp{background:#241c12}
 .lc-plain-in{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;border-radius:9px;margin-bottom:9px;border:1.5px solid rgba(160,130,70,.35)}
-.lc-plain-words{font-style:italic;font-size:17px;color:#2b2118}
+.lc-plain-words{font-style:italic;font-size:17px;color:#111111}
+.nxstn-box{margin:14px 0 4px;padding:14px;border:1.5px solid var(--gold-b);border-radius:14px;background:#fffdf8}
+.nxstn-h{font-weight:700;font-size:16px;color:var(--ink);margin:0 0 4px}
+.nxstn-sub{font-size:14.5px;color:var(--ink2);margin:0 0 12px;line-height:1.45}
+.nxstn-lab{font-weight:600;font-size:14.5px;color:var(--ink);margin:12px 0 8px}
+.nxstn-papers{display:flex;flex-wrap:wrap;gap:9px}
+.nxstn-paper{border:2px solid var(--gold-b);background:#fff;border-radius:11px;padding:7px 10px 8px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:center;min-width:74px}
+.nxstn-paper .nxstn-dot{display:block;width:100%;height:30px;border-radius:7px;border:1px solid rgba(120,90,40,.35);margin-bottom:5px}
+.nxstn-paper span{font-size:12.5px}
+.nxstn-paper.on,.nxstn-font.on{border-color:var(--teal);background:#eef6f5;box-shadow:0 3px 10px rgba(20,90,85,.14)}
+.nxstn-fonts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.nxstn-font{border:2px solid var(--gold-b);background:#ffffff;border-radius:11px;padding:10px 12px;cursor:pointer;text-align:left;color:#111111}
+.nxstn-font b{display:block;font-size:12px;font-family:Georgia,serif;color:var(--ink2);font-weight:600;margin-bottom:3px}
+.nxstn-font span{display:block;font-size:21px;line-height:1.25;color:#111111}
+@media (max-width:560px){.nxstn-fonts{grid-template-columns:1fr}}
 </style>
 <section id="envelopes">
   <div class="sec-head">
@@ -925,37 +940,37 @@ body.dark .lc-animp{background:#241c12}
   </div>
   <div class="grid">
 
-    <h3 class="fam" data-i18n="plainCardH">Plain Cards</h3>
-    <p class="fam-note band-note" data-i18n="plainSub">No animation when the seal opens — just your words.</p>
+    <h3 class="fam" data-i18n="plainCardH">Plain Stationery</h3>
+    <p class="fam-note band-note" data-i18n="plainSub">Any envelope, any paper color, any font we have — just your words in black type.</p>
     <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="White">
       <div class="mini" style="background:#ffffff"></div>
-      <div class="tname" data-i18n="cWhite">Plain White</div>
-      <div class="topen" data-i18n="noAnimS">Your words only — nothing plays</div>
+      <div class="tname">Plain Stationery — White</div>
+      <div class="topen">Your words only, your font — nothing plays</div>
     </a>
-    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Blue">
-      <div class="mini" style="background:#2e5fa3"></div>
-      <div class="tname" data-i18n="cBlue">Plain Blue</div>
-      <div class="topen" data-i18n="noAnimS">Your words only — nothing plays</div>
+    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Ivory">
+      <div class="mini" style="background:#fdf6e3"></div>
+      <div class="tname">Plain Stationery — Ivory</div>
+      <div class="topen">Your words only, your font — nothing plays</div>
     </a>
-    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Red">
-      <div class="mini" style="background:#c23b2e"></div>
-      <div class="tname" data-i18n="cRed">Plain Red</div>
-      <div class="topen" data-i18n="noAnimS">Your words only — nothing plays</div>
+    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Blush">
+      <div class="mini" style="background:#fbe7ec"></div>
+      <div class="tname">Plain Stationery — Blush</div>
+      <div class="topen">Your words only, your font — nothing plays</div>
     </a>
-    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Green">
-      <div class="mini" style="background:#2e7d4f"></div>
-      <div class="tname" data-i18n="cGreen">Plain Green</div>
-      <div class="topen" data-i18n="noAnimS">Your words only — nothing plays</div>
+    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Sky">
+      <div class="mini" style="background:#e3effa"></div>
+      <div class="tname">Plain Stationery — Sky</div>
+      <div class="topen">Your words only, your font — nothing plays</div>
     </a>
-    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Orange">
-      <div class="mini" style="background:#e07b2a"></div>
-      <div class="tname" data-i18n="cOrange">Plain Orange</div>
-      <div class="topen" data-i18n="noAnimS">Your words only — nothing plays</div>
+    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Sage">
+      <div class="mini" style="background:#e8f1e2"></div>
+      <div class="tname">Plain Stationery — Sage</div>
+      <div class="topen">Your words only, your font — nothing plays</div>
     </a>
-    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Purple">
-      <div class="mini" style="background:#6d4fa1"></div>
-      <div class="tname" data-i18n="cPurple">Plain Purple</div>
-      <div class="topen" data-i18n="noAnimS">Your words only — nothing plays</div>
+    <a class="tile ctile" href="#sendcard" data-plaintile="card" data-plaincolor="Lavender">
+      <div class="mini" style="background:#ece7f7"></div>
+      <div class="tname">Plain Stationery — Lavender</div>
+      <div class="topen">Your words only, your font — nothing plays</div>
     </a>
     <script>
     /* Plain gallery bands (Nov 11): the Plain Envelopes / Plain Cards tiles
@@ -1350,7 +1365,7 @@ body.dark .lc-pair{background:#241c12}
     <div class="lc-steps" aria-label="How sending a Living Card works">
       <div class="lc-step"><span class="lc-stepno">1</span><div><p class="lc-stept" data-i18n="xp1t">Choose a color</p><p class="lc-stepp" data-i18n="xp1p">The envelope is the first thing they see &mdash; pick its color.</p></div></div>
       <div class="lc-step"><span class="lc-stepno">2</span><div><p class="lc-stept" data-i18n="xp2t">Choose an animation</p><p class="lc-stepp" data-i18n="xp2p">Only if you want one. It plays right after the envelope opens &mdash; or the card just comes out.</p></div></div>
-      <div class="lc-step"><span class="lc-stepno">3</span><div><p class="lc-stept" data-i18n="xp3t">Pick a card</p><p class="lc-stepp" data-i18n="xp3p">A living card that plays inside &mdash; or a plain card: just your words, no picture.</p></div></div>
+      <div class="lc-step"><span class="lc-stepno">3</span><div><p class="lc-stept" data-i18n="xp3t">Pick a card</p><p class="lc-stepp" data-i18n="xp3p">A living card that plays inside &mdash; or Plain Stationery: just your words, in your font, on colored paper.</p></div></div>
       <div class="lc-step"><span class="lc-stepno">4</span><div><p class="lc-stept" data-i18n="xp4t">Write your words and send</p><p class="lc-stepp" data-i18n="xp4p">A card is $1. Bought a bundle (5 for $3 &middot; 10 for $5)? You get a pack code — type it below. Each card you send uses one from your pack. Looking is always free. You get the link when it&rsquo;s made — send it to them, and keep a copy for yourself; it opens any time.</p></div></div>
     </div>
 
@@ -1415,15 +1430,40 @@ body.dark .lc-pair{background:#241c12}
       <button type="button" class="lc-animp" data-anim="hearts" aria-pressed="false"><b data-i18n="aHeartsT">Hearts</b><small data-i18n="aHeartsS">A burst of hearts. For love.</small></button>
     </div>
     <p class="lc-label" data-i18n="pkCardH">Step 3 &middot; Pick a card</p>
-    <p class="lc-sub" data-i18n="pkCardP">A living card that plays inside &mdash; or a plain card: just your words, no picture.</p>
+    <p class="lc-sub" data-i18n="pkCardP">A living card that plays inside &mdash; or Plain Stationery: just your words, in your font, on colored paper.</p>
     <div class="lc-scenes">
       <button type="button" class="lc-scene lc-plainp" data-pick="plain" data-paid="1" aria-pressed="false">
-        <span class="lc-plain-in" id="lcPlainIn" style="background:#f1dedf"><span class="lc-plain-words">&ldquo;Your words here&rdquo;</span></span>
-        <span class="lc-scene-t" data-i18n="plainT">Plain card</span>
-        <span class="lc-scene-s" data-i18n="plainS">Just your words, no picture &mdash; on one clean inside.</span>
+        <span class="lc-plain-in" id="lcPlainIn" style="background:#ffffff"><span class="lc-plain-words" id="lcPlainWords">&ldquo;Your words here&rdquo;</span></span>
+        <span class="lc-scene-t" data-i18n="plainT">Plain Stationery</span>
+        <span class="lc-scene-s" data-i18n="plainS">Just your words, no picture &mdash; pick the paper color and the font. $1, or 1 from your pack.</span>
       </button>
     </div>
-    <p class="lc-sub" data-i18n="plainTintP">The plain inside takes a soft tint of your envelope color &mdash; automatically. Your words stay dark and easy to read.</p>
+    <div class="nxstn-box" id="lcStnBox" hidden>
+      <p class="nxstn-h">Plain Stationery &mdash; your paper, your font</p>
+      <p class="nxstn-sub">Works with any envelope color and any opening animation. Your words in black type on the paper you pick.</p>
+      <p class="nxstn-lab">Paper color</p>
+      <div class="nxstn-papers" role="radiogroup" aria-label="Stationery paper colors">
+        <button type="button" class="nxstn-paper on" data-paper="white" aria-pressed="true"><span class="nxstn-dot" style="background:#ffffff"></span><span>White</span></button>
+        <button type="button" class="nxstn-paper" data-paper="ivory" aria-pressed="false"><span class="nxstn-dot" style="background:#fdf6e3"></span><span>Ivory</span></button>
+        <button type="button" class="nxstn-paper" data-paper="blush" aria-pressed="false"><span class="nxstn-dot" style="background:#fbe7ec"></span><span>Blush</span></button>
+        <button type="button" class="nxstn-paper" data-paper="sky" aria-pressed="false"><span class="nxstn-dot" style="background:#e3effa"></span><span>Sky</span></button>
+        <button type="button" class="nxstn-paper" data-paper="sage" aria-pressed="false"><span class="nxstn-dot" style="background:#e8f1e2"></span><span>Sage</span></button>
+        <button type="button" class="nxstn-paper" data-paper="sunny" aria-pressed="false"><span class="nxstn-dot" style="background:#fdf3d3"></span><span>Sunny</span></button>
+        <button type="button" class="nxstn-paper" data-paper="lavender" aria-pressed="false"><span class="nxstn-dot" style="background:#ece7f7"></span><span>Lavender</span></button>
+        <button type="button" class="nxstn-paper" data-paper="mint" aria-pressed="false"><span class="nxstn-dot" style="background:#e2f4ec"></span><span>Mint</span></button>
+      </div>
+      <p class="nxstn-lab">Font</p>
+      <div class="nxstn-fonts" role="radiogroup" aria-label="Stationery fonts">
+        <button type="button" class="nxstn-font on" data-font="cormorant" aria-pressed="true"><b>Elegant serif</b><span style="font-family:'Cormorant Garamond',Georgia,serif">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="vibes" aria-pressed="false"><b>Great Vibes script</b><span style="font-family:'Great Vibes',cursive">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="allura" aria-pressed="false"><b>Allura script</b><span style="font-family:'Allura',cursive">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="pinyon" aria-pressed="false"><b>Pinyon script</b><span style="font-family:'Pinyon Script',cursive">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="georgia" aria-pressed="false"><b>Georgia</b><span style="font-family:Georgia,serif">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="sans" aria-pressed="false"><b>Clean sans</b><span style="font-family:Arial,Helvetica,sans-serif">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="caps" aria-pressed="false"><b>Classic caps</b><span style="font-family:'Cormorant Garamond',Georgia,serif;text-transform:uppercase;letter-spacing:.08em;font-size:18px">Your words here</span></button>
+        <button type="button" class="nxstn-font" data-font="typewriter" aria-pressed="false"><b>Typewriter</b><span style="font-family:'Courier New',monospace">Your words here</span></button>
+      </div>
+    </div>
     <div class="lc-marked" id="lcMarkedCardWrap" hidden>
       <p class="lc-fam"><span aria-hidden="true" style="color:#d6336c">♥</span> <span data-i18n="markedH">Your marked</span></p>
       <div class="lc-scenes" id="lcMarkedCards" role="radiogroup" aria-label="Your marked cards"></div>
@@ -2253,8 +2293,10 @@ body.dark .lc-pair{background:#241c12}
     <p class="lc-label" data-i18n="wrH">Step 4 &middot; Write your words</p>
     <label class="lc-field"><span data-i18n="mkTo">Who is it for?</span>
       <input id="lcTo" type="text" maxlength="60" autocomplete="off"></label>
-    <label class="lc-field"><span data-i18n="mkLine">Your line (optional)</span>
+    <label class="lc-field" id="lcLineField"><span data-i18n="mkLine">Your line (optional)</span>
       <input id="lcLine" type="text" maxlength="140" autocomplete="off"></label>
+    <label class="lc-field" id="lcStnTextField" hidden><span>Your words on the stationery</span>
+      <textarea id="lcStnText" maxlength="600" rows="5" autocomplete="off" placeholder="Write it here — as long as a note, in the font you picked." style="width:100%;padding:13px 14px;font-size:17px;font-family:inherit;border:1.5px solid var(--gold-b);border-radius:12px;background:#ffffff;color:#111111;line-height:1.45"></textarea></label>
     <label class="lc-field"><span data-i18n="mkFrom">From</span>
       <input id="lcFrom" type="text" maxlength="60" autocomplete="off"></label>
 
@@ -2408,6 +2450,37 @@ body.dark .lc-pair{background:#241c12}
   var COLORS = { red:{n:'Red',tint:'#f1dedf'}, gold:{n:'Gold',tint:'#f6efe2'}, ivory:{n:'Ivory',tint:'#fdfbf8'}, berry:{n:'Berry Pink',tint:'#f9e5eb'}, sunny:{n:'Sunny',tint:'#fef5e2'}, sage:{n:'Sage',tint:'#f3f6f0'}, emerald:{n:'Emerald',tint:'#ddeae5'}, sky:{n:'Sky',tint:'#eaf2f9'}, navy:{n:'Navy',tint:'#dfe3e8'}, burgundy:{n:'Burgundy',tint:'#eadee0'}, purple:{n:'Purple',tint:'#e8e4ef'}, brick:{n:'Brick',tint:'#efe1de'} };
   var ANIMS = { none:'Just open it', scene:'A little scene', explosion:'Explosion', hearts:'Hearts' };
   var colorKey = 'red', animKey = 'none', scene = 'biglove', plain = false;
+  var STN_PAPERS = {white:{n:'White',hex:'#ffffff'},ivory:{n:'Ivory',hex:'#fdf6e3'},blush:{n:'Blush',hex:'#fbe7ec'},sky:{n:'Sky',hex:'#e3effa'},sage:{n:'Sage',hex:'#e8f1e2'},sunny:{n:'Sunny',hex:'#fdf3d3'},lavender:{n:'Lavender',hex:'#ece7f7'},mint:{n:'Mint',hex:'#e2f4ec'}};
+  var STN_FONTS = {cormorant:{n:'Elegant serif',css:"'Cormorant Garamond',Georgia,serif"},vibes:{n:'Great Vibes',css:"'Great Vibes',cursive"},allura:{n:'Allura',css:"'Allura',cursive"},pinyon:{n:'Pinyon Script',css:"'Pinyon Script',cursive"},georgia:{n:'Georgia',css:'Georgia,serif'},sans:{n:'Clean sans',css:'Arial,Helvetica,sans-serif'},caps:{n:'Classic caps',css:"'Cormorant Garamond',Georgia,serif"},typewriter:{n:'Typewriter',css:"'Courier New',monospace"}};
+  var paperKey = 'white', fontKey = 'cormorant';
+  function stnPreview(){
+    var tin = document.getElementById('lcPlainIn'), w = document.getElementById('lcPlainWords');
+    if (tin) tin.style.background = STN_PAPERS[paperKey].hex;
+    if (w){ var t = document.getElementById('lcStnText');
+      var txt = t && t.value.trim() ? t.value.trim().split('\n')[0].slice(0,60) : 'Your words here';
+      w.textContent = '\u201c' + txt + '\u201d';
+      w.style.fontFamily = STN_FONTS[fontKey].css; w.style.color = '#111111';
+      w.style.textTransform = fontKey === 'caps' ? 'uppercase' : 'none';
+      w.style.letterSpacing = fontKey === 'caps' ? '.08em' : 'normal';
+      w.style.fontStyle = (fontKey === 'cormorant' || fontKey === 'georgia') ? 'italic' : 'normal';
+      w.style.fontSize = (fontKey === 'vibes' || fontKey === 'allura' || fontKey === 'pinyon') ? '24px' : '19px';
+    }
+    var ta = document.getElementById('lcStnText');
+    if (ta){ ta.style.background = STN_PAPERS[paperKey].hex; ta.style.fontFamily = STN_FONTS[fontKey].css;
+      ta.style.textTransform = fontKey === 'caps' ? 'uppercase' : 'none'; }
+  }
+  function pickPaper(key){ if (!STN_PAPERS[key]) return; paperKey = key;
+    document.querySelectorAll('.nxstn-paper').forEach(function(x){ var on = x.getAttribute('data-paper') === key;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    stnPreview(); pairText(); }
+  function pickFont(key){ if (!STN_FONTS[key]) return; fontKey = key;
+    document.querySelectorAll('.nxstn-font').forEach(function(x){ var on = x.getAttribute('data-font') === key;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    stnPreview(); pairText(); }
+  document.querySelectorAll('.nxstn-paper').forEach(function(b){ b.addEventListener('click', function(){ pickPaper(b.getAttribute('data-paper')); }); });
+  document.querySelectorAll('.nxstn-font').forEach(function(b){ b.addEventListener('click', function(){ pickFont(b.getAttribute('data-font')); }); });
+  var stnTa = document.getElementById('lcStnText');
+  if (stnTa) stnTa.addEventListener('input', stnPreview);
   function nameOf(btn){
     if (!btn) return '';
     var t = btn.querySelector('.lc-scene-t') || btn.querySelector('.lc-pick-t');
@@ -2419,7 +2492,7 @@ body.dark .lc-pair{background:#241c12}
     var c = COLORS[colorKey];
     var txt;
     if (plain){
-      txt = 'Your card: Envelope \u2014 ' + c.n + ' \u00b7 Inside \u2014 Plain, your words only \u00b7 Inside tint \u2014 soft ' + c.n;
+      txt = 'Your card: Envelope \u2014 ' + c.n + ' \u00b7 Inside \u2014 Plain Stationery, ' + STN_PAPERS[paperKey].n + ' paper \u00b7 Font \u2014 ' + STN_FONTS[fontKey].n + ' \u00b7 $1 or 1 from your pack';
     } else {
       var cardB = document.querySelector('.lc-cardp[data-pick="' + scene + '"]');
       txt = 'Your card: Envelope \u2014 ' + c.n + ' \u00b7 Inside \u2014 ' + (cardB ? nameOf(cardB) : 'Its own living scene');
@@ -2434,8 +2507,6 @@ body.dark .lc-pair{background:#241c12}
       var on = x.getAttribute('data-color') === key;
       x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var tin = document.getElementById('lcPlainIn');
-    if (tin) tin.style.background = COLORS[key].tint;
     pairText();
   }
   document.querySelectorAll('.lc-colorp').forEach(function(b){
@@ -2453,6 +2524,10 @@ body.dark .lc-pair{background:#241c12}
   });
   function pickPlain(){
     plain = true;
+    var sb = document.getElementById('lcStnBox'); if (sb) sb.hidden = false;
+    var sf = document.getElementById('lcStnTextField'); if (sf) sf.hidden = false;
+    var lf = document.getElementById('lcLineField'); if (lf) lf.hidden = true;
+    stnPreview();
     document.querySelectorAll('.lc-cardp').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); });
     var pb = document.querySelector('.lc-plainp');
     if (pb){ pb.classList.add('on'); pb.setAttribute('aria-pressed','true'); }
@@ -2463,6 +2538,9 @@ body.dark .lc-pair{background:#241c12}
   document.querySelectorAll('.lc-cardp').forEach(function(b){
     b.addEventListener('click', function(){
       plain = false;
+      var sb = document.getElementById('lcStnBox'); if (sb) sb.hidden = true;
+      var sf = document.getElementById('lcStnTextField'); if (sf) sf.hidden = true;
+      var lf = document.getElementById('lcLineField'); if (lf) lf.hidden = false;
       scene = b.getAttribute('data-pick') || 'biglove';
       document.querySelectorAll('.lc-cardp').forEach(function(x){
         var on = x === b;
@@ -2476,18 +2554,19 @@ body.dark .lc-pair{background:#241c12}
   /* The Living Cards band's plain tiles are same-page shortcuts: their old
      color buttons are gone, so a tap now picks the plain card and lends the
      envelope the nearest matching color. */
-  var TILECOLOR = { White:'ivory', Blue:'navy', Red:'red', Green:'emerald', Orange:'sunny', Purple:'purple' };
+  var TILECOLOR = { White:'ivory', Ivory:'gold', Blush:'berry', Sky:'sky', Sage:'sage', Lavender:'purple' };
   document.querySelectorAll('[data-plaintile="card"]').forEach(function(tile){
     tile.addEventListener('click', function(){
       var c = TILECOLOR[tile.getAttribute('data-plaincolor')];
       if (c) pickColor(c);
       pickPlain();
+      pickPaper(tile.getAttribute('data-plaincolor').toLowerCase());
     });
   });
   pairText();
   function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   document.getElementById('lcMake').addEventListener('click', function(){
-    var to = val('lcTo'), from = val('lcFrom'), line = val('lcLine'), ok = true;
+    var to = val('lcTo'), from = val('lcFrom'), line = plain ? val('lcStnText') : val('lcLine'), ok = true;
     [['lcTo', to], ['lcFrom', from]].forEach(function(pair){
       var f = document.getElementById(pair[0]).closest('.lc-field');
       if (f){ if (!pair[1]){ f.classList.add('bad'); ok = false; } else { f.classList.remove('bad'); } }
@@ -2496,7 +2575,7 @@ body.dark .lc-pair{background:#241c12}
     var url = CARD + '?to=' + encodeURIComponent(to) + '&from=' + encodeURIComponent(from) +
       (line ? '&line=' + encodeURIComponent(line) : '');
     if (plain){
-      url += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + COLORS[colorKey].tint.slice(1);
+      url += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + STN_PAPERS[paperKey].hex.slice(1) + '&font=' + fontKey;
     } else {
       url += '&scene=' + scene + '&color=' + colorKey + '&anim=' + animKey;
       if (window.__lcPlateQuery) url += window.__lcPlateQuery(scene, encodeURIComponent);
@@ -2511,7 +2590,7 @@ body.dark .lc-pair{background:#241c12}
     var share = 'https://thelivingphotos.com/c/?' + (plain ? '' : 's=' + scene + '&') +
       't=' + encS(to) + '&f=' + encS(from) + (line ? '&l=' + encS(line) : '');
     if (plain){
-      share += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + COLORS[colorKey].tint.slice(1);
+      share += '&plain=1&color=' + colorKey + '&anim=' + animKey + '&tint=' + STN_PAPERS[paperKey].hex.slice(1) + '&font=' + fontKey;
     } else {
       share += '&color=' + colorKey + '&anim=' + animKey;
       if (window.__lcPlateQuery) share += window.__lcPlateQuery(scene, encS);
@@ -2953,12 +3032,12 @@ body.dark .lc-pair{background:#241c12}
     xp3t:'Elige una tarjeta', xp3p:'Una tarjeta viviente que se reproduce adentro, o una tarjeta sencilla: solo tus palabras, sin imagen.',
     xp4t:'Escribe tus palabras y env\u00edala', xp4p:'Una tarjeta cuesta $1. ¿Compraste un paquete (5 por $3 · 10 por $5)? Recibes un código de paquete: escríbelo abajo. Cada tarjeta que envíes usa una de tu paquete. Mirar siempre es gratis. Cuando esté lista, recibes el enlace: envíaselo a ellos y guarda una copia para ti; se abre cuando quieras.',
     pkEnvH:'Paso 1 \u00b7 Elige tu color', pkCardH:'Paso 3 \u00b7 Elige una tarjeta', pkCardP:'Una tarjeta viviente que se reproduce adentro, o una tarjeta sencilla: solo tus palabras, sin imagen.',
-    pkEnvP:'El sobre es lo primero que ven: elige su color. Cualquier color puede llevar cualquier tarjeta.', pkAnimH:'Paso 2 \u00b7 Elige una animaci\u00f3n', pkAnimP:'Todos los sobres se abren de la misma manera. Se reproduce justo despu\u00e9s de que el sobre se abre, solo si eliges una.', plainT:'Tarjeta sencilla', plainS:'Solo tus palabras, sin imagen, en un interior limpio.', plainTintP:'El interior sencillo toma un tinte suave del color de tu sobre, autom\u00e1ticamente. Tus palabras se quedan oscuras y f\u00e1ciles de leer.', lcLivingH:'Tarjetas vivientes', pkS1:'Paso 1', pkS1H:'Elige tu color', pkS2:'Paso 2', pkS2H:'Elige tu animaci\u00f3n', aNoneT:'Solo \u00e1brelo', aNoneS:'Sin animaci\u00f3n. El sobre se abre y la tarjeta sale enseguida.', aSceneT:'Una peque\u00f1a escena', aSceneS:'Un peque\u00f1o momento dibujado primero: girasoles que florecen, una chimenea que se enciende, un lirio que se abre. Cada tarjeta tiene el suyo.', aExpT:'Explosi\u00f3n', aExpS:'La explosi\u00f3n cl\u00e1sica. Solo si t\u00fa la eliges: nunca es autom\u00e1tica.', aHeartsT:'Corazones', aHeartsS:'Una lluvia de corazones. Para el amor.', pkNote:'\u00bfNo eliges ninguna? La tarjeta se abre y ya. Simple.', pkWatchH:'M\u00edralo abrirse', pkWatchP:'Esto es de verdad, con una tarjeta de ejemplo adentro: la tuya es la que elijas en el creador de abajo. Toca el sello para abrirlo.', pkThen:'Luego elige tu tarjeta, escribe tus palabras y env\u00edala.<br>Color \u00b7 animaci\u00f3n \u00b7 tarjeta \u00b7 palabras. Eso es todo.', pkGo:'Ir al creador \u2193', colRed:'Rojo', colGold:'Dorado', colIvory:'Marfil', colBerry:'Rosa Baya', colSunny:'Soleado', colSage:'Salvia', colEmerald:'Esmeralda', colSky:'Cielo', colNavy:'Azul Marino', colBurgundy:'Burdeos', colPurple:'Morado', colBrick:'Ladrillo', wrH:'Paso 4 \u00b7 Escribe tus palabras', sendH:'Env\u00edala',
+    pkEnvP:'El sobre es lo primero que ven: elige su color. Cualquier color puede llevar cualquier tarjeta.', pkAnimH:'Paso 2 \u00b7 Elige una animaci\u00f3n', pkAnimP:'Todos los sobres se abren de la misma manera. Se reproduce justo despu\u00e9s de que el sobre se abre, solo si eliges una.', plainT:'Papel sencillo', plainS:'Solo tus palabras, sin imagen: elige el color del papel y la letra. $1 o 1 de tu paquete.', lcLivingH:'Tarjetas vivientes', pkS1:'Paso 1', pkS1H:'Elige tu color', pkS2:'Paso 2', pkS2H:'Elige tu animaci\u00f3n', aNoneT:'Solo \u00e1brelo', aNoneS:'Sin animaci\u00f3n. El sobre se abre y la tarjeta sale enseguida.', aSceneT:'Una peque\u00f1a escena', aSceneS:'Un peque\u00f1o momento dibujado primero: girasoles que florecen, una chimenea que se enciende, un lirio que se abre. Cada tarjeta tiene el suyo.', aExpT:'Explosi\u00f3n', aExpS:'La explosi\u00f3n cl\u00e1sica. Solo si t\u00fa la eliges: nunca es autom\u00e1tica.', aHeartsT:'Corazones', aHeartsS:'Una lluvia de corazones. Para el amor.', pkNote:'\u00bfNo eliges ninguna? La tarjeta se abre y ya. Simple.', pkWatchH:'M\u00edralo abrirse', pkWatchP:'Esto es de verdad, con una tarjeta de ejemplo adentro: la tuya es la que elijas en el creador de abajo. Toca el sello para abrirlo.', pkThen:'Luego elige tu tarjeta, escribe tus palabras y env\u00edala.<br>Color \u00b7 animaci\u00f3n \u00b7 tarjeta \u00b7 palabras. Eso es todo.', pkGo:'Ir al creador \u2193', colRed:'Rojo', colGold:'Dorado', colIvory:'Marfil', colBerry:'Rosa Baya', colSunny:'Soleado', colSage:'Salvia', colEmerald:'Esmeralda', colSky:'Cielo', colNavy:'Azul Marino', colBurgundy:'Burdeos', colPurple:'Morado', colBrick:'Ladrillo', wrH:'Paso 4 \u00b7 Escribe tus palabras', sendH:'Env\u00edala',
     noAnimH:'Tarjetas sin animación', noAnimP:'Sin imagen en movimiento: solo tus palabras en un interior sencillo.', noAnimS:'Solo tus palabras — nada se reproduce',
     cRed:'Rojo sencillo', cBlue:'Azul sencillo', cGreen:'Verde sencillo', cOrange:'Naranja sencillo', cPurple:'Morado sencillo', cWhite:'Blanco sencillo',
     noAnimEnvH:'Sobres sin animación', noAnimEnvP:'Un sobre sencillo: sin imagen, solo el color.',
     markedH:'Tus marcados', yourLinkH:'El enlace de tu tarjeta — envíaselo y guarda una copia para ti:',
-    plainEnvH:'Sobres Sencillos', plainCardH:'Tarjetas Sencillas', plainSub:'Sin animación cuando se abre el sello — solo tus palabras.'
+    plainEnvH:'Sobres Sencillos', plainCardH:'Papel Sencillo', plainSub:'Cualquier sobre, cualquier color de papel, cualquier letra: solo tus palabras en negro.'
   };
   var tagged = document.querySelectorAll('[data-i18n]');
   tagged.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
@@ -3049,7 +3128,7 @@ body.dark .lc-pair{background:#241c12}
     var pick = new URLSearchParams(location.search).get('pick') || new URLSearchParams(location.search).get('scene');
     if (!pick) return;
     pick = pick.toLowerCase().replace(/[^a-z0-9-]/g, '');
-    var btn = document.querySelector('.lc-cardp[data-pick="' + pick + '"]') || document.querySelector('.lc-envp[data-pick="' + pick + '"]');
+    var btn = document.querySelector('.lc-cardp[data-pick="' + pick + '"]') || document.querySelector('.lc-plainp[data-pick="' + pick + '"]') || document.querySelector('.lc-envp[data-pick="' + pick + '"]');
     if (!btn) {
       /* Unknown pick guard (Dec 15): never quietly swap in the default
          Love Card. Clear the preselection, say so plainly, and hold the
