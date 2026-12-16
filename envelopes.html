@@ -1431,6 +1431,16 @@ body.dark .lc-pair{background:#241c12}
     </div>
     <p class="lc-label" data-i18n="pkCardH">Step 3 &middot; Pick a card</p>
     <p class="lc-sub" data-i18n="pkCardP">A living card that plays inside &mdash; or Plain Stationery: just your words, in your font, on colored paper.</p>
+    <div class="nxsearch" id="nxSearch">
+      <label class="nxsearch-lab" for="nxSearchInput">Find your card</label>
+      <div class="nxsearch-row">
+        <input type="search" id="nxSearchInput" placeholder="Search by name or kind &mdash; birthday, globe, window, toy&hellip;" autocomplete="off" aria-label="Search cards by name or category">
+        <button type="button" id="nxSearchClear" hidden>Clear</button>
+      </div>
+      <div class="nxsearch-pills" id="nxSearchPills" role="group" aria-label="Card categories"></div>
+      <p class="nxsearch-count" id="nxSearchCount" aria-live="polite"></p>
+      <p class="nxsearch-none" id="nxSearchNone" hidden>No card matches that yet. Try a shorter word, or tap Clear to see them all.</p>
+    </div>
     <div class="lc-scenes">
       <button type="button" class="lc-scene lc-plainp" data-pick="plain" data-paid="1" aria-pressed="false">
         <span class="lc-plain-in" id="lcPlainIn" style="background:#ffffff"><span class="lc-plain-words" id="lcPlainWords">&ldquo;Your words here&rdquo;</span></span>
@@ -1590,6 +1600,66 @@ body.dark .lc-pair{background:#241c12}
         <img src="https://geemondc.github.io/shake-globe/globe.jpg" alt="Tap the Snow Globe — the playable toy inside" loading="lazy">
         <span class="lc-scene-t">Tap the Snow Globe</span>
         <span class="lc-scene-s">Stir up a little snow. Playable inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="futurereadyglobe" data-paid="1" aria-pressed="false">
+        <img src="https://futurereadysnowglobe.lovable.app/assets/snow-globe-CEP3tNQL.jpg" alt="Future Ready Snow Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Future Ready Snow Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="afterglowglobe" data-paid="1" aria-pressed="false">
+        <img src="https://snowglobe-afterglow.lovable.app/__l5e/assets-v1/9e840a5d-3f58-416d-83f8-803c40273a63/starry-snow-globe-master.jpg" alt="Afterglow Snow Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Afterglow Snow Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="newyearglobe" data-paid="1" aria-pressed="false">
+        <img src="https://newyearsnowglobe.lovable.app/__l5e/assets-v1/b2f3abcc-349f-49ff-b5e9-e042682eea2e/new-year-globe.jpg" alt="New Year Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">New Year Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="valentineglobe" data-paid="1" aria-pressed="false">
+        <img src="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_1btd98bs0j91z99gww3apdbyck/a8a7e3dc6b779e640552276fc7b0d92c_1797103901514.png" alt="Valentine Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Valentine Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="birthdayglobe" data-paid="1" aria-pressed="false">
+        <img src="https://birthdaysnowglobe.lovable.app/__l5e/assets-v1/8edcb7e9-1683-46c7-a8ec-0340debd40d0/birthday-globe.jpg" alt="Birthday Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Birthday Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="chanukahglobe" data-paid="1" aria-pressed="false">
+        <img src="https://chanukahsnowglobe.lovable.app/__l5e/assets-v1/6f660ae5-9200-47e9-9e1b-417fb4c02315/hanukkah-globe.jpg" alt="Chanukah Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Chanukah Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="thinkingglobe" data-paid="1" aria-pressed="false">
+        <img src="https://thinkingofyouglobe.lovable.app/__l5e/assets-v1/6820a2da-6581-4b6d-b97a-a1e9f92b24b1/garden-globe.png" alt="Thinking of You Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Thinking of You Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="thankyouglobe" data-paid="1" aria-pressed="false">
+        <img src="https://thankyouglobe.lovable.app/__l5e/assets-v1/aeb1cebc-a1c7-45ab-9988-2303dcbf98fb/rose-bouquet-globe.png" alt="Thank You Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Thank You Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="congratulationsglobe" data-paid="1" aria-pressed="false">
+        <img src="https://congratulationsglobe.lovable.app/__l5e/assets-v1/28c5c4af-750e-44eb-a9dc-4ef31c9bc46b/celebration-trophy-globe.png" alt="Congratulations Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Congratulations Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="anniversaryglobe" data-paid="1" aria-pressed="false">
+        <img src="https://anniversaryglobe.lovable.app/__l5e/assets-v1/29126e93-f699-45cb-9bef-ef32d208ebcb/wedding-rings-globe.png" alt="Anniversary Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Anniversary Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="villageglobe" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/snow-globe/globe.jpg" alt="Village Snow Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Village Snow Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="lighthouseglobe" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/snow-globe-2/painting.jpg" alt="Lighthouse Globe — the globe inside" loading="lazy">
+        <span class="lc-scene-t">Lighthouse Globe</span>
+        <span class="lc-scene-s">Tap the globe inside the card</span>
       </button>
       <button type="button" class="lc-scene lc-cardp" data-pick="porchswing" data-paid="1" aria-pressed="false">
         <img src="https://geemondc.github.io/porch-swing/poster.jpg" alt="The Porch Swing Window — the scene inside" loading="lazy">
@@ -2404,6 +2474,18 @@ body.dark .lc-pair{background:#241c12}
     windcarousel: 'https://geemondc.github.io/wind-carousel/',
     holdwarm: 'https://geemondc.github.io/hold-warm/',
     shakeglobe: 'https://geemondc.github.io/shake-globe/',
+    futurereadyglobe: 'https://geemondc.github.io/globes/#christmas',
+    afterglowglobe: 'https://geemondc.github.io/globes/#starry',
+    newyearglobe: 'https://geemondc.github.io/globes/#newyear',
+    valentineglobe: 'https://geemondc.github.io/globes/#valentine',
+    birthdayglobe: 'https://geemondc.github.io/globes/#birthday',
+    chanukahglobe: 'https://geemondc.github.io/globes/#chanukah',
+    thinkingglobe: 'https://geemondc.github.io/globes/#thinking',
+    thankyouglobe: 'https://geemondc.github.io/globes/#thankyou',
+    congratulationsglobe: 'https://geemondc.github.io/globes/#congratulations',
+    anniversaryglobe: 'https://geemondc.github.io/globes/#anniversary',
+    villageglobe: 'https://geemondc.github.io/globes/#village',
+    lighthouseglobe: 'https://geemondc.github.io/globes/#lighthouse',
     porchswing: 'https://geemondc.github.io/porch-swing/',
     campfirelake: 'https://geemondc.github.io/campfire-lake/',
     koipond: 'https://geemondc.github.io/koi-pond/',
@@ -3160,7 +3242,7 @@ body.dark .lc-pair{background:#241c12}
       return;
     }
     if (!btn.classList.contains('on')) btn.click();
-    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', lanternlake:'navy', memorialcandle:'ivory', yahrzeitcandle:'gold', aquariumwall:'navy',rainycabin:'burgundy',rooftopcafe:'berry',lasttrain:'navy',letlantern:'navy',makeawish:'purple',sendaboat:'sky',catchfireflies:'emerald',skipstone:'sky',blowoutcandles:'burgundy',breatheglass:'navy',wiperain:'berry',windcarousel:'gold',holdwarm:'brick',shakeglobe:'navy',porchswing:'sunny',campfirelake:'navy',koipond:'sage',northernlights:'navy',beachcabana:'sky',waterfallgrotto:'emerald',treehousewindow:'sage',sunrisebalcony:'sunny',mountainlake:'sky',thinkingofyou:'berry',pariscafe:'burgundy',skilodge:'brick',hoian:'gold',positano:'sky',santorini:'navy',borabora:'sky',cappadocia:'sunny',countyfair:'burgundy',amsterdam:'navy',automobile:'brick',hallstatt:'sky',starryflight:'navy',serengeti:'sunny',beachbedroom:'sky',moraine:'sky',neworleans:'purple',nightlagoon:'navy',paintedladies:'berry',charleston:'berry',nyhavn:'sky',burano:'sunny',havana:'sunny',guanajuato:'gold',lakecomo:'sage',japan:'sage',wisteria:'purple',antelope:'brick',plitvice:'emerald',svartifoss:'sage',uyuni:'sky',chefchaouen:'sky',treehouse:'emerald', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
+    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', lanternlake:'navy', memorialcandle:'ivory', yahrzeitcandle:'gold', aquariumwall:'navy',rainycabin:'burgundy',rooftopcafe:'berry',lasttrain:'navy',letlantern:'navy',makeawish:'purple',sendaboat:'sky',catchfireflies:'emerald',skipstone:'sky',blowoutcandles:'burgundy',breatheglass:'navy',wiperain:'berry',windcarousel:'gold',holdwarm:'brick',shakeglobe:'navy',futurereadyglobe:'burgundy',afterglowglobe:'navy',newyearglobe:'gold',valentineglobe:'berry',birthdayglobe:'sunny',chanukahglobe:'navy',thinkingglobe:'berry',thankyouglobe:'sage',congratulationsglobe:'gold',anniversaryglobe:'ivory',villageglobe:'navy',lighthouseglobe:'sky',porchswing:'sunny',campfirelake:'navy',koipond:'sage',northernlights:'navy',beachcabana:'sky',waterfallgrotto:'emerald',treehousewindow:'sage',sunrisebalcony:'sunny',mountainlake:'sky',thinkingofyou:'berry',pariscafe:'burgundy',skilodge:'brick',hoian:'gold',positano:'sky',santorini:'navy',borabora:'sky',cappadocia:'sunny',countyfair:'burgundy',amsterdam:'navy',automobile:'brick',hallstatt:'sky',starryflight:'navy',serengeti:'sunny',beachbedroom:'sky',moraine:'sky',neworleans:'purple',nightlagoon:'navy',paintedladies:'berry',charleston:'berry',nyhavn:'sky',burano:'sunny',havana:'sunny',guanajuato:'gold',lakecomo:'sage',japan:'sage',wisteria:'purple',antelope:'brick',plitvice:'emerald',svartifoss:'sage',uyuni:'sky',chefchaouen:'sky',treehouse:'emerald', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
     if (COLORS2[pick]) { var cb = document.querySelector('.lc-colorp[data-color="' + COLORS2[pick] + '"]'); if (cb && !cb.classList.contains('on')) cb.click(); }
     var nameEl = btn.querySelector('.lc-scene-t');
     var bar = document.createElement('div');
@@ -3218,5 +3300,137 @@ body.dark .lc-pair{background:#241c12}
 <a href="https://buy.stripe.com/28E8wP68n7jpaTx1P4bsc08" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none">10 for $5</a>
 </div>
 <style>body{padding-bottom:86px}</style>
+
+<style>
+.nxsearch{margin:14px 0 18px;padding:14px;border:1.5px solid var(--gold-b);border-radius:14px;background:#fffdf8}
+body.dark .nxsearch{background:#241c12}
+.nxsearch-lab{display:block;font-weight:800;font-size:16px;color:var(--ink);margin-bottom:8px}
+.nxsearch-row{display:flex;gap:8px}
+.nxsearch-row input{flex:1;min-width:0;padding:13px 14px;font-size:16.5px;font-family:inherit;border:1.5px solid var(--gold-b);border-radius:12px;background:#fff;color:var(--ink)}
+.nxsearch-row input:focus{outline:2px solid #14655e;outline-offset:1px}
+#nxSearchClear{flex:0 0 auto;padding:0 16px;border-radius:12px;border:1.5px solid #0d4a44;background:#14655e;color:#fdf6e3;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.nxsearch-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.nxsearch-pill{padding:7px 13px;border-radius:999px;border:1.5px solid var(--gold-b);background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.nxsearch-pill.on{background:#14655e;border-color:#0d4a44;color:#fdf6e3}
+.nxsearch-count{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.nxsearch-none{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+</style>
+<script>
+(function(){
+  var form = document.querySelector('#sendcard .lc-form');
+  var input = document.getElementById('nxSearchInput');
+  var clearBtn = document.getElementById('nxSearchClear');
+  var pillsBox = document.getElementById('nxSearchPills');
+  var countEl = document.getElementById('nxSearchCount');
+  var noneEl = document.getElementById('nxSearchNone');
+  if (!form || !input) return;
+  var activeCat = 'All';
+  var TOYS = {letlantern:1,makeawish:1,sendaboat:1,catchfireflies:1,skipstone:1,blowoutcandles:1,breatheglass:1,wiperain:1,windcarousel:1,holdwarm:1,shakeglobe:1};
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  function tiles(){ return Array.prototype.slice.call(form.querySelectorAll('.lc-scene[data-pick]')); }
+  function assignCats(){
+    var cat = 'Plain Stationery';
+    form.querySelectorAll('.lc-fam, .lc-scene[data-pick]').forEach(function(el){
+      if (el.classList.contains('lc-fam')){
+        var t = el.textContent.replace(/\s+/g,' ').trim();
+        if (t && t !== 'Living cards') cat = t;
+      } else {
+        if (!el.getAttribute('data-nxcat')) el.setAttribute('data-nxcat', cat);
+      }
+    });
+  }
+  function haystack(el){
+    if (el._nxhay) return el._nxhay;
+    var pick = el.getAttribute('data-pick') || '';
+    var extra = '';
+    if (/globe/.test(pick)) extra += ' snow globe globes';
+    if (TOYS[pick]) extra += ' toy toys little thing play';
+    if (pick === 'plain') extra += ' plain stationery paper font words blank write';
+    el._nxhay = norm(el.textContent + ' ' + pick.replace(/[-_]/g,' ') + ' ' + (el.getAttribute('data-nxcat')||'') + extra);
+    return el._nxhay;
+  }
+  function buildPills(){
+    assignCats();
+    var seen = {}, cats = [];
+    tiles().forEach(function(el){
+      var c = el.getAttribute('data-nxcat');
+      if (c && !seen[c]){ seen[c] = 1; cats.push(c); }
+    });
+    pillsBox.innerHTML = '';
+    ['All'].concat(cats).forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nxsearch-pill' + (c === activeCat ? ' on' : '');
+      b.textContent = c;
+      b.setAttribute('aria-pressed', c === activeCat ? 'true' : 'false');
+      b.addEventListener('click', function(){ activeCat = c; buildPills(); apply(); });
+      pillsBox.appendChild(b);
+    });
+  }
+  function apply(){
+    assignCats();
+    var q = norm(input.value).trim();
+    var words = q ? q.split(/\s+/) : [];
+    var all = tiles(), shown = 0;
+    all.forEach(function(el){
+      var okCat = activeCat === 'All' || el.getAttribute('data-nxcat') === activeCat;
+      var hay = haystack(el);
+      var okQ = words.every(function(w){ return hay.indexOf(w) !== -1; });
+      var show = okCat && okQ;
+      el.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    /* hide empty grids + their headings */
+    form.querySelectorAll('.lc-scenes').forEach(function(g){
+      var any = Array.prototype.some.call(g.querySelectorAll('.lc-scene[data-pick]'), function(el){ return el.style.display !== 'none'; });
+      g.style.display = any ? '' : 'none';
+    });
+    form.querySelectorAll('.lc-fam').forEach(function(h){
+      var t = h.textContent.replace(/\s+/g,' ').trim();
+      if (t === 'Living cards'){
+        var anyLiving = shown > 0 && all.some(function(el){
+          return el.style.display !== 'none' && el.getAttribute('data-nxcat') !== 'Plain Stationery' && el.getAttribute('data-nxcat') !== 'Your marked';
+        });
+        h.style.display = anyLiving ? '' : 'none';
+        return;
+      }
+      var sib = h.nextElementSibling;
+      h.style.display = (sib && sib.classList.contains('lc-scenes') && sib.style.display !== 'none') ? '' : 'none';
+    });
+    var markedWrap = document.getElementById('lcMarkedCardWrap');
+    if (markedWrap){
+      var anyMarked = Array.prototype.some.call(markedWrap.querySelectorAll('.lc-scene[data-pick]'), function(el){ return el.style.display !== 'none'; });
+      markedWrap.style.display = anyMarked ? '' : 'none';
+    }
+    var plainTile = form.querySelector('.lc-scene[data-pick="plain"]');
+    var stnBox = document.getElementById('lcStnBox');
+    if (plainTile && stnBox){
+      var plainVisible = plainTile.style.display !== 'none' || plainTile.classList.contains('on');
+      stnBox.style.display = plainVisible ? '' : 'none';
+    }
+    clearBtn.hidden = !input.value && activeCat === 'All';
+    noneEl.hidden = shown !== 0;
+    var real = all.filter(function(el){ return el.getAttribute('data-nxcat') !== 'Your marked'; });
+    var realShown = real.filter(function(el){ return el.style.display !== 'none'; }).length;
+    countEl.textContent = realShown === real.length
+      ? real.length + ' cards to choose from'
+      : 'Showing ' + realShown + ' of ' + real.length + ' cards';
+  }
+  input.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function(){
+    input.value = ''; activeCat = 'All'; buildPills(); apply(); input.focus();
+  });
+  var markedBox = document.getElementById('lcMarkedCards');
+  if (markedBox && window.MutationObserver){
+    var pending = false;
+    new MutationObserver(function(){
+      if (pending) return; pending = true;
+      setTimeout(function(){ pending = false; buildPills(); apply(); }, 60);
+    }).observe(markedBox, {childList:true});
+  }
+  buildPills();
+  apply();
+})();
+</script>
 </body>
 </html>
