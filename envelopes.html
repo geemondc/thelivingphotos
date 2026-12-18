@@ -517,7 +517,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
 .nxstagepill{display:inline-block;margin:8px 14px 14px;padding:9px 16px;border-radius:999px;background:#c9a24d;color:#171106;font-weight:700;text-decoration:none;font-size:14.5px;font-style:normal}
 .nxstagehint{margin-top:12px;font-size:13.5px;color:#8f8168;font-style:italic}
 </style>
-</head>
+<style id="audit1218-css">.sb-pill.audit-main{font-size:19px;padding:14px 30px;background:#14655e;color:#fdf6e3;border-color:#0d4a44}.sb-packs-label{display:block;margin-top:12px;font-size:13.5px;opacity:.75}.audit-steps{max-width:720px;margin:10px auto 0;font-size:15px;line-height:1.6}</style></head>
 <body>
 <nav id="topBar" aria-label="Site">
   <a id="brandBtn" href="envelopes.html" aria-label="Living Cards and Envelopes"><span>Living Cards &amp; Envelopes</span></a>
@@ -552,12 +552,11 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
     <div class="sb-lights" id="sbLights" aria-hidden="true"></div>
     <p class="sb-line" data-i18n="sbLine">A $1 animated card that opens like a real envelope. You write your words, then you send the link.</p>
     <div class="sb-bundles">
-      <a class="sb-pill" href="https://buy.stripe.com/6oU00j68neLRf9NbpEbsc06" target="_blank" rel="noopener" data-i18n="pill1"><b>$1</b> each</a>
-      <a class="sb-pill" href="https://buy.stripe.com/fZucN52WbcDJgdR51gbsc07" target="_blank" rel="noopener"><b>5 for $3</b></a>
-      <a class="sb-pill" href="https://buy.stripe.com/28E8wP68n7jpaTx1P4bsc08" target="_blank" rel="noopener"><b>10 for $5</b></a>
+      <a class="sb-pill audit-main" href="https://buy.stripe.com/6oU00j68neLRf9NbpEbsc06" target="_blank" rel="noopener" data-i18n="pill1">Send one card — <b>$1</b></a>
+      <span class="sb-packs-label">Sending more? Packs: <a class="sb-pill" href="https://buy.stripe.com/fZucN52WbcDJgdR51gbsc07" target="_blank" rel="noopener"><b>5 for $3</b></a> <a class="sb-pill" href="https://buy.stripe.com/28E8wP68n7jpaTx1P4bsc08" target="_blank" rel="noopener"><b>10 for $5</b></a></span>
     </div>
     <div class="sb-notes">
-    <p class="sb-note" data-i18n="sbAfterPay">Pay in the Stripe tab, then you&rsquo;ll get your code &mdash; bring it back here and make your card.</p>
+    <p class="audit-steps" id="audit1218"><b>How it works:</b> 1. Pick your card below &nbsp; 2. Write your words &nbsp; 3. Pay $1 &nbsp; 4. Copy your link &nbsp; 5. Send it to them. Free to watch and share the link — $1 personalizes it with your words.</p><p class="sb-note" data-i18n="sbAfterPay">Pay in the Stripe tab, then you&rsquo;ll get your code &mdash; bring it back here and make your card.</p>
     <p class="sb-note" data-i18n="sbNote4">First Class cards are $1.50 each and aren't part of the bundles.</p>
     <p class="sb-note"><a href="#holiday" data-i18n="holidayLink" style="color:inherit">Christmas, Hanukkah and New Year cards are ready. See them &darr;</a></p>
     </div>
@@ -3348,8 +3347,8 @@ body.dark .lc-pair{background:#241c12}
 })();
 </script>
 <div id="auditPayBar" style="position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(36,18,24,.96);color:#fdf6e9;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font:600 14px system-ui,sans-serif;box-shadow:0 -4px 18px rgba(0,0,0,.35)">
-<span>Cards are $1 — pay, get your pack code, then Make:</span>
-<a href="https://buy.stripe.com/6oU00j68neLRf9NbpEbsc06" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none"><b>$1</b> each</a>
+<span>Send one card — $1. Pay, get your code, then Make:</span>
+<a href="https://buy.stripe.com/6oU00j68neLRf9NbpEbsc06" target="_blank" rel="noopener" style="background:#14655e;color:#fdf6e3;border-radius:999px;padding:9px 20px;text-decoration:none;font-size:17px"><b>Send one — $1</b></a>
 <a href="https://buy.stripe.com/fZucN52WbcDJgdR51gbsc07" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none">5 for $3</a>
 <a href="https://buy.stripe.com/28E8wP68n7jpaTx1P4bsc08" target="_blank" rel="noopener" style="background:#ecd28a;color:#2b1218;border-radius:999px;padding:7px 16px;text-decoration:none">10 for $5</a>
 </div>
