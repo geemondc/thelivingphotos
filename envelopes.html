@@ -793,8 +793,8 @@ body.dark .lc-animp{background:#241c12}
       <div class="pk-env" id="pkEnv">
         <div class="pk-flap"></div>
         <div class="pk-seal">&#10038;</div>
-        <div class="pk-to">Alex</div>
-        <div class="pk-from">from Jordan</div>
+        <div class="pk-to">Taylor</div>
+        <div class="pk-from">from Casey</div>
       </div>
     </div>
     <p class="pk-colorname" id="pkColorName"></p>
@@ -809,7 +809,7 @@ body.dark .lc-animp{background:#241c12}
     <p class="pk-note" data-i18n="pkNote">Don&rsquo;t pick one? The card just opens. Simple.</p>
     <h3 class="pk-h" data-i18n="pkWatchH" style="margin-top:30px">See it open</h3>
     <p class="pk-sub" data-i18n="pkWatchP">This is the real thing, with an example card inside &mdash; yours is the card you pick in the maker below. Tap the seal to open it.</p>
-    <iframe id="pkPreview" class="pk-frame" title="Your envelope, opening" loading="lazy" scrolling="no" src="https://geemondc.github.io/living-card-sample/?scene=congratulations&amp;color=red&amp;anim=none&amp;to=Alex&amp;from=Jordan&amp;line=You%20did%20it%20%E2%80%94%20so%20proud%20of%20you"></iframe>
+    <iframe id="pkPreview" class="pk-frame" title="Your envelope, opening" loading="lazy" scrolling="no" src="https://geemondc.github.io/living-card-sample/?scene=congratulations&amp;color=red&amp;anim=none&amp;to=Taylor&amp;from=Casey&amp;line=You%20did%20it%20%E2%80%94%20so%20proud%20of%20you"></iframe>
     <div class="pk-then"><span data-i18n="pkThen">Then pick your card, write your words, and send it.<br>Color &middot; animation &middot; card &middot; words. That&rsquo;s the whole thing.</span><br><a class="pk-go" href="#sendcard" data-i18n="pkGo">Go to the maker &darr;</a></div>
   </div>
 <style>
@@ -839,7 +839,7 @@ body.dark .lc-animp{background:#241c12}
   var colorKey = 'red', animKey = 'none';
   var env = document.getElementById('pkEnv'), nameEl = document.getElementById('pkColorName'), frame = document.getElementById('pkPreview');
   function sample(){
-    if (frame) frame.src = 'https://geemondc.github.io/living-card-sample/?scene=congratulations&color=' + colorKey + '&anim=' + animKey + '&to=Alex&from=Jordan&line=' + encodeURIComponent('You did it \u2014 so proud of you');
+    if (frame) frame.src = 'https://geemondc.github.io/living-card-sample/?scene=congratulations&color=' + colorKey + '&anim=' + animKey + '&to=Taylor&from=Casey&line=' + encodeURIComponent('You did it \u2014 so proud of you');
   }
   function pick(key){
     var c = PAL[key]; if (!c) return;
