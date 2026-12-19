@@ -1545,7 +1545,27 @@ body.dark .lc-pair{background:#241c12}
         <span class="lc-scene-t">The Kitchen Window</span>
         <span class="lc-scene-s">Coffee steaming, cat asleep, garden morning</span>
       </button>
-      <button type="button" class="lc-scene lc-cardp" data-pick="starwindow" data-paid="1" aria-pressed="false">
+            <button type="button" class="lc-scene lc-cardp" data-pick="greenhousecafe" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/greenhouse-cafe-window/poster.svg" alt="Greenhouse Café — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Greenhouse Café</span>
+        <span class="lc-scene-s">Flowers everywhere, coffee steaming, cat asleep</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="traincafe" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/train-cafe-window/poster.svg" alt="Train Café — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Train Café</span>
+        <span class="lc-scene-s">Coffee, cake, cat asleep, countryside rolling by</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="treehousecafe" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/treehouse-cafe-window/poster.svg" alt="Treehouse Café — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Treehouse Café</span>
+        <span class="lc-scene-s">Cocoa, a book, cat asleep, sunset over the valley</span>
+      </button>
+      <button type="button" class="lc-scene lc-cardp" data-pick="lighthousecafe" data-paid="1" aria-pressed="false">
+        <img src="https://geemondc.github.io/lighthouse-cafe-window/poster.svg" alt="Lighthouse Café — the scene inside" loading="lazy">
+        <span class="lc-scene-t">Lighthouse Café</span>
+        <span class="lc-scene-s">Cocoa, lanterns, cat asleep, harbor at dusk</span>
+      </button>
+<button type="button" class="lc-scene lc-cardp" data-pick="starwindow" data-paid="1" aria-pressed="false">
         <img src="https://geemondc.github.io/star-window/poster.svg" alt="The Star Window — the scene inside" loading="lazy">
         <span class="lc-scene-t">The Star Window</span>
         <span class="lc-scene-s">Milky Way over a moonlit lake</span>
@@ -2505,6 +2525,10 @@ body.dark .lc-pair{background:#241c12}
     focusharbor: 'https://geemondc.github.io/focus-harbor/',
     bookshop: 'https://geemondc.github.io/bookshop-window/',
     kitchenwindow: 'https://geemondc.github.io/kitchen-window/',
+    greenhousecafe: 'https://geemondc.github.io/greenhouse-cafe-window/',
+    traincafe: 'https://geemondc.github.io/train-cafe-window/',
+    treehousecafe: 'https://geemondc.github.io/treehouse-cafe-window/',
+    lighthousecafe: 'https://geemondc.github.io/lighthouse-cafe-window/',
     starwindow: 'https://geemondc.github.io/star-window/',
     readingroom: 'https://geemondc.github.io/reading-room/',
     gardenkeeper: 'https://geemondc.github.io/garden-keeper/',
@@ -3295,7 +3319,7 @@ body.dark .lc-pair{background:#241c12}
       return;
     }
     if (!btn.classList.contains('on')) btn.click();
-    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', lanternlake:'navy', eucalyptusbay:'sage', focusharbor:'sky', bookshop:'burgundy',kitchenwindow:'sunny',starwindow:'navy', readingroom:'emerald', gardenkeeper:'sage', memorialcandle:'ivory', yahrzeitcandle:'gold', aquariumwall:'navy',rainycabin:'burgundy',rooftopcafe:'berry',lasttrain:'navy',letlantern:'navy',littledoor:'emerald',jellyfish:'purple',makeawish:'purple',sendaboat:'sky',catchfireflies:'emerald',skipstone:'sky',blowoutcandles:'burgundy',breatheglass:'navy',wiperain:'berry',windcarousel:'gold',holdwarm:'brick',shakeglobe:'navy',futurereadyglobe:'burgundy',afterglowglobe:'navy',newyearglobe:'gold',valentineglobe:'berry',birthdayglobe:'sunny',chanukahglobe:'navy',thinkingglobe:'berry',thankyouglobe:'sage',congratulationsglobe:'gold',anniversaryglobe:'ivory',villageglobe:'navy',lighthouseglobe:'sky',porchswing:'sunny',campfirelake:'navy',koipond:'sage',northernlights:'navy',beachcabana:'sky',waterfallgrotto:'emerald',treehousewindow:'sage',sunrisebalcony:'sunny',mountainlake:'sky',thinkingofyou:'berry',pariscafe:'burgundy',skilodge:'brick',hoian:'gold',positano:'sky',santorini:'navy',borabora:'sky',cappadocia:'sunny',countyfair:'burgundy',amsterdam:'navy',automobile:'brick',hallstatt:'sky',starryflight:'navy',serengeti:'sunny',beachbedroom:'sky',moraine:'sky',neworleans:'purple',nightlagoon:'navy',paintedladies:'berry',charleston:'berry',nyhavn:'sky',burano:'sunny',havana:'sunny',guanajuato:'gold',lakecomo:'sage',japan:'sage',wisteria:'purple',antelope:'brick',plitvice:'emerald',svartifoss:'sage',uyuni:'sky',chefchaouen:'sky',treehouse:'emerald', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
+    var COLORS2 = {fireworktree:'emerald', fireworkmenorah:'navy', fireworknewyear:'gold', lighthouse:'navy', firepit:'burgundy', keywest:'sunny', lanternlake:'navy', eucalyptusbay:'sage', focusharbor:'sky', bookshop:'burgundy',kitchenwindow:'sunny',greenhousecafe:'sage',traincafe:'sunny',treehousecafe:'sunny',lighthousecafe:'navy',starwindow:'navy', readingroom:'emerald', gardenkeeper:'sage', memorialcandle:'ivory', yahrzeitcandle:'gold', aquariumwall:'navy',rainycabin:'burgundy',rooftopcafe:'berry',lasttrain:'navy',letlantern:'navy',littledoor:'emerald',jellyfish:'purple',makeawish:'purple',sendaboat:'sky',catchfireflies:'emerald',skipstone:'sky',blowoutcandles:'burgundy',breatheglass:'navy',wiperain:'berry',windcarousel:'gold',holdwarm:'brick',shakeglobe:'navy',futurereadyglobe:'burgundy',afterglowglobe:'navy',newyearglobe:'gold',valentineglobe:'berry',birthdayglobe:'sunny',chanukahglobe:'navy',thinkingglobe:'berry',thankyouglobe:'sage',congratulationsglobe:'gold',anniversaryglobe:'ivory',villageglobe:'navy',lighthouseglobe:'sky',porchswing:'sunny',campfirelake:'navy',koipond:'sage',northernlights:'navy',beachcabana:'sky',waterfallgrotto:'emerald',treehousewindow:'sage',sunrisebalcony:'sunny',mountainlake:'sky',thinkingofyou:'berry',pariscafe:'burgundy',skilodge:'brick',hoian:'gold',positano:'sky',santorini:'navy',borabora:'sky',cappadocia:'sunny',countyfair:'burgundy',amsterdam:'navy',automobile:'brick',hallstatt:'sky',starryflight:'navy',serengeti:'sunny',beachbedroom:'sky',moraine:'sky',neworleans:'purple',nightlagoon:'navy',paintedladies:'berry',charleston:'berry',nyhavn:'sky',burano:'sunny',havana:'sunny',guanajuato:'gold',lakecomo:'sage',japan:'sage',wisteria:'purple',antelope:'brick',plitvice:'emerald',svartifoss:'sage',uyuni:'sky',chefchaouen:'sky',treehouse:'emerald', 'reconnecting-beach':'sky', 'reconnecting-street':'sage', 'reconnecting-school':'brick', 'reconnecting-college':'purple'};
     if (COLORS2[pick]) { var cb = document.querySelector('.lc-colorp[data-color="' + COLORS2[pick] + '"]'); if (cb && !cb.classList.contains('on')) cb.click(); }
     var nameEl = btn.querySelector('.lc-scene-t');
     var bar = document.createElement('div');
