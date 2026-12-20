@@ -3351,7 +3351,8 @@ body.dark .lc-pair{background:#241c12}
         });
       }
       var bar2 = document.createElement('div');
-      bar2.style.cssText = 'position:sticky;top:8px;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#241610;color:#fdf6e9;border:1px solid rgba(217,164,65,.85);border-radius:16px;padding:12px 16px;margin:0 auto 18px;max-width:760px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px;text-align:center';
+      bar2.style.cssText = 'position:sticky;top:76px;z-index:55;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#241610;color:#fdf6e9;border:1px solid rgba(217,164,65,.85);border-radius:16px;padding:12px 16px;margin:0 auto 18px;max-width:760px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px;text-align:center';
+      bar2.style.top = (((document.getElementById('topBar')||{}).offsetHeight||68)+8)+'px';
       bar2.innerHTML = '<span>That window isn\'t in the card maker yet \u2014 nothing was picked for you. Choose any card below and make it yours.</span>';
       var form2 = document.querySelector('#sendcard .lc-form');
       if (form2) form2.insertBefore(bar2, form2.firstChild);
@@ -3366,7 +3367,8 @@ body.dark .lc-pair{background:#241c12}
     if (COLORS2[pick]) { var cb = document.querySelector('.lc-colorp[data-color="' + COLORS2[pick] + '"]'); if (cb && !cb.classList.contains('on')) cb.click(); }
     var nameEl = btn.querySelector('.lc-scene-t');
     var bar = document.createElement('div');
-    bar.style.cssText = 'position:sticky;top:8px;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#241610;color:#fdf6e9;border:1px solid rgba(217,164,65,.85);border-radius:16px;padding:12px 16px;margin:0 auto 18px;max-width:760px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px';
+    bar.style.cssText = 'position:sticky;top:76px;z-index:55;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#241610;color:#fdf6e9;border:1px solid rgba(217,164,65,.85);border-radius:16px;padding:12px 16px;margin:0 auto 18px;max-width:760px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px';
+    bar.style.top = (((document.getElementById('topBar')||{}).offsetHeight||68)+8)+'px';
     bar.innerHTML = '<span>\u2713 Your card is picked: <b></b> \u2014 choose a color, add your words, send.</span>';
     bar.querySelector('b').textContent = nameEl ? nameEl.textContent : pick;
     var browse = document.createElement('button');
