@@ -24,7 +24,7 @@ h2{font-size:clamp(32px,6vw,54px);line-height:1.08;font-weight:500;text-align:ce
 /* 1 hero */
 .hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;overflow:hidden}
 .hero .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 42%;transition:opacity 1.8s linear}
-#heroFilm2{opacity:0}
+#heroFilm{opacity:0}#heroFilm2{opacity:0}
 .hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,20,.28),transparent 38%,rgba(10,5,20,.72) 82%);pointer-events:none}
 .hero .inner{position:relative;z-index:2;width:100%;max-width:1080px;margin:0 auto;padding:110px 20px 54px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
 .hero p.lead{font-size:clamp(19px,3.4vw,27px);margin-top:14px;max-width:620px}
@@ -247,7 +247,7 @@ footer p{opacity:.75;font-size:15px}
 <script>
 const $=id=>document.getElementById(id);
 /* real clock + hour grade on hero (same keyframes idea as time-window) */
-const K=[[0,.42,.75,-12],[6,.68,.95,-4],[7.5,.92,1.08,0],[12.5,1.08,1.05,0],[17.5,.94,1.2,4],[18.8,.8,1.22,2],[19.8,.62,.95,-6],[21,.48,.8,-10],[24,.42,.75,-12]];
+const K=[[0,.8,.9,-6],[6,.88,.98,-2],[7.5,.92,1.08,0],[12.5,1.08,1.05,0],[17.5,.94,1.2,4],[18.8,.8,1.22,2],[19.8,.85,.98,-3],[21,.82,.92,-5],[24,.8,.9,-6]];
 function grade(h){let i=0;while(i<K.length-2&&h>=K[i+1][0])i++;const a=K[i],b=K[i+1],t=Math.min(1,(h-a[0])/(b[0]-a[0]));
  const f=j=>a[j]+(b[j]-a[j])*t;
  const css=`brightness(${f(1)}) saturate(${f(2)}) hue-rotate(${f(3)}deg)`;
@@ -261,7 +261,7 @@ tick();setInterval(tick,1000);
 /* hero forward-only crossfade loop (film is 10s forward) */
 (function(){const films=[$('heroFilm'),$('heroFilm2')],SEG=10,RATE=.85,FADE=1800;
  let active=0,swapping=false;films.forEach(v=>v.playbackRate=RATE);
- films[0].play().catch(()=>{});
+ films[0].addEventListener('playing',()=>films[0].style.opacity=1,{once:true});films[0].play().catch(()=>{});
  setInterval(()=>{const cur=films[active];
   if(swapping||cur.paused||!isFinite(cur.duration))return;
   if(cur.currentTime>=SEG-FADE/1000*RATE){swapping=true;
