@@ -540,7 +540,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
     <div class="hero-wait">Our friends, sharing — painting on its way</div>
     <div class="hero-furn">
       <h1>Living Cards, Envelopes &amp; Notes</h1>
-      <div class="counts" data-i18n="counts">12 colors &middot; 98 cards &middot; 4 living notes so far</div>
+      <div class="counts" data-i18n="counts">12 colors &middot; 98 cards &middot; dozens of living notes</div>
       <div class="brandline">Photo Letters by Living Photos</div>
       <div class="hero-qr" id="qrCard">
         <div class="qrtitle" data-i18n="qrTitle">Scan to open this page</div>
@@ -618,8 +618,8 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
     <p class="vslead" data-i18n="beatVsLead">One is a picture that glows. The other is a little movie in an envelope.</p>
     <div class="vsrow">
       <figure class="vsp">
-        <img src="https://geemondc.github.io/living-bank/stills/arenal-storybook-night.jpg" alt="A Living Photo: a painted valley at night — moon, glowing lava, lit windows and fireflies. The picture glows; nothing moves" loading="lazy">
-        <figcaption><b data-i18n="beatVsPhotoT">A Living Photo</b><span data-i18n="beatVsPhoto">One picture, alive with light — day, to sunset, to night. Nothing in it moves.</span></figcaption>
+        <img src="https://geemondc.github.io/living-bank/stills/arenal-storybook-night.jpg" alt="A Living Photo: a painted valley at night — moon, glowing lava, lit windows and fireflies. The picture glows with gentle motion" loading="lazy">
+        <figcaption><b data-i18n="beatVsPhotoT">A Living Photo</b><span data-i18n="beatVsPhoto">One picture brought to life with light and gentle motion — day, to sunset, to night — while the scene itself stays still.</span></figcaption>
       </figure>
       <figure class="vsp">
         <img src="https://geemondc.github.io/living-cards/thanksgiving-scene/still.jpg" alt="A Living Card: the eight friends bringing the Thanksgiving turkey to the table together, caught mid-moment" loading="lazy">
@@ -656,7 +656,7 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
 </section>
 <section class="kinds">
   <div class="sec-head">
-    <h2 data-i18n="kindsH">Three ways to send a little life</h2>
+    <h2 data-i18n="kindsH">Ways to send a little life</h2>
     <p data-i18n="kindsP">Envelopes that open on their own &middot; living cards on their own &middot; folded living notes &middot; special envelopes. Tap a kind to jump to it.</p>
   </div>
   <div class="kindrow">
@@ -2524,7 +2524,7 @@ body.dark .lc-pair{background:#241c12}
       </div>
       <p class="lc-copied" id="lcCopied" hidden data-i18n="mkCopied">Link copied ✓</p>
       <div id="lcKeep" hidden>
-        <p class="lc-linklabel" data-i18n="mkKeepH">🕐 And keep this window as your clock — included with your $1:</p>
+        <p class="lc-linklabel" data-i18n="mkKeepH">🕐 Keep this window as your clock — free. Your $1 personalizes the card with your words:</p>
         <p class="lc-linkrow"><a id="lcKeepLink" href="#" target="_blank" rel="noopener"></a></p>
         <div class="lc-share">
           <button type="button" class="cta ghost" id="lcKeepCopy" data-i18n="mkKeepCopy">Copy clock link</button>
@@ -2546,7 +2546,7 @@ body.dark .lc-pair{background:#241c12}
 (function(){
   var CARD = 'https://geemondc.github.io/living-card-sample/';
   /* Keep-it clock (Dec 14): window scenes also give the SENDER their
-     Window Background clock link, included with the $1. Sender only —
+     Window Background clock link (free to anyone; the $1 personalizes the card). Sender only —
      never added to the share text or the recipient link. */
   var KEEP = {
     lighthouse: 'https://geemondc.github.io/time-window/',
@@ -2995,12 +2995,12 @@ body.dark .lc-pair{background:#241c12}
     if (gatePass){ gatePass = false; return; } /* the verified re-dispatch goes straight through */
     if (!paid) return; /* not a pack card — never gated, never ticked */
     var code = ((input && input.value) || (window.PackGate && PackGate.getCode()) || '').trim();
-    function block(t){ ev.stopImmediatePropagation(); ev.preventDefault(); say(t); var sb=document.querySelector('.shopbox'); if (sb) sb.scrollIntoView({behavior:'smooth', block:'start'}); else if (box) box.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    function block(t){ ev.stopImmediatePropagation(); ev.preventDefault(); say(t); if (box) box.scrollIntoView({behavior:'smooth', block:'nearest'}); }
     if (!window.PackGate || !PackGate.live()){
       block('Pack codes are being switched on right now — your purchase is safe in Stripe, and this will work the moment the switch flips.');
       return;
     }
-    if (!code){ block('No pack code yet — pay at the top (the $1 / 5 for $3 / 10 for $5 buttons), your code arrives right after, then come back and Make. Lost it? The finder link by the code box recovers it from your email.'); return; }
+    if (!code){ block('No pack code yet — pay with the $1 / 5 for $3 / 10 for $5 links just below the code box above; your code arrives right after, type it in, then Make. Lost it? The finder link by the code box recovers it from your email.'); return; }
     /* We must check before the form builds the card: stop this click, verify,
        then re-dispatch it once the balance is known good. */
     ev.stopImmediatePropagation(); ev.preventDefault();
@@ -3175,7 +3175,7 @@ body.dark .lc-pair{background:#241c12}
     fcDoorH:'First Class — lo más formal.', fcDoorLine:'Las tarjetas First Class cuestan $1.50 cada una y no forman parte de los paquetes.', fcDoorBtn:'Mira las tarjetas First Class →',
     navStore:'Fotos Vivientes', navTheater:'El Teatro', navCards:'Tarjetas Vivientes', navNotes:'Notas Vivientes', navFirstClass:'Primera Clase', navRides:'Paseos',
     darkBtn:'Oscuro', qrTitle:'Escanea para abrir esta p\u00e1gina',
-    counts:'12 colores \u00b7 98 tarjetas \u00b7 4 notas vivientes por ahora',
+    counts:'12 colores \u00b7 98 tarjetas \u00b7 docenas de notas vivientes',
     beatHowH:'Cómo funciona',
     beatHow1:'Toca un sobre y míralo abrirse.',
     beatHow2:'Elige tu sobre y tu tarjeta. Escribe tus palabras.',
@@ -3188,7 +3188,7 @@ body.dark .lc-pair{background:#241c12}
     beatVsH:'¿Foto Viviente o Tarjeta Viviente?',
     beatVsLead:'Una es una foto que brilla. La otra es una pequeña película en un sobre.',
     beatVsPhotoT:'Una Foto Viviente',
-    beatVsPhoto:'Una sola foto, viva con luz: del día, al atardecer, a la noche. Nada se mueve.',
+    beatVsPhoto:'Una sola foto cobrando vida con luz y movimiento suave: del día, al atardecer, a la noche, mientras la escena permanece quieta.',
     beatVsCardT:'Una Tarjeta Viviente',
     beatVsCard:'Los amigos hacen algo de verdad — meten el gol, apagan las velitas — en un ciclo de seis segundos, con tu mensaje ahí mismo, en la tarjeta.',
     beatFcH:'First Class',
@@ -3220,9 +3220,9 @@ body.dark .lc-pair{background:#241c12}
     mkWrite:'2 · Escribe tu tarjeta', mkTo:'¿Para quién es?', mkLine:'Tu línea (opcional)', mkFrom:'De',
     mkMake:'Haz mi tarjeta', mkCopy:'Copiar enlace', mkSms:'Mensaje de texto', mkWa:'WhatsApp', mkMail:'Correo',
     mkCopied:'Enlace copiado ✓',
-    mkKeepH:'🕐 Y guarda esta ventana como tu reloj — incluido con tu $1:', mkKeepCopy:'Copiar enlace del reloj', mkKeepCopied:'Enlace del reloj copiado ✓',
+    mkKeepH:'🕐 Guarda esta ventana como tu reloj — gratis. Tu $1 personaliza la tarjeta con tus palabras:', mkKeepCopy:'Copiar enlace del reloj', mkKeepCopied:'Enlace del reloj copiado ✓',
     sub:'Los sobres y las tarjetas se eligen por separado. Toca un sobre arriba para verlo abrirse \u2014 vac\u00edo, puro espect\u00e1culo \u2014 y luego elige una tarjeta abajo para verla por s\u00ed sola. Cualquier sobre puede llevar cualquier tarjeta.',
-    kindsH:'Tres maneras de enviar un poco de vida',
+    kindsH:'Maneras de enviar un poco de vida',
     kindsP:'Sobres que se abren solos \u00b7 tarjetas vivientes por s\u00ed solas \u00b7 notas vivientes dobladas \u00b7 sobres especiales. Toca un tipo para saltar a \u00e9l.',
     envH:'El sobre \u2014 dos opciones', envP:'Ya no hay que recorrer noventa sobres. Elige un color, elige una animaci\u00f3n. Eso es todo.',
     nameWhyH:'\u00bfPor qu\u00e9 esos nombres?', nameWhy1:'El nombre te dice qu\u00e9 se reproduce cuando se abre el sello.', nameWhy2:'Cumplea\u00f1os reproduce una escena de cumplea\u00f1os. Navidad reproduce Navidad. Deportes y Juegos reproduce un momento del juego.', nameWhy3:'Cada nombre tiene su propia animaci\u00f3n.', nameWhy4:'\u00bfNo quieres animaci\u00f3n? Elige Sencillo: solo tus palabras.', specialP1:'Un Sobre Especial es todo el espect\u00e1culo: no hay tarjeta que elegir.', specialP2:'\u00c1brelo y una escena viva se reproduce dentro. Su nombre es la escena que ves.',
