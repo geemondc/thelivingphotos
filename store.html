@@ -492,8 +492,7 @@ window.__showIntro=showIntro;
 g.addEventListener('click',function(){enter();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')enter();});
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#introAgain'):null;if(b)showIntro();});
-document.body.classList.add('gated');
-snapTo(null);
+if(location.hash){enter();}else{document.body.classList.add('gated');snapTo(null);}
 })();
 </script>
 
@@ -622,7 +621,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 <header class="cover">
   <div class="cover-band">
     <p class="kicker">✦ Future Ready</p>
-    <h1 data-en="Living Photos" data-es="Fotos Vivas">Living Photos</h1>
+    <h1 id="living-photos" data-en="Living Photos" data-es="Fotos Vivas">Living Photos</h1>
     <p class="welcome" data-en="Your favorite picture, changing from day to night. Watch the colors shift and the lights twinkle — the people stay just as they are." data-es="Tu foto favorita, cambiando del día a la noche. Mira cómo cambian los colores y titilan las luces — la gente se queda tal como es.">Your favorite picture, changing from day to night. Watch the colors shift and the lights twinkle — the people stay just as they are.</p>
     <p class="welcome" data-en="Made from your photo — $5 for one, $10 for three. Delivered within 3 days, with one lighting revision included." data-es="Hecha de tu foto — $5 por una, $10 por tres. Entrega en 3 días, con una revisión de iluminación incluida.">Made from your photo — $5 for one, $10 for three. Delivered within 3 days, with one lighting revision included.</p>
     <div class="cta-row">
