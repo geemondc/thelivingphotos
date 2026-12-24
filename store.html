@@ -480,7 +480,7 @@ img.crew-scene{cursor:zoom-in}
   
 </div>
 <script>
-(function(){var g=document.getElementById('introGate');if(!g)return;
+(function(){var g=document.getElementById('introGate');if(!g)return;if(location.hash){g.remove();var t=document.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.scrollIntoView();},60);return;} /* products1224-skipcover */
 try{history.scrollRestoration='manual';}catch(e){}
 var frame=document.getElementById('introFrame');
 var ifr=frame?frame.querySelector('iframe'):null;
@@ -510,7 +510,7 @@ snapTo(null);
     <span class="s" data-en="Why all of this exists" data-es="Por qué existe todo esto">Why all of this exists</span></span></a>
   <a class="sblink" href="https://geemondc.github.io/the-catalog/" target="_blank" rel="noopener">
     <span class="ic">▤</span><span><span class="t" data-en="The Catalog" data-es="El Catálogo">The Catalog</span><br>
-    <span class="s" data-en="Everything we've built" data-es="Todo lo que hemos construido">Everything we've built</span></span></a> <a class="sblink" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"> <span class="ic">✦</span><span><span class="t" data-en="First Class" data-es="Primera Clase">First Class</span><br> <span class="s" data-en="Our most formal cards — $1.50 each" data-es="Nuestras tarjetas más formales — $1.50 cada una">Our most formal cards — $1.50 each</span></span></a> <a class="sblink" href="rides.html"> <span class="ic">▶</span><span><span class="t" data-en="Rides" data-es="Paseos">Rides</span><br> <span class="s" data-en="Come take a ride with us" data-es="Ven a dar un paseo con nosotros">Come take a ride with us</span></span></a>
+    <span class="s" data-en="Everything we've built" data-es="Todo lo que hemos construido">Everything we've built</span></span></a> <a class="sblink" href="https://thelivingphotos.com/firstclass.html" target="_blank" rel="noopener"> <span class="ic">✦</span><span><span class="t" data-en="First Class" data-es="Primera Clase">First Class</span><br> <span class="s" data-en="Our most formal cards — $1.50 each" data-es="Nuestras tarjetas más formales — $1.50 cada una">Our most formal cards — $1.50 each</span></span></a> <a class="sblink" href="rides.html"> <span class="ic">▶</span><span><span class="t" data-en="Rides" data-es="Paseos">Rides</span><br> <span class="s" data-en="Come take a ride with us" data-es="Ven a dar un paseo con nosotros">Come take a ride with us</span></span></a>
   <a class="sblink" href="#" data-bv-open data-bv-src="https://chillingathome.lovable.app" data-bv-title="Chilling at Home">
     <span class="ic">♥</span><span><span class="t">Chilling at Home</span><br>
     <span class="s" data-en="The living photo, playing" data-es="La foto viva, en movimiento">The living photo, playing</span></span></a>
@@ -622,10 +622,10 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 </section>
 
 <!-- ============ COVER ============ -->
-<header class="cover">
+<header class="cover" id="living-photos">
   <div class="cover-band">
     <p class="kicker">✦ Future Ready</p>
-    <h1 data-en="Living Photos" data-es="Fotos Vivas">Living Photos</h1>
+    <h1 data-en="Your Photo, Brought to Life" data-es="Tu foto, traída a la vida">Your Photo, Brought to Life</h1>
     <p class="welcome" data-en="Your favorite picture, changing from day to night. Watch the colors shift and the lights twinkle — the people stay just as they are." data-es="Tu foto favorita, cambiando del día a la noche. Mira cómo cambian los colores y titilan las luces — la gente se queda tal como es.">Your favorite picture, changing from day to night. Watch the colors shift and the lights twinkle — the people stay just as they are.</p>
     <p class="welcome" data-en="Made from your photo — $5 for one, $10 for three. Delivered within 3 days, with one lighting revision included." data-es="Hecha de tu foto — $5 por una, $10 por tres. Entrega en 3 días, con una revisión de iluminación incluida.">Made from your photo — $5 for one, $10 for three. Delivered within 3 days, with one lighting revision included.</p>
     <div class="cta-row">
@@ -672,7 +672,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   
 <div class="cover-foot">
     <nav class="furn-row">
-      <a class="furn" href="https://ready-launch-hub.lovable.app" target="_blank" rel="noopener"><span class="star">✦</span> FUTURE&nbsp;READY</a> <a class="furn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"><span data-en="First Class" data-es="Primera Clase">First Class</span></a> <a class="furn" href="rides.html"><span data-en="Rides" data-es="Paseos">Rides</span></a>
+      <a class="furn" href="https://ready-launch-hub.lovable.app" target="_blank" rel="noopener"><span class="star">✦</span> FUTURE&nbsp;READY</a> <a class="furn" href="https://thelivingphotos.com/firstclass.html" target="_blank" rel="noopener"><span data-en="First Class" data-es="Primera Clase">First Class</span></a> <a class="furn" href="rides.html"><span data-en="Rides" data-es="Paseos">Rides</span></a>
       <button class="furn" id="sbBtn" type="button">☰ <span data-en="Links" data-es="Enlaces">Links</span></button>
       <button class="furn" id="qrBtn" type="button">▦ QR</button>
       <button class="furn lang" id="langBtn" type="button">Español</button>
@@ -745,8 +745,8 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   <div class="make-pics"><figure><img src="img/p-d3824541f2.webp" alt="Adriana cooking at home in her kitchen" loading="lazy" decoding="async"><figcaption data-en="Cook at home — the recipe is free. But it's your time, your tries, and your cleanup." data-es="Cocínalo en casa — la receta es gratis. Pero es tu tiempo, tus intentos y tu limpieza.">Cook at home — the recipe is free. But it's your time, your tries, and your cleanup.</figcaption></figure><figure><img src="img/p-d6a0f00350.webp" alt="Adriana eating out at a restaurant" loading="lazy" decoding="async"><figcaption data-en="Eat out — it costs a little more, we do all the work, and you just enjoy it." data-es="Sal a comer — cuesta un poco más, hacemos todo el trabajo y tú solo lo disfrutas.">Eat out — it costs a little more, we do all the work, and you just enjoy it.</figcaption></figure></div>
   <div class="offer" id="make-buy">
 <div class="doors">
-<div class="door"><p class="deal" data-en="One living photo — $5" data-es="Una foto viva — $5">One living photo — $5</p><p class="get" data-en="One photo you love, brought to life — we do the work, you save the time." data-es="Una foto que amas, hecha viva — nosotros hacemos el trabajo, tú ahorras el tiempo.">One photo you love, brought to life — we do the work, you save the time.</p><a class="donatebtn" href="https://buy.stripe.com/bJebJ140f47d1iX9hwbsc02" target="_blank" rel="noopener" data-en="Make my photo — $5" data-es="Haz mi foto — $5">Make my photo — $5</a></div>
-<div class="door best"><span class="burst" data-en="BEST VALUE" data-es="MEJOR OFERTA">BEST VALUE</span><p class="deal" data-en="Three living photos — $10 · buy two, get one free" data-es="Tres fotos vivas — $10 · compras dos, una gratis">Three living photos — $10 · buy two, get one free</p><p class="get" data-en="Three favorites, brought to life — buy two, get one free." data-es="Tres favoritas, hechas vivas: compras dos y la tercera va por la casa.">Three favorites, brought to life — buy two, get one free.</p><a class="donatebtn" href="https://buy.stripe.com/6oU8wP8gv3391iXalAbsc03" target="_blank" rel="noopener" data-en="Make my three — $10" data-es="Haz mis tres — $10">Make my three — $10</a></div>
+<div class="door"><p class="deal" data-en="Your photo, brought to life — $5" data-es="Una foto viva — $5">Your photo, brought to life — $5</p><p class="get" data-en="One photo you love, brought to life — we do the work, you save the time." data-es="Una foto que amas, hecha viva — nosotros hacemos el trabajo, tú ahorras el tiempo.">One photo you love, brought to life — we do the work, you save the time.</p><a class="donatebtn" href="https://buy.stripe.com/bJebJ140f47d1iX9hwbsc02" target="_blank" rel="noopener" data-en="Make my photo — $5" data-es="Haz mi foto — $5">Make my photo — $5</a></div>
+<div class="door best"><span class="burst" data-en="BEST VALUE" data-es="MEJOR OFERTA">BEST VALUE</span><p class="deal" data-en="Three of your photos, brought to life — $10" data-es="Tres fotos vivas — $10 · compras dos, una gratis">Three of your photos, brought to life — $10</p><p class="get" data-en="Three favorites, brought to life — buy two, get one free." data-es="Tres favoritas, hechas vivas: compras dos y la tercera va por la casa.">Three favorites, brought to life — buy two, get one free.</p><a class="donatebtn" href="https://buy.stripe.com/6oU8wP8gv3391iXalAbsc03" target="_blank" rel="noopener" data-en="Make my three — $10" data-es="Haz mis tres — $10">Make my three — $10</a></div>
 </div>
 <p class="secure" data-en="Your price covers the living photo and its page. Want to keep the other two versions as still photos as well? They're $1 each — just ask when you send your photo." data-es="Tu precio cubre la foto viva y su página. ¿Quieres guardar también las otras dos versiones como fotos fijas? Cuestan $1 cada una: solo pídelas cuando envíes tu foto.">Your price covers the living photo and its page. Want to keep the other two versions as still photos as well? They're $1 each — just ask when you send your photo.</p>
 <p class="secure" data-en="Secure payment through Stripe." data-es="Pago seguro a través de Stripe.">Secure payment through Stripe.</p>
@@ -1074,20 +1074,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   </div>
 </section>
 
-<!-- ============ DO IT WITH US ============ -->
-<section id="withus">
-  <div class="sec-head">
-    <h2 data-en="Do it with us" data-es="Hazlo con nosotros">Do it with us</h2>
-    <p data-en="Living Photos is bigger as a group project. Join our Discord and create alongside us — we're brightening photos, and days, together. New makers welcome; bring one photo you love. In our kitchen it's finance during the week and games on the weekends — and building with AI together, the way you see on this page." data-es="Living Photos crece cuando es un proyecto en grupo. Únete a nuestro Discord y crea junto a nosotros — estamos dándole luz a fotos, y a días, juntos. Nuevos creadores bienvenidos; trae una foto que amas. En nuestra cocina es finanzas entre semana y juegos los fines de semana — y construir con IA juntos, como ves en esta página.">Living Photos is bigger as a group project. Join our Discord and create alongside us — we're brightening photos, and days, together. New makers welcome; bring one photo you love. In our kitchen it's finance during the week and games on the weekends — and building with AI together, the way you see on this page.</p>
-  </div>
-  <div class="goldrule"></div>
-  <img class="crew-scene" src="img/p-28eeba1b2c.jpg" alt="The Living Photos crew — the whole gang around the table, holding up their glowing photos" loading="lazy" decoding="async">
-  <div class="mission-cta">
-    <a class="bigbtn teal" href="https://buy.stripe.com/7sY8wP7creLRgdR3Xcbsc09" target="_blank" rel="noopener"><span data-en="Join the Discord — $10" data-es="Únete al Discord — $10">Join the Discord — $10</span></a>
-  </div>
-  <p style="margin:24px auto 0;max-width:560px;text-align:center;font-style:italic;font-size:16.5px;line-height:1.55;color:var(--teal-d)" data-en="Our dream: teach kids this craft, so they can create — and raise money for their schools and local businesses." data-es="Nuestro sueño: enseñar este arte a los niños, para que puedan crear — y recaudar fondos para sus escuelas y negocios locales.">Our dream: teach kids this craft, so they can create — and raise money for their schools and local businesses.</p>
-</section>
-
+<!-- Discord section removed Dec 24 2026 products fix (reversible from backup) -->
 <!-- ============ STORY ============ -->
 <section id="story">
   <div class="sec-head">
@@ -1785,7 +1772,7 @@ body.dark .send-order{color:#7fd4da;border-color:rgba(127,212,218,.4);background
 <nav id="topBar" aria-label="Site">
   <a id="brandBtn" href="https://ready-launch-hub.lovable.app" target="_blank" rel="noopener" aria-label="Future Ready — the mission"><img src="img/p-42b0e5a17c.jpg" alt=""><span>Future Ready</span></a>
   <div class="tb-group">
-    <a class="tbtn" href="https://thelivingphotos.com/"><span data-en="Living Photos" data-es="Fotos Vivientes">Living Photos</span></a> <a class="tbtn" href="https://thelivingphotos.com/theater.html"><span data-en="The Theater" data-es="El Teatro">The Theater</span></a> <a class="tbtn" href="envelopes.html"><span data-en="Living Cards" data-es="Tarjetas Vivientes">Living Cards</span></a> <a class="tbtn" href="https://geemondc.github.io/medical-office-cards/"><span data-en="Medical Office Cards" data-es="Tarjetas de Consultorio">Medical Office Cards</span></a> <a class="tbtn" href="https://thelivingphotos.com/living-notes/"><span data-en="Living Notes" data-es="Notas Vivientes">Living Notes</span></a> <a class="tbtn" href="https://geemondc.github.io/living-cards-site/formal-preview-clean/" target="_blank" rel="noopener"><span data-en="First Class" data-es="Primera Clase">First Class</span></a> <a class="tbtn" href="https://geemondc.github.io/pop-up-cards/"><span data-en="Pop-Up Cards" data-es="Tarjetas Pop-Up">Pop-Up Cards</span></a> <a class="tbtn" href="https://thelivingphotos.com/rides.html"><span data-en="Rides" data-es="Paseos">Rides</span></a> <button class="tbtn" id="tbSb" type="button">☰ <span data-en="Links" data-es="Enlaces">Links</span></button>
+    <a class="tbtn" href="https://thelivingphotos.com/"><span data-en="Living Photos" data-es="Fotos Vivientes">Living Photos</span></a> <a class="tbtn" href="https://thelivingphotos.com/theater.html"><span data-en="The Theater" data-es="El Teatro">The Theater</span></a> <a class="tbtn" href="envelopes.html"><span data-en="Living Cards" data-es="Tarjetas Vivientes">Living Cards</span></a> <a class="tbtn" href="https://geemondc.github.io/medical-office-cards/"><span data-en="Medical Office Cards" data-es="Tarjetas de Consultorio">Medical Office Cards</span></a> <a class="tbtn" href="https://thelivingphotos.com/living-notes/"><span data-en="Living Notes" data-es="Notas Vivientes">Living Notes</span></a> <a class="tbtn" href="https://thelivingphotos.com/firstclass.html" target="_blank" rel="noopener"><span data-en="First Class" data-es="Primera Clase">First Class</span></a> <a class="tbtn" href="https://geemondc.github.io/pop-up-cards/"><span data-en="Pop-Up Cards" data-es="Tarjetas Pop-Up">Pop-Up Cards</span></a> <a class="tbtn" href="https://thelivingphotos.com/rides.html"><span data-en="Rides" data-es="Paseos">Rides</span></a> <button class="tbtn" id="tbSb" type="button">☰ <span data-en="Links" data-es="Enlaces">Links</span></button>
     <button class="tbtn" id="tbLang" type="button">Español</button>
     <button class="tbtn" id="tbTheme" type="button" aria-pressed="false">☾ <span>Dark</span></button>
     <button class="tbtn" id="tbQr" type="button">▦ QR</button>
