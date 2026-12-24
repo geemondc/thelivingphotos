@@ -492,7 +492,8 @@ window.__showIntro=showIntro;
 g.addEventListener('click',function(){enter();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')enter();});
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#introAgain'):null;if(b)showIntro();});
-if(location.hash){enter();}else{document.body.classList.add('gated');snapTo(null);}
+document.body.classList.add('gated');
+snapTo(null);
 })();
 </script>
 
@@ -513,6 +514,9 @@ if(location.hash){enter();}else{document.body.classList.add('gated');snapTo(null
   <a class="sblink" href="#" data-bv-open data-bv-src="https://chillingathome.lovable.app" data-bv-title="Chilling at Home">
     <span class="ic">♥</span><span><span class="t">Chilling at Home</span><br>
     <span class="s" data-en="The living photo, playing" data-es="La foto viva, en movimiento">The living photo, playing</span></span></a>
+  <a class="sblink" href="#" data-muse-open>
+    <span class="ic">✧</span><span><span class="t" data-en="Want to learn how to use Muse?" data-es="¿Quieres aprender a usar Muse?">Want to learn how to use Muse?</span><br>
+    <span class="s" data-en="The tool behind all of this" data-es="La herramienta detrás de todo esto">The tool behind all of this</span></span></a>
 </aside>
 <div class="qrpanel" id="qrPanel" aria-hidden="true">
   <button class="xbtn" id="qrClose" type="button" aria-label="Close">×</button>
@@ -621,7 +625,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 <header class="cover">
   <div class="cover-band">
     <p class="kicker">✦ Future Ready</p>
-    <h1 id="living-photos" data-en="Living Photos" data-es="Fotos Vivas">Living Photos</h1>
+    <h1 data-en="Living Photos" data-es="Fotos Vivas">Living Photos</h1>
     <p class="welcome" data-en="Your favorite picture, changing from day to night. Watch the colors shift and the lights twinkle — the people stay just as they are." data-es="Tu foto favorita, cambiando del día a la noche. Mira cómo cambian los colores y titilan las luces — la gente se queda tal como es.">Your favorite picture, changing from day to night. Watch the colors shift and the lights twinkle — the people stay just as they are.</p>
     <p class="welcome" data-en="Made from your photo — $5 for one, $10 for three. Delivered within 3 days, with one lighting revision included." data-es="Hecha de tu foto — $5 por una, $10 por tres. Entrega en 3 días, con una revisión de iluminación incluida.">Made from your photo — $5 for one, $10 for three. Delivered within 3 days, with one lighting revision included.</p>
     <div class="cta-row">
@@ -739,7 +743,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   </div>
   <div class="goldrule"></div>
   <div class="make-pics"><figure><img src="img/p-d3824541f2.webp" alt="Adriana cooking at home in her kitchen" loading="lazy" decoding="async"><figcaption data-en="Cook at home — the recipe is free. But it's your time, your tries, and your cleanup." data-es="Cocínalo en casa — la receta es gratis. Pero es tu tiempo, tus intentos y tu limpieza.">Cook at home — the recipe is free. But it's your time, your tries, and your cleanup.</figcaption></figure><figure><img src="img/p-d6a0f00350.webp" alt="Adriana eating out at a restaurant" loading="lazy" decoding="async"><figcaption data-en="Eat out — it costs a little more, we do all the work, and you just enjoy it." data-es="Sal a comer — cuesta un poco más, hacemos todo el trabajo y tú solo lo disfrutas.">Eat out — it costs a little more, we do all the work, and you just enjoy it.</figcaption></figure></div>
-  <div class="offer">
+  <div class="offer" id="make-buy">
 <div class="doors">
 <div class="door"><p class="deal" data-en="One living photo — $5" data-es="Una foto viva — $5">One living photo — $5</p><p class="get" data-en="One photo you love, brought to life — we do the work, you save the time." data-es="Una foto que amas, hecha viva — nosotros hacemos el trabajo, tú ahorras el tiempo.">One photo you love, brought to life — we do the work, you save the time.</p><a class="donatebtn" href="https://buy.stripe.com/bJebJ140f47d1iX9hwbsc02" target="_blank" rel="noopener" data-en="Make my photo — $5" data-es="Haz mi foto — $5">Make my photo — $5</a></div>
 <div class="door best"><span class="burst" data-en="BEST VALUE" data-es="MEJOR OFERTA">BEST VALUE</span><p class="deal" data-en="Three living photos — $10 · buy two, get one free" data-es="Tres fotos vivas — $10 · compras dos, una gratis">Three living photos — $10 · buy two, get one free</p><p class="get" data-en="Three favorites, brought to life — buy two, get one free." data-es="Tres favoritas, hechas vivas: compras dos y la tercera va por la casa.">Three favorites, brought to life — buy two, get one free.</p><a class="donatebtn" href="https://buy.stripe.com/6oU8wP8gv3391iXalAbsc03" target="_blank" rel="noopener" data-en="Make my three — $10" data-es="Haz mis tres — $10">Make my three — $10</a></div>
@@ -749,7 +753,7 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
 <div class="osteps">
       <div class="ostep"><span class="on">1</span><span data-en="Choose your door above — $5 for one photo, $10 for three — and check out." data-es="Elige tu puerta arriba — $5 por una foto, $10 por tres — y completa tu pago.">Choose your door above — $5 for one photo, $10 for three — and check out.</span><img class="ostep-g" src="img/p-72072f5d2e.webp" alt="Adriana shows this step" loading="lazy" decoding="async"></div>
       <div class="ostep"><span class="on">2</span><span><span data-en="Email your photos to" data-es="Envía tus fotos a">Email your photos to</span> <a href="mailto:geemondc@gmail.com">geemondc@gmail.com</a></span><img class="ostep-g" src="img/p-500413b2ae.webp" alt="Adriana shows this step" loading="lazy" decoding="async"></div>
-      <div class="ostep"><span class="on">3</span><span data-en="We bring your photo to life by hand — delivered within 3 days, one lighting revision included — and email it back to you." data-es="Traemos tu foto a la vida a mano — entregada en 3 días, con una revisión de iluminación incluida — y te la enviamos de vuelta por correo.">We bring your photo to life by hand — delivered within 3 days, one lighting revision included — and email it back to you.</span><img class="ostep-g" src="img/p-2738506aec.webp" alt="Adriana shows this step" loading="lazy" decoding="async"></div>
+      <div class="ostep"><span class="on">3</span><span data-en="We will try to make them glow — delivered within 3 days — and email them back to you." data-es="Intentaremos hacerlas brillar — entregadas en 3 días — y te las enviaremos de vuelta por correo.">We will try to make them glow — delivered within 3 days — and email them back to you.</span><img class="ostep-g" src="img/p-2738506aec.webp" alt="Adriana shows this step" loading="lazy" decoding="async"></div>
     </div>
     <p class="offer-honest" data-en="We will try. Every photo is made by hand and checked before it goes back to you." data-es="Lo intentaremos. Cada foto se hace a mano y se revisa antes de volver a ti.">We will try. Every photo is made by hand and checked before it goes back to you.</p>
 <p class="secure" data-en="Your page is unlisted: it is not shown in our public gallery, but anyone with the link can open it." data-es="Tu página no está listada: no aparece en nuestra galería pública, pero cualquiera con el enlace puede abrirla.">Your page is unlisted: it is not shown in our public gallery, but anyone with the link can open it.</p>
@@ -1596,6 +1600,16 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
     <p data-en="Each photo comes back to you two ways: a living page link you can open and share, and a film you can send on WhatsApp." data-es="Cada foto vuelve a ti de dos maneras: un enlace a su página viva, para abrirla y compartirla, y una película que puedes enviar por WhatsApp.">Each photo comes back to you two ways: a living page link you can open and share, and a film you can send on WhatsApp.</p>
   </aside>
 </div>
+<div class="panel-wrap" id="museWrap">
+  <div class="panel-bg" data-muse-close></div>
+  <aside class="panel">
+    <button class="panel-x" data-muse-close aria-label="Close">×</button>
+    <h3 class="first" data-en="✦ Made with Muse" data-es="✦ Hecho con Muse">✦ Made with Muse</h3>
+    <img class="sprite" src="img/p-b384bd5dbf.jpg" alt="Little Gee" loading="lazy" decoding="async">
+    <p data-en="One small note: everything on this page was made with Muse — my AI partner. Want your own? Join Muse, then within your first 48 hours go to Settings → Redeem token and enter this code. It starts you with $33 in value — the first ingredient is on me." data-es="Una nota pequeña: todo en esta página se hizo con Muse, mi compañero de IA. ¿Quieres el tuyo? Únete a Muse y, dentro de tus primeras 48 horas, ve a Ajustes → Redeem token e ingresa este código. Empiezas con $33 en valor: el primer ingrediente va por mi cuenta.">One small note: everything on this page was made with Muse — my AI partner. Want your own? Join Muse, then within your first 48 hours go to Settings → Redeem token and enter this code. It starts you with $33 in value — the first ingredient is on me.</p>
+    <p class="code">[credential:7e1bc965-6805-42ca-8270-353c383c15fd]</p>
+  </aside>
+</div>
 
 <script>
 (function(){
@@ -1622,7 +1636,12 @@ section.lpd{display:block;max-width:1060px;margin:8px auto 0;padding:26px 18px 6
   function close(){ w.classList.remove('open'); }
   document.querySelectorAll('[data-panel-open]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); open(); }); });
   document.querySelectorAll('[data-panel-close]').forEach(function(b){ b.addEventListener('click', close); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { close(); } });
+  var mw = document.getElementById('museWrap');
+  function mopen(){ var sb = document.getElementById('sidebar'); if (sb && sb.classList.contains('open')) { document.getElementById('sbClose').click(); } mw.classList.add('open'); }
+  function mclose(){ mw.classList.remove('open'); }
+  document.querySelectorAll('[data-muse-open]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); mopen(); }); });
+  document.querySelectorAll('[data-muse-close]').forEach(function(b){ b.addEventListener('click', mclose); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { close(); mclose(); } });
 })();
 </script>
 
