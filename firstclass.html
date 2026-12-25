@@ -1474,11 +1474,15 @@ body.open #fsPill{display:none}
     <h2 class="fs-h" id="fsTitle">Send the Emerald</h2>
     <p class="fs-occ" id="fsOcc">Thank You</p>
     <p class="fs-fine" data-i18n="fsHonest">First Class cards are $1.50 each and they aren't sold in bundles.</p>
-    <p class="lc-label" data-i18n="fsWrite">Write your card</p>
+    <p class="lc-label" data-i18n="fsWrite">Write your card. It arrives under the heading above, signed “With love,”. Standard cards don't preview your message before payment.</p>
     <label class="lc-field"><span data-i18n="mkTo">Who is it for?</span>
       <input id="fsTo" type="text" maxlength="60" autocomplete="off"></label>
     <label class="lc-field"><span data-i18n="mkFrom">From</span>
       <input id="fsFrom" type="text" maxlength="60" autocomplete="off"></label>
+    <label class="lc-field"><span>Closing</span>
+      <input id="fsClosing" type="text" maxlength="40" autocomplete="off" value="With love,"></label>
+    <label class="lc-field"><span>Opening (optional)</span>
+      <input id="fsOpening" type="text" maxlength="40" autocomplete="off" placeholder="Dear"></label>
     <label class="lc-field"><span data-i18n="fsMsg">Your message</span>
       <input id="fsLine" type="text" maxlength="140" autocomplete="off"></label>
     <div class="lc-stn" id="fsStn">
@@ -1649,7 +1653,7 @@ body.open #fsPill{display:none}
     if (!ok) return;
     var d = DESIGNS[st.key];
     var url = CARD + '?to=' + encodeURIComponent(to) + '&from=' + encodeURIComponent(from) +
-      (line ? '&line=' + encodeURIComponent(line) : '') + '&scene=' + d.scene;
+      (line ? '&line=' + encodeURIComponent(line) : '') + '&opening=' + encodeURIComponent(($('fsOpening')||{}).value?$('fsOpening').value.trim():'') + ((($('fsClosing')||{}).value||'').trim() !== 'With love,' ? '&signoff=' + encodeURIComponent((($('fsClosing')||{}).value||'').trim()) : '') + '&scene=' + d.scene;
     if (st.mode === 'stationery') url += '&paper=' + st.paper + '&font=' + st.font;
     var res = $('fsResult');
     res.hidden = false;
@@ -1673,7 +1677,7 @@ body.open #fsPill{display:none}
   var ES = {
     fsPill:'Envía esta — $1.50',
     fsHonest:'Las tarjetas First Class cuestan $1.50 cada una y no forman parte de los paquetes.',
-    fsWrite:'Escribe tu tarjeta', fsMsg:'Tu mensaje',
+    fsWrite:'Escribe tu tarjeta. Llega bajo el encabezado de arriba, firmada “With love,”. Las tarjetas estándar no muestran tu mensaje antes del pago.', fsMsg:'Tu mensaje',
     fsBuy:'Compra y envía — $1.50',
     fsPayNote:'Abre nuestro pago seguro de Stripe en una pestaña nueva. Tus palabras se quedan aquí, en esta página, mientras pagas — luego vuelve a esta pestaña para hacer tu tarjeta.',
     fsPaidQ:'¿Ya pagaste? Haz tu tarjeta:', fsBackQ:'Ya pagaste — ahora haz tu tarjeta:',
@@ -1781,13 +1785,13 @@ body.open #fsPill{display:none}
   try{
     var d=JSON.parse(localStorage.getItem('lc_fc_draft_v1')||'null');
     if(d && Date.now()-(d.ts||0)<7*24*3600*1000 && d.fields){
-      ['fsTo','fsFrom','fsLine'].forEach(function(id){ if($(id)&&d.fields[id]) $(id).value=d.fields[id]; });
+      ['fsTo','fsFrom','fsLine','fsOpening','fsClosing'].forEach(function(id){ if($(id)&&d.fields[id]) $(id).value=d.fields[id]; });
       if(finish) finish.hidden=false;
     }
   }catch(e){}
   buy.addEventListener('click',function(){
     try{
-      var fields={}; ['fsTo','fsFrom','fsLine'].forEach(function(id){ fields[id]=$(id)?$(id).value:''; });
+      var fields={}; ['fsTo','fsFrom','fsLine','fsOpening','fsClosing'].forEach(function(id){ fields[id]=$(id)?$(id).value:''; });
       localStorage.setItem('lc_fc_draft_v1',JSON.stringify({ts:Date.now(),returnUrl:location.origin+location.pathname+'?paid=1',fields:fields}));
     }catch(e){}
   },true);
