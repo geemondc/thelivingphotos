@@ -337,6 +337,18 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
       <a class="cta" data-i18n="cta" href="mailto:geemondc@gmail.com?subject=Pop-Up%20Card%20%E2%80%94%20The%20Still%20Pond&amp;body=Hi%21%20I%27d%20like%20this%20Pop-Up%20Card%20made%20for%20me%20%28%241%29.%0ATo%3A%0AFrom%3A%0AMy%20words%3A">Send · $1</a>
     </section>
 
+
+    <section class="piece" data-slug="paper-crane" data-cat="sympathy" data-words="sympathy sorry loss condolences crane origami cherry blossom thinking of you">
+      <div class="frame">
+        <iframe src="https://geemondc.github.io/paperfold-paper-crane/?shelf=1" title="Paper Crane — a sympathy pop-up card that folds flat and rises calmly" loading="lazy"></iframe>
+      </div>
+      <a class="full" data-i18n="full" href="https://geemondc.github.io/paperfold-paper-crane/">open it full screen</a>
+      <h2 data-i18n="n41">Paper Crane</h2>
+      <div class="price">$1</div>
+      <p class="line" data-i18n="l41">A paper crane under cherry blossom, over quiet water.</p>
+      <a class="cta" data-i18n="cta" href="mailto:geemondc@gmail.com?subject=Pop-Up%20Card%20%E2%80%94%20Paper%20Crane&amp;body=Hi%21%20I%27d%20like%20this%20Pop-Up%20Card%20made%20for%20me%20%28%241%29.%0ATo%3A%0AFrom%3A%0AMy%20words%3A">Send · $1</a>
+    </section>
+
     <section class="piece" data-slug="two-chairs" data-cat="anniversary" data-words="anniversary love couple chairs dock sunset">
       <div class="frame">
         <iframe src="https://geemondc.github.io/paperfold-two-chairs/?shelf=1" title="Two Chairs — a pop-up card that folds flat and stands up" loading="lazy"></iframe>
@@ -695,6 +707,8 @@ body.dark #topBar .tbtn.on{background:#f2d98c;color:#2b1218}
     l39:'Las rosas suben en niveles desde una caja roja.',
     n40:'Sopa y Manta',
     l40:'Sopa caliente, una manta cosida y margaritas: que te mejores.',
+    n41:'La Grulla de Papel',
+    l41:'Una grulla de papel bajo flores de cerezo, sobre agua tranquila.',
     n1:'El Árbol',
     l1:'Una tarjeta plana se despliega en un árbol de Navidad que se enciende solo.',
     n2:'La Tarjeta Portada',
@@ -1013,15 +1027,16 @@ if(pick){var t=document.querySelector('.piece[data-slug="'+pick.replace(/[^a-z-]
 })();
 </script>
 <style id="beige1226">
+/* beige-all1226 Gary Dec 26: SAME beige background every tile/card */
 /* Gary Dec 26: white/beige background so card color has contrast */
-body{background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#fdf6e9 55%,#f6e8cf 100%);color:#3a2c22}
+body{background:radial-gradient(ellipse 120% 90% at 50% 42%,#fdf3e3 0%,#f6e3c8 48%,#e8cfa9 100%);color:#3a2c22}
 body::before{display:none}
 .void-glow{display:none}
 h1{color:#3a2c22;text-shadow:none}
 .tagline{color:#6b543a}
 .how{color:#5b4326}
 .piece + .piece{border-top:1px solid rgba(160,120,60,.25)}
-.frame{background:radial-gradient(90% 70% at 50% 42%,#ffffff,#f7ecd4 78%);box-shadow:0 10px 30px rgba(120,90,40,.18)}
+.frame{background:radial-gradient(ellipse 120% 90% at 50% 42%,#fdf3e3 0%,#f6e3c8 48%,#e8cfa9 100%);box-shadow:0 10px 30px rgba(120,90,40,.18)}
 .frame iframe{border:1px solid rgba(160,120,60,.35);box-shadow:0 10px 30px rgba(120,90,40,.22)}
 .full{color:#8a6d3f}
 .piece h2{color:#3a2c22}
@@ -1032,7 +1047,7 @@ h1{color:#3a2c22;text-shadow:none}
 #chips button{color:#5b4326;background:#fffdf6}
 #chips button[aria-pressed=true]{background:#f2d98c;color:#2b1218}
 #empty a{color:#14655e}
-#spotlight{background:#ffffff!important;box-shadow:0 14px 38px rgba(120,90,40,.22)!important}
+#spotlight{background:radial-gradient(ellipse 120% 90% at 50% 42%,#fdf3e3 0%,#f6e3c8 48%,#e8cfa9 100%)!important;box-shadow:0 14px 38px rgba(120,90,40,.22)!important}
 body.dark{background:#14100c;color:#fff}
 body.dark h1,body.dark .piece h2{color:rgba(255,248,232,.96)}
 body.dark .tagline,body.dark .line{color:rgba(255,255,255,.78)}
