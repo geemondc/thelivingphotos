@@ -179,7 +179,7 @@ body.showcase-open{overflow:hidden}
 Try the Teacup Thank You free — other cards are $1 to personalize and send.</p>
 
 <section class="hero">
-<div class="heroStage"><!-- heroclosed1226 live closed card from load, no poster photo swap --><button class="poster" type="button" hidden data-src="https://geemondc.github.io/paperfold-teacup/?shelf=1&amp;v=calm1226" style="background-position:42.857% 37.500%" aria-label="Teacup Thank You — tap the card to open it"></button><iframe class="heroFrame" title="Teacup Thank You — tap the card, or hold and drag, to open it" src="https://geemondc.github.io/paperfold-teacup/?shelf=1&amp;pose=0&amp;hero=1&amp;v=still1226&amp;v=calm1226"></iframe><button class="heroClose" type="button" hidden>✕ Close card</button></div>
+<div class="heroStage"><!-- heroclosed1226 live closed card from load, no poster photo swap --><button class="poster" type="button" hidden data-src="https://geemondc.github.io/paperfold-teacup/?shelf=1&amp;v=calm1226" style="background-position:42.857% 37.500%" aria-label="Teacup Thank You — tap the card to open it"></button><iframe class="heroFrame" title="Teacup Thank You — tap the card, or hold and drag, to open it" src="https://geemondc.github.io/paperfold-teacup/?shelf=1&amp;pose=0&amp;hero=1&amp;v=still1226&amp;v=calm1226&amp;v=herocenter1226"></iframe><button class="heroClose" type="button" hidden>✕ Close card</button></div>
 <div><p class="kicker">THE TEACUP THANK YOU IS FREE</p>
 <h2>Teacup Thank You</h2>
 <p>Tap the card, or hold and drag, to open it right here in the box. A little paper hug, standing up on their screen.</p>
@@ -732,11 +732,11 @@ cards.forEach(function(card){
   card._realSrc=_src+(_src.indexOf('?')>-1?'&':'?')+(_orig?'demo=1&v=lovableexact1226':'pose=0&demo=1&v=still1226&v=lovableexact1226');/*lovableexact1226 originals open scene, no envelope impostor*/
 });
 function load(card){var f=card._realFrame;if(f&&!f.getAttribute('src'))f.src=card._realSrc}
-function unload(card){/*lovableexact1226 never unload: no blank boxes*/}
+function unload(card){/*touch1226 phone scroll: unload far cards so 89 iframes never pile up; reloads 900px before arrival*/if(card.classList.contains('active-box')||card.classList.contains('making-box'))return;var f=card._realFrame;if(f&&f.getAttribute('src'))f.removeAttribute('src')}
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting)load(e.target);else unload(e.target)});
-  },{rootMargin:'2000px 0px 2000px 0px'});
+  },{rootMargin:'900px 0px 900px 0px'}/*touch1226*/);
   cards.forEach(function(c){io.observe(c)});
 }else{cards.forEach(load)}
 window.addEventListener('message',function(e){
@@ -769,7 +769,7 @@ function backBtn(box){
   b.addEventListener('click',function(){
     var fr=frameFor(box);
     box.classList.remove('making-box','active-box');
-    if(box.classList.contains('hero')){fr.src='https://geemondc.github.io/paperfold-teacup/?shelf=1&pose=0&hero=1&v=still1226&amp;v=calm1226';}
+    if(box.classList.contains('hero')){fr.src='https://geemondc.github.io/paperfold-teacup/?shelf=1&pose=0&hero=1&v=still1226&amp;v=calm1226&amp;v=herocenter1226';}
     else if(box._realSrc){fr.src=box._realSrc;}
     else{fr.removeAttribute('src');var p=box.querySelector('.poster');if(p)p.hidden=false;}
     box.scrollIntoView({behavior:'smooth',block:'center'});
