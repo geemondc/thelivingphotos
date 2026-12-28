@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>First Class — Formal Envelopes</title>
+<meta name="description" content="First Class formal envelopes that open on their phone — a living card pulls out with your words. $1.50 each, and one free send a day.">
+<meta property="og:title" content="First Class — Formal Envelopes | The Living Photos">
+<meta property="og:description" content="A formal envelope opens on their phone and a living card pulls out with your words. $1.50 each; one free send a day.">
+<meta property="og:image" content="https://geemondc.github.io/living-cards-site/hero-sharing-web.jpg">
+<meta property="og:url" content="https://thelivingphotos.com/firstclass.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="First Class — Formal Envelopes | The Living Photos">
+<meta name="twitter:description" content="A formal envelope opens on their phone and a living card pulls out with your words. $1.50 each; one free send a day.">
+<meta name="twitter:image" content="https://geemondc.github.io/living-cards-site/hero-sharing-web.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -1467,7 +1478,7 @@ body.open #fsPill{display:none}
 .lc-copied{text-align:center;color:#43310a;font-weight:700;margin-top:12px}
 .fs-keep{font-size:15.5px;line-height:1.5;margin:16px 0 0;color:#3a2c22}
 </style>
-<button type="button" id="fsPill" data-i18n="fsPill">Your first one is free →</button>
+<button type="button" id="fsPill" data-i18n="fsPill">Your one free send a day →</button>
 <section id="fcSend" hidden aria-label="Send a First Class card">
   <div class="fs-col">
     <button type="button" class="fs-close" id="fsClose" aria-label="Close">&times;</button>
@@ -1574,7 +1585,7 @@ body.open #fsPill{display:none}
   function paintPill(){
     var es = lang() === 'es';
     $('fsPill').textContent = (currentKey() === 'emerald')
-      ? (es ? 'La primera es gratis →' : 'Your first one is free →')
+      ? (es ? 'La primera es gratis →' : 'Your one free send a day →')
       : (es ? 'Envía esta — $1.50' : 'Send this one — $1.50');
   }
   function paintHead(){
